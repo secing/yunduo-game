@@ -34,6 +34,11 @@ export class GameUI extends BaseUI {
     topBar.appendChild(this.comboBadge);
     el.appendChild(topBar);
 
+    // 特殊事件生效中的常驻徽章（右上角，带剩余秒数）
+    this.eventBadge = this.$tag('div', 'event-badge');
+    this.eventBadge.style.display = 'none';
+    el.appendChild(this.eventBadge);
+
     this.root.appendChild(el);
 
     // 订阅
@@ -43,14 +48,49 @@ export class GameUI extends BaseUI {
       this._bump(this.scoreBadge);
     });
     this.on(EVENTS.COMBO_CHANGED, ({ combo }) => {
-      this.comboBadge.textContent = `×${combo}`;
+      this._setCombo(combo);
       if (combo > 0) this._bump(this.comboBadge);
     });
     // 委托完成时 combo 也会在 Engine 里更新；这里做一个兜底订阅
-    this.on(EVENTS.VISITOR_COMPLETED, () => {
-      const s = this.engine.getState();
-      this.comboBadge.textContent = `×${s.combo}`;
-    });
+    this.on(EVENTS.VISITOR_COMPLETED, () => this._setCombo(this.engine.getState().combo));
+
+    // 特殊事件：触发时显示剩余时间，结束后自动隐藏
+    this.on(EVENTS.GAME_EVENT_TRIGGERED, (ev) => this._showEvent(ev));
+    this.on(EVENTS.GAME_EVENT_ENDED, () => this._hideEvent());
+    this.on(EVENTS.GAME_FINISHED, () => this._hideEvent());
+    this.on(EVENTS.GAME_ABORTED, () => this._hideEvent());
+  }
+
+  dispose() {
+    this._hideEvent();
+    super.dispose();
+  }
+
+  /** 连击 ≥5 时徽章进入"火热"状态 */
+  _setCombo(combo) {
+    this.comboBadge.textContent = combo >= 5 ? `🔥 ×${combo}` : `×${combo}`;
+    this.comboBadge.classList.toggle('is-hot', combo >= 5);
+  }
+
+  /** 立即生效类事件（加时）没有持续时间，只弹提示不挂常驻徽章 */
+  _showEvent(ev) {
+    if (!(ev?.durationMs > 0)) return;
+    const endAt = Date.now() + ev.durationMs;
+    clearInterval(this._eventTimer);
+    const update = () => {
+      const left = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+      this.eventBadge.textContent = `✨ ${ev.name} · ${left}s`;
+      this.eventBadge.style.display = 'inline-flex';
+      if (left <= 0) this._hideEvent();
+    };
+    update();
+    this._eventTimer = setInterval(update, 250);
+  }
+
+  _hideEvent() {
+    clearInterval(this._eventTimer);
+    this._eventTimer = null;
+    if (this.eventBadge) this.eventBadge.style.display = 'none';
   }
 
   /** 数值变化时轻微弹一下，强化得分/连击的即时反馈 */

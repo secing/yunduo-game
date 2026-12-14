@@ -125,6 +125,8 @@ Rolled after each successful commission (only one active at a time):
 | Cloud Clock  | 5%     | +5 s remaining time | Instant  |
 | Combo Fire   | 10%    | Combo bonus ×1.5    | 8 s      |
 
+While a timed event is active, a badge with the remaining seconds is shown in the top-right corner.
+
 ### Collection unlocks
 
 After 3 completed commissions, each success has a **40%** chance to unlock a not-yet-owned visitor.

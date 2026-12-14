@@ -285,6 +285,32 @@
   box-shadow: var(--shadow-soft);
 }
 
+/* 连击 ≥5：徽章进入火热状态 */
+.combo-badge.is-hot {
+  background: linear-gradient(135deg, #FFB6D5 0%, #F08CB4 100%);
+  color: #7A2E56;
+  box-shadow: 0 0 0 3px rgba(240, 140, 180, 0.18), var(--shadow-soft);
+}
+
+/* 特殊事件生效中的常驻徽章（右上角倒计时） */
+.event-badge {
+  position: fixed;
+  top: calc(50px + var(--safe-top));
+  right: 12px;
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFF3C4 0%, #FFD37A 100%);
+  color: #8A5A12;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(255, 200, 90, 0.42);
+  animation: success-pulse .45s ease-out;
+  pointer-events: none;
+}
+
 /* ========== 结算页 ========== */
 .result-page {
   justify-content: flex-start;

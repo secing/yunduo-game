@@ -90,6 +90,13 @@ const sound = new SoundManager();
 engine.sound = sound;          // 让 UI 层（音效开关）能直接控制
 const feedback = new FeedbackBridge(engine, sound);
 
+// 全局点击音效：按钮 / 道具卡 / 音效开关（音效关闭时 SoundManager 会自动静默）
+document.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button, .item-card, .sound-toggle')) {
+    sound.play('click', { volume: 0.5 });
+  }
+}, { passive: true });
+
 // UI 实例管理
 let currentUI = null;
 let currentSubUI = null;
