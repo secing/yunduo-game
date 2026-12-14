@@ -6,6 +6,7 @@
 
 import { BaseUI } from './BaseUI.js';
 import { EVENTS } from '../core/EventManager.js';
+import { ICONS } from './Icons.js';
 
 export class GameUI extends BaseUI {
   mount() {
@@ -15,14 +16,15 @@ export class GameUI extends BaseUI {
 
     // 顶栏
     const topBar = this.$tag('div', 'top-bar');
-    const backBtn = this.$tag('button', 'cloud-tag', '←');
+    const backBtn = this.$tag('button', 'cloud-tag back-btn');
+    backBtn.innerHTML = ICONS.back;
     backBtn.style.pointerEvents = 'auto';
     backBtn.addEventListener('click', () => {
-      this.engine.timer.stop();
+      // 交给 main.js 统一处理：abort 中止本局，避免切后台回来"诈尸"
       this.engine.emitter.emit('UI:go_home');
     });
 
-    this.timerBadge = this.$tag('div', 'timer-badge', '00:60');
+    this.timerBadge = this.$tag('div', 'timer-badge', '01:00');
     this.scoreBadge = this.$tag('div', 'score-badge', '0');
     this.comboBadge = this.$tag('div', 'combo-badge', '×0');
 

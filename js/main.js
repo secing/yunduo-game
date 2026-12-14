@@ -73,6 +73,7 @@ const engine = new GameEngine();
 
 // 音效 + 反馈桥接（统一转事件 → 音频 / Toast / 动效）
 const sound = new SoundManager();
+engine.sound = sound;          // 让 UI 层（音效开关）能直接控制
 const feedback = new FeedbackBridge(engine, sound);
 
 // UI 实例管理
@@ -99,10 +100,10 @@ function mountGame() {
   currentSubUI.package.mount(pageEl);
 }
 
-function mountResult() {
+function mountResult(data) {
   disposeAll();
   currentUI = new ResultUI(app, engine);
-  currentUI.mount();
+  currentUI.mount(data);      // 直接把结算数据传进去，避免"订阅晚于派发"导致空白
 }
 
 function mountCollection() {
@@ -121,9 +122,15 @@ function disposeAll() {
 
 // ---- 事件路由 ----
 engine.emitter.on(EVENTS.GAME_STARTED,      () => mountGame());
-engine.emitter.on(EVENTS.GAME_FINISHED,     () => mountResult());
-engine.emitter.on('UI:go_home',             () => { engine.timer.stop(); mountHome(); });
-engine.emitter.on('UI:go_collection',       () => mountCollection());
+engine.emitter.on(EVENTS.GAME_FINISHED,     (data) => mountResult(data));
+engine.emitter.on('UI:go_home', () => {
+  engine.abort();             // 中止本局（停表 / 清状态），防止后台切回触发结算
+  mountHome();
+});
+engine.emitter.on('UI:go_collection', () => {
+  engine.abort();
+  mountCollection();
+});
 
 // ---- 平台生命周期 ----
 PlatformAdapter.onBackground(() => {

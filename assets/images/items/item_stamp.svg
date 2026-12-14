@@ -1,9 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect x="10" y="12" width="44" height="40" rx="3" fill="#F7CDE5" stroke="#D47E9E" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <rect x="14" y="16" width="36" height="32" rx="1" fill="#FFF"/>
-  <!-- 邮票 -->
-  <rect x="38" y="20" width="12" height="16" rx="1" fill="#A8D8F7" stroke="#5FA8DC" stroke-width="0.8"/>
-  <text x="44" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#3B3340">★</text>
-  <text x="26" y="34" font-size="10" fill="#554C64" font-weight="700">明信片</text>
-  <text x="26" y="44" font-size="8" fill="#888">POSTCARD</text>
+  <defs>
+    <linearGradient id="stampBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF2F6"/>
+      <stop offset="100%" stop-color="#FBDDE8"/>
+    </linearGradient>
+    <linearGradient id="stampSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CDE9FB"/>
+      <stop offset="100%" stop-color="#9CCDF2"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="32" cy="57" rx="14" ry="2.8" fill="#4B4256" opacity="0.07"/>
+  <rect x="12" y="10" width="40" height="44" rx="3" fill="url(#stampBg)" stroke="#E7A6BC" stroke-width="2.4" stroke-dasharray="3.2 3.2"/>
+  <rect x="16.5" y="14.5" width="31" height="35" rx="2" fill="#FFFDF8" stroke="#EFC3D2" stroke-width="1"/>
+  <path d="M32 22.6c1-2.4 4.4-2.4 5.4 0 1-2.4 4.4-2.4 5.4 0 .8 1.9-.6 4-2.7 4H35c-2.1 0-3.5-2.1-2.7-4z" fill="url(#stampSky)"/>
+  <path d="M22.8 27.6c.8-1.9 3.5-1.9 4.3 0 .8-1.9 3.5-1.9 4.3 0 .6 1.5-.5 3.2-2.1 3.2h-4.4c-1.6 0-2.7-1.7-2.1-3.2z" fill="#CDE9FB"/>
+  <path d="M20 40.4c3.6-2.4 7.2-2.4 10.8 0s7.2 2.4 10.8 0" stroke="#8FC7EE" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <circle cx="24" cy="45" r="1.1" fill="#F2A8BE"/>
+  <circle cx="32" cy="45" r="1.1" fill="#F2A8BE"/>
+  <circle cx="40" cy="45" r="1.1" fill="#F2A8BE"/>
 </svg>

@@ -1,16 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="honeyJar" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFE082"/>
-      <stop offset="100%" stop-color="#FFB74D"/>
+    <linearGradient id="jar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD776"/>
+      <stop offset="100%" stop-color="#EF9F2E"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C79A5E"/>
+      <stop offset="100%" stop-color="#A2763F"/>
     </linearGradient>
   </defs>
-  <rect x="14" y="22" width="36" height="34" rx="4" fill="url(#honeyJar)" stroke="#D69E3F" stroke-width="1.5"/>
-  <rect x="10" y="14" width="44" height="10" rx="3" fill="#D69E3F"/>
-  <rect x="12" y="12" width="40" height="3" rx="1" fill="#B8862E"/>
-  <path d="M18 30 Q22 26 26 30 Q30 34 34 30 Q38 26 42 30 Q46 34 50 30" stroke="#B8862E" stroke-width="1.2" fill="none" opacity="0.5"/>
-  <circle cx="24" cy="46" r="2.2" fill="#FFF9C4" opacity="0.7"/>
-  <circle cx="40" cy="50" r="1.8" fill="#FFF9C4" opacity="0.7"/>
-  <!-- 滴 -->
-  <path d="M32 48 Q32 52 32 54 Q30 52 32 48" fill="#FFE082" opacity="0.6"/>
+  <ellipse cx="32" cy="58" rx="16" ry="3" fill="#4B4256" opacity="0.07"/>
+  <rect x="13" y="22" width="38" height="33" rx="9" fill="url(#jar)" stroke="#D0891F" stroke-width="1.2"/>
+  <path d="M19.5 28c-1.6 6-1.6 15 0 21" stroke="#FFF8E2" stroke-width="3.2" stroke-linecap="round" opacity="0.55" fill="none"/>
+  <rect x="11" y="12.5" width="42" height="11.5" rx="5" fill="url(#cap)"/>
+  <rect x="11.8" y="13.3" width="40.4" height="4.6" rx="2.3" fill="#FFF" opacity="0.18"/>
+  <rect x="22" y="32" width="20" height="13" rx="3.2" fill="#FFFDF4" opacity="0.92"/>
+  <polygon points="32,35.2 35.4,37.2 35.4,41 32,43 28.6,41 28.6,37.2" fill="none" stroke="#D9A33C" stroke-width="1.2"/>
+  <path d="M32 41v9" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="32" cy="50.6" r="1.6" fill="#FFE9A8"/>
 </svg>

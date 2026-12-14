@@ -5,13 +5,14 @@
 
 import { BaseUI } from './BaseUI.js';
 import { EVENTS } from '../core/EventManager.js';
+import { ICONS, icon, iconLabel } from './Icons.js';
 
 const TITLES = [
-  { min: 0,    title: '邮递员新人',    emoji: '📪' },
-  { min: 100,  title: '云朵邮递员',    emoji: '☁️' },
-  { min: 500,  title: '温暖小天使',    emoji: '💝' },
-  { min: 1000, title: '星星收藏家',    emoji: '⭐' },
-  { min: 2000, title: '邮局经营大师',  emoji: '👑' },
+  { min: 0,    title: '邮递员新人' },
+  { min: 100,  title: '云朵邮递员' },
+  { min: 500,  title: '温暖小天使' },
+  { min: 1000, title: '星星收藏家' },
+  { min: 2000, title: '邮局经营大师' },
 ];
 
 function computeTitle(score) {
@@ -21,7 +22,12 @@ function computeTitle(score) {
 }
 
 export class ResultUI extends BaseUI {
-  mount() {
+  /**
+   * @param {object} [initialData] 引擎已在派发 GAME_FINISHED 时，
+   * 本页面是"事件处理过程中"才 mount 的，订阅来不及收到这一次事件，
+   * 因此必须由调用方把数据直接传进来渲染。
+   */
+  mount(initialData) {
     this.clearRoot();
     const el = this.$tag('div', 'page result-page');
     this.el = el;
@@ -30,6 +36,7 @@ export class ResultUI extends BaseUI {
     el.appendChild(this.card);
     this.root.appendChild(el);
 
+    if (initialData) this._render(initialData);
     this.on(EVENTS.GAME_FINISHED, (data) => this._render(data));
   }
 
@@ -37,7 +44,8 @@ export class ResultUI extends BaseUI {
     this.card.innerHTML = '';
     const title = computeTitle(data.score);
 
-    const avatar = this.$tag('div', 'result-avatar', title.emoji);
+    const avatar = this.$tag('div', 'result-avatar');
+    avatar.innerHTML = icon(title.min >= 1000 ? 'trophy' : title.min >= 100 ? 'medal' : 'star', 38);
     this.card.appendChild(avatar);
 
     const resultTitle = this.$tag('div', 'result-title', `你的称号：${title.title}`);
@@ -60,9 +68,11 @@ export class ResultUI extends BaseUI {
 
     // 按钮
     const actions = this.$tag('div', 'result-actions');
-    const again = this.$tag('button', 'btn', '🔁 再玩一次');
+    const again = this.$tag('button', 'btn');
+    again.innerHTML = iconLabel(ICONS.replay, '再玩一次');
     again.addEventListener('click', () => this.engine.start());
-    const home = this.$tag('button', 'btn btn--ghost', '🏠 返回首页');
+    const home = this.$tag('button', 'btn btn--ghost');
+    home.innerHTML = iconLabel(ICONS.home, '返回首页');
     home.addEventListener('click', () => this.engine.emitter.emit('UI:go_home'));
     actions.appendChild(again);
     actions.appendChild(home);

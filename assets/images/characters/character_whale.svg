@@ -1,42 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
-    <linearGradient id="whaleBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E3F2FD"/>
-      <stop offset="100%" stop-color="#BBDEFB"/>
+    <radialGradient id="whBg" cx="50%" cy="36%" r="72%">
+      <stop offset="0%" stop-color="#F2FAFF"/>
+      <stop offset="100%" stop-color="#CBE6F9"/>
+    </radialGradient>
+    <linearGradient id="whBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9BD2F2"/>
+      <stop offset="100%" stop-color="#5FA6D8"/>
     </linearGradient>
-    <linearGradient id="whaleBody" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#91C9F7"/>
-      <stop offset="100%" stop-color="#5FA8DC"/>
-    </linearGradient>
-    <linearGradient id="whaleBelly" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="whBelly" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#E3F2FD"/>
+      <stop offset="100%" stop-color="#E4F3FC"/>
     </linearGradient>
   </defs>
-  <circle cx="64" cy="64" r="60" fill="url(#whaleBg)"/>
-  <!-- 尾巴 -->
-  <path d="M108 74 Q124 58 120 84 Q130 78 108 90 Z" fill="url(#whaleBody)" stroke="#4A90C0" stroke-width="1.2"/>
-  <!-- 身体 -->
-  <ellipse cx="62" cy="76" rx="46" ry="24" fill="url(#whaleBody)" stroke="#4A90C0" stroke-width="1.5"/>
-  <!-- 肚子 -->
-  <ellipse cx="60" cy="82" rx="34" ry="14" fill="url(#whaleBelly)"/>
-  <!-- 鳍 -->
-  <path d="M48 100 Q44 118 66 108 Z" fill="#4A90C0"/>
-  <!-- 喷水 -->
-  <g stroke="#CFE8FE" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.9">
-    <path d="M40 54 Q40 38 34 34"/>
-    <path d="M46 54 Q50 32 48 28"/>
+  <circle cx="64" cy="64" r="60" fill="url(#whBg)"/>
+  <g stroke="#BFE3F7" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.9">
+    <path d="M42 54q0-12-6-16"/>
+    <path d="M48 54q4-18 2-22"/>
   </g>
-  <circle cx="34" cy="30" r="3.5" fill="#CFE8FE"/>
-  <circle cx="48" cy="24" r="2.8" fill="#CFE8FE"/>
-  <!-- 眼睛 -->
-  <circle cx="48" cy="70" r="4.5" fill="#FFF"/>
-  <ellipse cx="48" cy="71" rx="2.8" ry="3" fill="#3B3340"/>
-  <circle cx="49" cy="70" r="1" fill="#FFF"/>
-  <!-- 微笑 -->
-  <path d="M38 84 Q44 92 54 86" stroke="#FFF" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <!-- 泡泡 -->
-  <circle cx="80" cy="60" r="2.5" fill="#CFE8FE"/>
-  <circle cx="96" cy="66" r="2" fill="#CFE8FE"/>
-  <circle cx="28" cy="64" r="1.8" fill="#CFE8FE"/>
+  <circle cx="36" cy="34" r="3.4" fill="#D6EEFB"/>
+  <circle cx="48" cy="27" r="2.6" fill="#D6EEFB"/>
+  <path d="M104 72q12-10 9 6 8-3-9 10z" fill="url(#whBody)" stroke="#4C90C4" stroke-width="1.4" stroke-linejoin="round"/>
+  <ellipse cx="62" cy="78" rx="42" ry="22" fill="url(#whBody)" stroke="#4C90C4" stroke-width="1.6"/>
+  <ellipse cx="60" cy="84" rx="30" ry="12" fill="url(#whBelly)"/>
+  <path d="M46 98q-3 14 14 7z" fill="#4C90C4"/>
+  <circle cx="44" cy="72" r="4.6" fill="#FFF"/>
+  <ellipse cx="44" cy="73" rx="2.6" ry="3" fill="#3E3549"/>
+  <circle cx="45" cy="71.8" r="0.9" fill="#FFF"/>
+  <path d="M34 84q6 8 15 2" stroke="#FFF" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <circle cx="22" cy="66" r="2.4" fill="#CFE9FA"/>
+  <circle cx="86" cy="58" r="2" fill="#CFE9FA"/>
+  <circle cx="96" cy="94" r="1.8" fill="#CFE9FA"/>
 </svg>

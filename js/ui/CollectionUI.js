@@ -4,6 +4,7 @@
 // ============================================================================
 
 import { BaseUI } from './BaseUI.js';
+import { ICONS, iconLabel } from './Icons.js';
 
 export class CollectionUI extends BaseUI {
   mount() {
@@ -11,7 +12,8 @@ export class CollectionUI extends BaseUI {
     const el = this.$tag('div', 'page');
     this.el = el;
 
-    const title = this.$tag('div', 'home-logo', '📖 角色图鉴');
+    const title = this.$tag('div', 'home-logo');
+    title.innerHTML = iconLabel(ICONS.book, '角色图鉴');
     title.style.fontSize = '24px';
     title.style.marginTop = '16px';
     el.appendChild(title);

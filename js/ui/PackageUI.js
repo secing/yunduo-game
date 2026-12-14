@@ -1,20 +1,26 @@
 // ============================================================================
-// PackageUI · 包裹制作台 + 道具栏 + 拖拽交互
-// 职责：
-//   - 渲染 3 个槽位（slotCount）
-//   - 渲染道具网格（从 ItemManager.randomSample 获取）
-//   - 支持 **Pointer Events 拖拽** 和 **点击选择** 两种操作模式
-//   - 点击已放入槽位的道具 = 移除
-//   - 提交按钮
+// PackageUI · 包裹制作台 + 道具栏 + 拖拽/点击双模式交互
+// 交互：
+//   - 轻触道具卡（移动 < 8px）→ 自动放入第一个空槽位
+//   - 按住拖动（移动 ≥ 8px）→ 拖到指定槽位
+//   - 点击已填充的槽位 → 取回该道具
+//   - 槽位未满时点提交 → 温和提示
+// 修复：原实现 pointerdown 无条件创建 ghost，导致 pointerup 永远认为
+//       "正在拖拽"，轻触完全无效；且 { once:true } 让卡片只能用一次。
 // ============================================================================
 
 import { BaseUI } from './BaseUI.js';
 import { EVENTS } from '../core/EventManager.js';
+import { Toast } from './Toast.js';
+import { ICONS, iconLabel } from './Icons.js';
+
+const DRAG_THRESHOLD = 8;   // px，超过才认定为拖拽
 
 export class PackageUI extends BaseUI {
   mount(parentEl) {
     const container = this.$tag('div', 'package-container');
     this.el = container;
+    this._dragging = null;
 
     // ---- 包裹制作台 ----
     this.bench = this.$tag('div', 'package-bench');
@@ -25,14 +31,12 @@ export class PackageUI extends BaseUI {
       slot.setAttribute('role', 'button');
       slot.tabIndex = 0;
 
-      // 点击槽位 = 清空这个槽里的道具
       slot.addEventListener('click', () => {
         const idx = Number(slot.dataset.index);
-        const prev = this.engine.packageMgr.slots[idx];
-        if (prev) this.engine.packageMgr.removeAt(idx);
+        if (this.engine.packageMgr.slots[idx]) {
+          this.engine.packageMgr.removeAt(idx);
+        }
       });
-      // 接收 drop（dragover + drop）
-      slot.addEventListener('pointerdown', (e) => this._onSlotPointerDown(e, idx));
       this.bench.appendChild(slot);
       this.slotEls.push(slot);
     }
@@ -44,65 +48,78 @@ export class PackageUI extends BaseUI {
     this._renderItems();
 
     // ---- 提交按钮 ----
-    const submitBtn = this.$tag('button', 'btn btn--secondary', '📮 提交包裹');
-    submitBtn.style.marginTop = '12px';
-    submitBtn.addEventListener('click', () => {
-      if (this.engine.packageMgr.isFull) this.engine.submitPackage();
+    this.submitBtn = this.$tag('button', 'btn btn--secondary');
+    this.submitBtn.innerHTML = iconLabel(ICONS.send, '提交包裹');
+    this.submitBtn.style.marginTop = '12px';
+    this.submitBtn.addEventListener('click', () => {
+      if (this.engine.packageMgr.isFull) {
+        this.engine.submitPackage();
+      } else {
+        Toast.show('包裹还没装满 3 件哦～', 'info', { duration: 1100 });
+        this._shakeSlots();
+      }
     });
-    container.appendChild(submitBtn);
+    container.appendChild(this.submitBtn);
 
     parentEl.appendChild(container);
 
     // ---- 订阅事件 ----
-    this.on(EVENTS.ITEM_PLACED,  ({ slots }) => this._renderSlots(slots));
-    this.on(EVENTS.ITEM_REMOVED, ({ slots }) => this._renderSlots(slots));
+    this.on(EVENTS.ITEM_PLACED,  ({ slots }) => { this._renderSlots(slots); this._syncSubmitState(); });
+    this.on(EVENTS.ITEM_REMOVED, ({ slots }) => { this._renderSlots(slots); this._syncSubmitState(); });
     this.on(EVENTS.PACKAGE_SUBMITTED, () => this._lockSlots(true));
     this.on(EVENTS.RECIPE_FAILED, () => {
       this._lockSlots(false);
-      for (const s of this.slotEls) { void s.offsetWidth; s.classList.add('anim-shake'); }
-      setTimeout(() => { for (const s of this.slotEls) s.classList.remove('anim-shake'); }, 400);
-      this._renderSlots([null,null,null]);
+      this._shakeSlots();
+      this._renderSlots(Array(this.engine.packageMgr.count).fill(null));
+      this._syncSubmitState();
     });
     this.on(EVENTS.VISITOR_COMPLETED, () => this._lockSlots(false));
-    this.on(EVENTS.VISITOR_CHANGED,  () => { this._renderSlots([null,null,null]); this._renderItems(); });
+    this.on(EVENTS.VISITOR_CHANGED, () => {
+      this._renderSlots(Array(this.engine.packageMgr.count).fill(null));
+      this._renderItems();
+      this._syncSubmitState();
+    });
+    this.on(EVENTS.GAME_STARTED, () => {
+      this._renderSlots(Array(this.engine.packageMgr.count).fill(null));
+      this._renderItems();
+      this._syncSubmitState();
+    });
+
+    this._syncSubmitState();
   }
 
   // ---- 道具栏 ----
   _renderItems() {
     this.itemArea.innerHTML = '';
-    const items = this.engine.items.randomSample(8);
+
+    // 关键：当前访客需要的材料必须全部出现在道具栏里
+    const recipeId = this.engine.visitors.currentRecipeId;
+    const recipe   = recipeId ? this.engine.recipes.find(recipeId) : null;
+    const required = recipe ? recipe.ingredients : [];
+    const items    = this.engine.items.sampleWithRequired(required, 8);
+
     for (const it of items) {
       const card = this.$tag('div', 'item-card');
       card.dataset.itemId = it.id;
-      card.setAttribute('draggable', 'true');
-      // SVG 图标 + 名字
-      const imgSrc = it.icon ? `assets/images/items/${it.icon}` : '';
+
       const img = document.createElement('img');
-      img.src = imgSrc;
+      img.src = `assets/images/items/${it.icon}`;
       img.alt = it.name;
-      img.style.width = '40px';
-      img.style.height = '40px';
-      img.style.objectFit = 'contain';
-      const nameDiv = document.createElement('div');
-      nameDiv.textContent = it.name;
-      nameDiv.style.fontSize = '12px';
-      nameDiv.style.color = '#554C64';
-      card.appendChild(img);
-      card.appendChild(nameDiv);
-      card.addEventListener('error', () => {
-        // SVG 加载失败时 fallback 到 emoji
-        card.innerHTML = `<div style="font-size:24px">${it.emoji || '🎁'}</div><div>${it.name}</div>`;
+      img.draggable = false;
+
+      const nameDiv = this.$tag('div', 'item-name', it.name);
+
+      // error 事件不冒泡，必须挂在 img 上
+      img.addEventListener('error', () => {
+        img.remove();
+        const fallback = this.$tag('div', 'item-emoji', it.emoji || '🎁');
+        card.insertBefore(fallback, nameDiv);
       });
 
-      // 拖拽模式
-      card.addEventListener('pointerdown', (e) => this._startDrag(e, it, card));
-      // 点击选择 → 放入第一个空位
-      card.addEventListener('dblclick', () => this.engine.packageMgr.placeFirstEmpty(it.id));
-      // 触摸端：pointerdown 就当成选择（更自然）
-      card.addEventListener('pointerup', () => {
-        if (!this._ghost) this.engine.packageMgr.placeFirstEmpty(it.id);
-      }, { once: true });
+      card.appendChild(img);
+      card.appendChild(nameDiv);
 
+      card.addEventListener('pointerdown', (e) => this._onItemPointerDown(e, it, card));
       this.itemArea.appendChild(card);
     }
   }
@@ -114,23 +131,40 @@ export class PackageUI extends BaseUI {
       slot.classList.remove('is-filled', 'anim-pulse');
       slot.innerHTML = '';
       const itemId = slotIds[i];
-      if (itemId) {
-        const item = this.engine.items.find(itemId);
-        slot.classList.add('is-filled');
+      if (!itemId) continue;
+
+      const item = this.engine.items.find(itemId);
+      slot.classList.add('is-filled');
+
+      if (item) {
         const img = document.createElement('img');
-        img.src = item?.icon ? `assets/images/items/${item.icon}` : '';
-        img.alt = item?.name || '';
-        img.style.width = '56px';
-        img.style.height = '56px';
-        img.style.objectFit = 'contain';
+        img.src = `assets/images/items/${item.icon}`;
+        img.alt = item.name;
+        img.draggable = false;
         img.addEventListener('error', () => {
-          slot.innerHTML = `<div style="font-size:36px">${item?.emoji || '🎁'}</div>`;
+          img.remove();
+          const fallback = this.$tag('div', 'slot-emoji', item.emoji || '🎁');
+          slot.appendChild(fallback);
         });
         slot.appendChild(img);
-        // 重启动画
-        void slot.offsetWidth;
-        slot.classList.add('anim-pulse');
       }
+
+      // 重新触发脉冲动画
+      void slot.offsetWidth;
+      slot.classList.add('anim-pulse');
+    }
+  }
+
+  _syncSubmitState() {
+    const full = this.engine.packageMgr.isFull;
+    this.submitBtn.classList.toggle('is-ready', full);
+  }
+
+  _shakeSlots() {
+    for (const s of this.slotEls) {
+      s.classList.remove('anim-shake');
+      void s.offsetWidth;
+      s.classList.add('anim-shake');
     }
   }
 
@@ -138,70 +172,84 @@ export class PackageUI extends BaseUI {
     for (const s of this.slotEls) {
       s.style.pointerEvents = locked ? 'none' : '';
     }
+    if (this.submitBtn) this.submitBtn.disabled = locked;
   }
 
-  // ---- 拖拽实现（Pointer Events）----
-  _startDrag(ev, item, card) {
+  // ---- 交互：轻触放置 / 拖拽入槽 ----
+  _onItemPointerDown(ev, item, card) {
+    if (ev.button != null && ev.button !== 0) return;
+    if (this.engine.packageMgr.isLocked) return;   // 提交处理中，忽略
     ev.preventDefault();
-    const ghost = this.$tag('div', 'item-card');
-    ghost.style.position = 'fixed';
-    ghost.style.zIndex = '999';
-    ghost.style.width = '72px';
-    ghost.style.height = '72px';
-    ghost.style.pointerEvents = 'none';
-    ghost.innerHTML = card.innerHTML;
-    document.body.appendChild(ghost);
-    this._ghost = ghost;
-    this._draggingItem = item;
-    this._highlightSlot(null);
+
+    const startX = ev.clientX;
+    const startY = ev.clientY;
+    let dragging = false;
+    let ghost = null;
 
     const move = (e) => {
-      ghost.style.left = (e.clientX - 36) + 'px';
-      ghost.style.top  = (e.clientY - 36) + 'px';
-      // 找哪个槽位在 pointer 下面
-      let hitIdx = -1;
-      for (let i = 0; i < this.slotEls.length; i++) {
-        const r = this.slotEls[i].getBoundingClientRect();
-        if (e.clientX >= r.left && e.clientX <= r.right
-         && e.clientY >= r.top  && e.clientY <= r.bottom) {
-          hitIdx = i; break;
-        }
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!dragging && Math.hypot(dx, dy) > DRAG_THRESHOLD) {
+        dragging = true;
+        ghost = this._makeGhost(card);
+        this._dragging = item;
+        card.classList.add('is-dragging');
       }
-      this._highlightSlot(hitIdx);
+      if (dragging) {
+        ghost.style.left = (e.clientX - 36) + 'px';
+        ghost.style.top  = (e.clientY - 36) + 'px';
+        this._highlightSlot(this._hitSlot(e.clientX, e.clientY));
+      }
     };
 
     const up = (e) => {
       document.removeEventListener('pointermove', move);
       document.removeEventListener('pointerup', up);
-      document.body.removeChild(ghost);
-      this._ghost = null;
-      this._highlightSlot(null);
-      if (this._draggingItem) {
-        let hitIdx = -1;
-        for (let i = 0; i < this.slotEls.length; i++) {
-          const r = this.slotEls[i].getBoundingClientRect();
-          if (e.clientX >= r.left && e.clientX <= r.right
-           && e.clientY >= r.top  && e.clientY <= r.bottom) { hitIdx = i; break; }
-        }
-        if (hitIdx >= 0) {
-          this.engine.packageMgr.placeAt(hitIdx, this._draggingItem.id);
+      document.removeEventListener('pointercancel', up);
+      card.classList.remove('is-dragging');
+      this._highlightSlot(-1);
+
+      if (ghost) { ghost.remove(); ghost = null; }
+      this._dragging = null;
+
+      if (dragging) {
+        // 拖拽：放进目标槽位，没落在槽位上就取消
+        const idx = this._hitSlot(e.clientX, e.clientY);
+        if (idx >= 0) this.engine.packageMgr.placeAt(idx, item.id);
+      } else {
+        // 轻触：放入第一个空槽位
+        const ok = this.engine.packageMgr.placeFirstEmpty(item.id);
+        if (!ok) {
+          Toast.show('槽位已满，点槽位可取出道具', 'info', { duration: 1200 });
         }
       }
-      this._draggingItem = null;
     };
 
     document.addEventListener('pointermove', move);
     document.addEventListener('pointerup', up);
-    move(ev);
+    document.addEventListener('pointercancel', up);
+  }
+
+  _makeGhost(card) {
+    const ghost = this.$tag('div', 'item-card item-ghost');
+    ghost.style.width = '72px';
+    ghost.style.height = '72px';
+    ghost.innerHTML = card.innerHTML;
+    document.body.appendChild(ghost);
+    return ghost;
+  }
+
+  _hitSlot(x, y) {
+    for (let i = 0; i < this.slotEls.length; i++) {
+      const r = this.slotEls[i].getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return i;
+    }
+    return -1;
   }
 
   _highlightSlot(index) {
     for (let i = 0; i < this.slotEls.length; i++) {
       this.slotEls[i].classList.toggle('is-drop-target', i === index);
     }
-  }
-
-  _onSlotPointerDown(ev, idx) {
-    // 允许从槽位重新拖拽已放入道具（高级交互，MVP 不做）
   }
 }

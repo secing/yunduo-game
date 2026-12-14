@@ -1,15 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="candyBody" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F7CDE5"/>
-      <stop offset="100%" stop-color="#F49E9E"/>
+    <linearGradient id="cdy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBC7DB"/>
+      <stop offset="100%" stop-color="#EE7FA8"/>
     </linearGradient>
+    <clipPath id="clipBody">
+      <ellipse cx="32" cy="32" rx="14.5" ry="11.5"/>
+    </clipPath>
   </defs>
-  <circle cx="32" cy="32" r="14" fill="url(#candyBody)" stroke="#D47E9E" stroke-width="1.2"/>
-  <!-- 糖纸扭结 -->
-  <path d="M10 32 L20 24 L20 40 Z" fill="#F49E9E" stroke="#D47E9E" stroke-width="1"/>
-  <path d="M54 32 L44 24 L44 40 Z" fill="#F49E9E" stroke="#D47E9E" stroke-width="1"/>
-  <!-- 条纹 -->
-  <path d="M24 32 Q32 22 40 32 Q32 42 24 32" fill="#FFF" opacity="0.4"/>
-  <circle cx="27" cy="28" r="2" fill="#FFF" opacity="0.5"/>
+  <ellipse cx="32" cy="51" rx="17" ry="3" fill="#4B4256" opacity="0.07"/>
+  <path d="M9 32l11-7.6v15.2z" fill="#F09CB9" stroke="#DE6E93" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M55 32l-11-7.6v15.2z" fill="#F09CB9" stroke="#DE6E93" stroke-width="1.1" stroke-linejoin="round"/>
+  <ellipse cx="32" cy="32" rx="14.5" ry="11.5" fill="url(#cdy)"/>
+  <g clip-path="url(#clipBody)" stroke="#FFF" stroke-width="4" opacity="0.5">
+    <line x1="22" y1="16" x2="14" y2="48"/>
+    <line x1="34" y1="16" x2="26" y2="48"/>
+    <line x1="46" y1="16" x2="38" y2="48"/>
+  </g>
+  <ellipse cx="26" cy="27.5" rx="4.4" ry="2.6" fill="#FFF" opacity="0.5" transform="rotate(-22 26 27.5)"/>
+  <circle cx="32" cy="32" r="14.5" fill="none" stroke="#DE6E93" stroke-width="1.1"/>
 </svg>

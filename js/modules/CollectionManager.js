@@ -6,8 +6,8 @@
 import { VISITORS } from '../data/visitors.js';
 import { EVENTS } from '../core/EventManager.js';
 
-const FIRST_UNLOCK_AFTER_COMMISSIONS = 5;
-const UNLOCK_CHANCE = 0.3;
+const FIRST_UNLOCK_AFTER_COMMISSIONS = 3;
+const UNLOCK_CHANCE = 0.4;
 
 export class CollectionManager {
   constructor(emitter, state) {
@@ -32,7 +32,8 @@ export class CollectionManager {
 
     const pick = locked[Math.floor(Math.random() * locked.length)];
     this._unlockedThisRound.add(pick.id);
-    this.emitter.emit(EVENTS.VISITOR_COMPLETED, { newlyUnlocked: pick.id });
+    // 用独立事件上报，避免与"委托完成"事件语义混淆
+    this.emitter.emit(EVENTS.COLLECTION_UNLOCKED, { visitor: pick });
   }
 
   unlockedSoFar() {

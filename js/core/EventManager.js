@@ -85,4 +85,6 @@ export const EVENTS = Object.freeze({
   REWARD_GRANTED:      'REWARD_GRANTED',
   GAME_EVENT_TRIGGERED:'GAME_EVENT_TRIGGERED',   // P1 特殊事件触发
   GAME_EVENT_ENDED:    'GAME_EVENT_ENDED',       // P1 特殊事件过期
+  COLLECTION_UNLOCKED: 'COLLECTION_UNLOCKED',    // 图鉴角色解锁
+  GAME_ABORTED:        'GAME_ABORTED',           // 玩家中途退出
 });

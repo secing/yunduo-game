@@ -1,21 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="cakeBase" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#F7CDE5"/>
-      <stop offset="100%" stop-color="#E8A0BA"/>
+    <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBC7DB"/>
+      <stop offset="100%" stop-color="#EE8FB2"/>
+    </linearGradient>
+    <linearGradient id="ct" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#FBEEDB"/>
     </linearGradient>
   </defs>
-  <rect x="10" y="42" width="44" height="16" rx="4" fill="url(#cakeBase)" stroke="#D47E9E" stroke-width="1.2"/>
-  <ellipse cx="32" cy="34" rx="22" ry="10" fill="#FFF" stroke="#D4C8D4" stroke-width="1.2"/>
-  <!-- 蜡烛 -->
-  <rect x="16" y="16" width="5" height="16" rx="1" fill="#FFB74D"/>
-  <rect x="29" y="12" width="5" height="20" rx="1" fill="#E85C5C"/>
-  <rect x="42" y="14" width="5" height="18" rx="1" fill="#91C9F7"/>
-  <path d="M18 16 Q18 10 20 14 Q16 12 18 16" fill="#FFD700"/>
-  <path d="M31 12 Q31 6 33 10 Q29 8 31 12" fill="#FFD700"/>
-  <path d="M44 14 Q44 8 46 12 Q42 10 44 14" fill="#FFD700"/>
-  <!-- 樱桃装饰 -->
-  <circle cx="18" cy="50" r="2" fill="#FF5252"/>
-  <circle cx="32" cy="50" r="2" fill="#FF5252"/>
-  <circle cx="46" cy="50" r="2" fill="#FF5252"/>
+  <ellipse cx="32" cy="56" rx="22" ry="3.4" fill="#4B4256" opacity="0.07"/>
+  <path d="M10 52h44" stroke="#E5D9CB" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="12" y="38" width="40" height="14" rx="5" fill="url(#cb)"/>
+  <path d="M12 40c4 4 8-2 12 1s8-3 12 0 8-2 16-1v-2H12z" fill="#FBDCE7" opacity="0.9"/>
+  <rect x="17" y="28" width="30" height="12" rx="4" fill="url(#ct)"/>
+  <path d="M17 30c3.5 3.4 7-1.6 10.5.8s7-2.4 10.5 0 6-1.6 9-.8v-2H17z" fill="#FFF" opacity="0.9"/>
+  <rect x="21" y="16" width="4.4" height="12.6" rx="1.6" fill="#F7A8C0"/>
+  <rect x="29.8" y="12" width="4.4" height="16.6" rx="1.6" fill="#8FC7EE"/>
+  <rect x="38.6" y="16" width="4.4" height="12.6" rx="1.6" fill="#FFD37A"/>
+  <path d="M23.2 15.2c0-2.8 2-4 2.1-5.2.2 1.2 2.2 2.4 2.1 5.2a2.1 2.1 0 0 1-4.2 0z" fill="#FFC24D"/>
+  <path d="M32 11.2c0-2.8 2-4 2.1-5.2.2 1.2 2.2 2.4 2.1 5.2a2.1 2.1 0 0 1-4.2 0z" fill="#FFB03A"/>
+  <path d="M40.8 15.2c0-2.8 2-4 2.1-5.2.2 1.2 2.2 2.4 2.1 5.2a2.1 2.1 0 0 1-4.2 0z" fill="#FFC24D"/>
+  <circle cx="19" cy="46" r="1.9" fill="#E85784"/>
+  <circle cx="32" cy="47" r="1.9" fill="#E85784"/>
+  <circle cx="45" cy="46" r="1.9" fill="#E85784"/>
 </svg>

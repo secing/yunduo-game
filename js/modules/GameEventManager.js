@@ -21,6 +21,8 @@ export class GameEventManager {
     this.timer = timer;
     /** @type {Map<string, {effect:string, value:number, expiresAt?:number}>} */
     this._active = new Map();
+    /** @type {Set<number>} 进行中的过期定时器，clear() 时统一取消 */
+    this._timers = new Set();
   }
 
   /** 每次委托成功后由 Engine 调用，决定是否触发 */
@@ -39,10 +41,12 @@ export class GameEventManager {
     const entry = { effect: ev.effect, value: ev.value };
     if (ev.durationMs > 0) {
       entry.expiresAt = Date.now() + ev.durationMs;
-      setTimeout(() => {
+      const tid = setTimeout(() => {
+        this._timers.delete(tid);
         this._active.delete(ev.id);
         this.bus.emit(EVENTS.GAME_EVENT_ENDED, { eventId: ev.id });
       }, ev.durationMs);
+      this._timers.add(tid);
     }
 
     this._active.set(ev.id, entry);
@@ -80,5 +84,9 @@ export class GameEventManager {
     return m;
   }
 
-  clear() { this._active.clear(); }
+  clear() {
+    for (const tid of this._timers) clearTimeout(tid);
+    this._timers.clear();
+    this._active.clear();
+  }
 }

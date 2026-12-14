@@ -334,21 +334,7 @@ See [docs/ARCHITECTURE_CN.md](docs/ARCHITECTURE_CN.md) for the full Chinese desi
 
 ---
 
-## TRAE Campaign
 
-This project is a submission for the **[TRAE × 抖音互动空间 有奖征集](https://forum.trae.cn/t/topic/611218)**.
-
-- Campaign window: 2026-12-10 → 2026-12-22
-- Submission board: TRAE Community → 案例与作品
-- Required tags: `TRAE玩转互动空间`
-
-Publish checklist:
-
-1. Build + pass Douyin Interactive Space review
-2. Post on TRAE Community with gameplay video, screenshots, TRAE dev logs
-3. Publish a Douyin video (≥20s, public) with the interactive-space anchor attached
-
----
 
 ## License
 

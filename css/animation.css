@@ -57,3 +57,9 @@
   40%, 80% { transform: translateX(6px); }
 }
 .anim-shake { animation: gentle-shake .35s ease-in-out; }
+
+/* ---- 可提交态柔光呼吸（只动阴影，不改尺寸，保证点击稳定） ---- */
+@keyframes ready-glow {
+  0%, 100% { box-shadow: 0 4px 14px rgba(240, 140, 180, 0.30); }
+  50%      { box-shadow: 0 8px 24px rgba(240, 140, 180, 0.55); }
+}

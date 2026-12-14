@@ -21,14 +21,17 @@ export class TimerManager {
     this._rafId = null;       // requestAnimationFrame / setInterval 句柄
     this._intervalId = null;
     this._running = false;
+    this._lastEmitted = null; // 上次广播的秒数，避免 250ms 内重复发同一值
   }
 
   /** 启动倒计时（duration 秒） */
   start(duration) {
+    this.stop();               // 防止重复 start 留下旧 interval
     this._duration = duration;
     this._remainingSec = duration;
     this._deadline = Date.now() + duration * 1000;
     this._running = true;
+    this._lastEmitted = null;
 
     // 每秒 tick 一次；用 setInterval 即可，精度由 deadline 保证
     this._intervalId = setInterval(() => this._tick(), 250);
@@ -43,6 +46,7 @@ export class TimerManager {
     // 保存当前剩余秒数，下次 resume 用
     this._remainingSec = Math.max(0, Math.round((this._deadline - Date.now()) / 1000));
     this._running = false;
+    this._lastEmitted = null;
   }
 
   /** 从暂停恢复 */
@@ -50,7 +54,9 @@ export class TimerManager {
     if (this._running || this._remainingSec <= 0) return;
     this._deadline = Date.now() + this._remainingSec * 1000;
     this._running = true;
+    this._lastEmitted = null;
     this._intervalId = setInterval(() => this._tick(), 250);
+    this._tick();
   }
 
   /** 强制停止（游戏结束 / 重置时调用，不触发 TIME_UP） */
@@ -68,6 +74,7 @@ export class TimerManager {
     }
     this._deadline += n * 1000;
     this._remainingSec = Math.max(0, Math.round((this._deadline - Date.now()) / 1000));
+    this._lastEmitted = this._remainingSec;
     this._emitter.emit(EVENTS.TIME_UPDATED, { remaining: this._remainingSec });
     if (this._deadline <= Date.now()) {
       this._running = false;
@@ -87,7 +94,11 @@ export class TimerManager {
   // ---- 内部 ----
   _tick() {
     const left = this.remainingSeconds;
-    this._emitter.emit(EVENTS.TIME_UPDATED, { remaining: left });
+    // 只在秒数真正变化时广播 —— 避免 250ms 内重复触发同一秒的提示音
+    if (left !== this._lastEmitted) {
+      this._lastEmitted = left;
+      this._emitter.emit(EVENTS.TIME_UPDATED, { remaining: left });
+    }
     if (this._deadline <= Date.now()) {
       this._running = false;
       clearInterval(this._intervalId);

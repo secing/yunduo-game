@@ -1,14 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="rosePetal" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#F49E9E"/>
-      <stop offset="100%" stop-color="#E85C5C"/>
+    <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F792B4"/>
+      <stop offset="100%" stop-color="#DE5E86"/>
+    </linearGradient>
+    <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F06E96"/>
+      <stop offset="100%" stop-color="#CC456C"/>
+    </linearGradient>
+    <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E85784"/>
+      <stop offset="100%" stop-color="#B73556"/>
+    </linearGradient>
+    <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A9DDB4"/>
+      <stop offset="100%" stop-color="#6FBB86"/>
     </linearGradient>
   </defs>
-  <path d="M32 60 Q32 48 32 36" stroke="#9CCC65" stroke-width="2.5" fill="none"/>
-  <ellipse cx="26" cy="40" rx="3" ry="6" fill="#9CCC65" transform="rotate(-30 26 40)"/>
-  <circle cx="32" cy="28" r="14" fill="url(#rosePetal)" stroke="#D64545" stroke-width="1.2"/>
-  <circle cx="32" cy="28" r="10" fill="#E87070" stroke="#D64545" stroke-width="0.8"/>
-  <circle cx="32" cy="28" r="6" fill="#F59090"/>
-  <circle cx="32" cy="28" r="2.5" fill="#FFE0E0"/>
+  <ellipse cx="32" cy="58" rx="12" ry="3" fill="#4B4256" opacity="0.07"/>
+  <path d="M32 56V38" stroke="#6FBB86" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M32 50c-5.4.4-9-2.2-10-6.2 5.4-.6 9 2.4 10 6.2z" fill="url(#rg)"/>
+  <path d="M32 46c4.8.2 8.2-2 9-5.4-4.8-.4-8.2 2-9 5.4z" fill="url(#rg)"/>
+  <path d="M32 15c8.8 0 15 5.6 15 12.5S40.8 40 32 40s-15-5.6-15-12.5S23.2 15 32 15z" fill="url(#r1)"/>
+  <path d="M32 20.5c5.6 0 9.6 3.1 9.6 7.3S37.6 35 32 35s-9.6-2.9-9.6-7.2 4-7.3 9.6-7.3z" fill="url(#r2)"/>
+  <path d="M32 30.6c-2.3 0-3.8-1.4-3.8-3.2 0-1.9 1.8-3.2 4-3.2 2.6 0 4.3 1.7 4.3 3.9 0 2.5-2.1 4.3-4.9 4.3" fill="none" stroke="#A82E4E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="26" cy="21" rx="2.4" ry="1.4" fill="#FFF" opacity="0.35" transform="rotate(-24 26 21)"/>
 </svg>

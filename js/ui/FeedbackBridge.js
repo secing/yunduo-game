@@ -67,10 +67,22 @@ export class FeedbackBridge {
     // P1 特殊事件横幅
     on(EVENTS.GAME_EVENT_TRIGGERED, (ev) => {
       Toast.show(`✨ ${ev.name} — ${ev.description}`, 'info', { duration: ev.durationMs > 0 ? ev.durationMs : 1800 });
-      this.sound.play('bgm', { volume: 0.4 });
+      this.sound.play('reward', { volume: 0.7 });
     });
-    on(EVENTS.GAME_EVENT_ENDED, ({ eventId }) => {
-      // Toast.show('效果结束', 'info', { duration: 800 });  // 太吵，静默结束
+    on(EVENTS.GAME_EVENT_ENDED, () => {
+      // 效果结束静默处理，避免 Toast 过吵
+    });
+
+    // 图鉴解锁反馈
+    on(EVENTS.COLLECTION_UNLOCKED, ({ visitor }) => {
+      this.sound.play('reward', { volume: 0.8 });
+      Toast.show(`🎉 解锁新角色：${visitor?.name || '???'}`, 'reward', { duration: 1800 });
+    });
+
+    // 中途退出：清理音效与浮层
+    on(EVENTS.GAME_ABORTED, () => {
+      this.sound.stopAll();
+      Toast.clear();
     });
   }
 

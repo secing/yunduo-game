@@ -6,6 +6,7 @@
 
 import { BaseUI } from './BaseUI.js';
 import { EVENTS } from '../core/EventManager.js';
+import { ICONS, iconLabel } from './Icons.js';
 
 export class VisitorUI extends BaseUI {
   mount(parentEl) {
@@ -28,6 +29,13 @@ export class VisitorUI extends BaseUI {
     this.avatarImg.style.objectFit = 'contain';
     this.avatarImg.alt = '';
     this.avatarWrap.appendChild(this.avatarImg);
+
+    // emoji 兜底（无 avatar 文件 / 加载失败时显示，避免空 src 破图）
+    this.emojiFallback = document.createElement('div');
+    this.emojiFallback.style.fontSize = '44px';
+    this.emojiFallback.style.lineHeight = '1';
+    this.emojiFallback.style.display = 'none';
+    this.avatarWrap.appendChild(this.emojiFallback);
 
     this.name = this.$tag('div', 'visitor-name', '');
     this.name.style.fontWeight = '700';
@@ -63,10 +71,25 @@ export class VisitorUI extends BaseUI {
     void this.el.offsetWidth;
     this.el.classList.add('anim-slide-up');
 
-    this.avatarImg.src = v.avatar ? `assets/images/characters/${v.avatar}` : '';
-    this.avatarImg.onerror = () => { this.avatarImg.alt = v.emoji || '🐾'; };
+    this.avatarImg.onerror = null;
+    if (v.avatar) {
+      this.avatarImg.style.display = '';
+      this.emojiFallback.style.display = 'none';
+      this.avatarImg.src = `assets/images/characters/${v.avatar}`;
+      this.avatarImg.onerror = () => {
+        this.avatarImg.style.display = 'none';
+        this.emojiFallback.textContent = v.emoji || '🐾';
+        this.emojiFallback.style.display = '';
+      };
+    } else {
+      // 不设空 src —— 空字符串会被浏览器当成非法图片 URL 渲染破图
+      this.avatarImg.removeAttribute('src');
+      this.avatarImg.style.display = 'none';
+      this.emojiFallback.textContent = v.emoji || '🐾';
+      this.emojiFallback.style.display = '';
+    }
     this.name.textContent = v.name + (v.rarity === 'rare' ? ' ✨' : v.rarity === 'special' ? ' 🌟' : '');
     this.dialogue.textContent = v.dialogue || '';
-    this.hint.textContent = `💡 ${v.hint || ''}`;
+    this.hint.innerHTML = v.hint ? iconLabel(ICONS.bulb, v.hint) : '';
   }
 }

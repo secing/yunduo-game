@@ -1,15 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="rain1" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FF9E9E"/>
-      <stop offset="100%" stop-color="#E85C5C"/>
+    <linearGradient id="cl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E8F2FA"/>
     </linearGradient>
   </defs>
-  <path d="M4 58 Q32 -6 60 58" fill="none" stroke="url(#rain1)" stroke-width="6" stroke-linecap="round"/>
-  <path d="M10 58 Q32 4 54 58" fill="none" stroke="#FFD98A" stroke-width="6" stroke-linecap="round"/>
-  <path d="M16 58 Q32 12 48 58" fill="none" stroke="#A7DDBB" stroke-width="6" stroke-linecap="round"/>
-  <path d="M22 58 Q32 20 42 58" fill="none" stroke="#91C9F7" stroke-width="6" stroke-linecap="round"/>
-  <!-- 云朵 -->
-  <ellipse cx="12" cy="56" rx="8" ry="4" fill="#FFF"/>
-  <ellipse cx="52" cy="56" rx="8" ry="4" fill="#FFF"/>
+  <ellipse cx="32" cy="58" rx="20" ry="3" fill="#4B4256" opacity="0.07"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M11 49a21 21 0 0 1 42 0" stroke="#F28FA9" stroke-width="4.4"/>
+    <path d="M15.6 49a16.4 16.4 0 0 1 32.8 0" stroke="#F7B36B" stroke-width="4.4"/>
+    <path d="M20.2 49a11.8 11.8 0 0 1 23.6 0" stroke="#FFD36E" stroke-width="4.4"/>
+    <path d="M24.8 49a7.2 7.2 0 0 1 14.4 0" stroke="#9FD8A8" stroke-width="4.4"/>
+  </g>
+  <g fill="url(#cl)" stroke="#DCE8F2" stroke-width="1">
+    <ellipse cx="11" cy="50" rx="7" ry="4.6"/>
+    <ellipse cx="8.6" cy="47.4" rx="3.4" ry="2.8"/>
+    <ellipse cx="53" cy="50" rx="7" ry="4.6"/>
+    <ellipse cx="55.4" cy="47.4" rx="3.4" ry="2.8"/>
+  </g>
 </svg>

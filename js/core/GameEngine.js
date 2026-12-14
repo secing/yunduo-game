@@ -60,6 +60,7 @@ export class GameEngine {
     this._boundTimeUp     = () => this._onTimeUp();
     this._boundSubmit     = (payload) => this._onPackageSubmit(payload);
     this._boundTimeUpdate = ({ remaining }) => this.state.setRemainingTime(remaining);
+    this._nextTimer       = null;   // 切访客的延迟句柄
 
     this._wire();
   }
@@ -70,10 +71,12 @@ export class GameEngine {
 
   /** 开始新一局（从任何 phase 都可调用，会重置状态） */
   start() {
+    this._clearNextTimer();
     // 先清理旧监听（TimerManager 内部 clearInterval 已做了）
     this.state.resetRound();
     this.state.setPhase(PHASES.READY);
     this.packageMgr.clearAll();
+    this.events.clear();
 
     // 切换第一位访客（会触发 VISITOR_CHANGED）
     const firstVisitor = this.visitors.pick();
@@ -83,6 +86,19 @@ export class GameEngine {
     this.state.setPhase(PHASES.PLAYING);
     this.timer.start(GAME_CONFIG.duration);
     this.emitter.emit(EVENTS.GAME_STARTED, { duration: GAME_CONFIG.duration });
+  }
+
+  /** 中途退出（返回首页 / 进入图鉴）：停止计时、清空局内状态，避免"诈尸"到结算页 */
+  abort() {
+    this._clearNextTimer();
+    this.timer.stop();
+    this.events.clear();
+    this.packageMgr.clearAll();
+    if (this.state.phase !== PHASES.HOME) {
+      this.state.resetRound();
+      this.state.setPhase(PHASES.HOME);
+      this.emitter.emit(EVENTS.GAME_ABORTED);
+    }
   }
 
   pause() {
@@ -120,6 +136,7 @@ export class GameEngine {
   }
 
   _onTimeUp() {
+    this._clearNextTimer();
     this.timer.stop();
     this.state.setPhase(PHASES.GAME_OVER);
     this._finalizeRound();
@@ -147,12 +164,26 @@ export class GameEngine {
       this.emitter.emit(EVENTS.VISITOR_COMPLETED, { recipe: result });
 
       // 切换下一位访客（延迟，让动画跑完）
-      setTimeout(() => this._nextVisitor(), 700);
+      this._clearNextTimer();
+      this._nextTimer = setTimeout(() => {
+        this._nextTimer = null;
+        // 期间玩家可能已退出游戏，此时不能把 phase 拉回 PLAYING
+        if (this.state.phase !== PHASES.VISITOR_COMPLETE) return;
+        this._nextVisitor();
+      }, 700);
     } else {
       // 配方失败 → 温和提示，连击归零
       this.emitter.emit(EVENTS.RECIPE_FAILED, result);
       this.state.resetCombo();
+      this.emitter.emit(EVENTS.COMBO_CHANGED, { combo: 0 });
       this.packageMgr.clearAll();  // 清空槽位，让玩家重新来
+    }
+  }
+
+  _clearNextTimer() {
+    if (this._nextTimer) {
+      clearTimeout(this._nextTimer);
+      this._nextTimer = null;
     }
   }
 
@@ -165,6 +196,9 @@ export class GameEngine {
   }
 
   _finalizeRound() {
+    // 防止重复结算（TIME_UP 与手动调用可能叠加）
+    if (this.state.phase === PHASES.RESULT) return;
+
     // 把本轮结果汇总并写入持久化存档
     const s = this.state.snapshot();
     const p = { ...this.state.persistent };

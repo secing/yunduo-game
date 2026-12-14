@@ -1,13 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="envBody" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#A8D8F7"/>
-      <stop offset="100%" stop-color="#7EC4F0"/>
+    <linearGradient id="env" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B7DFF9"/>
+      <stop offset="100%" stop-color="#7BB8E6"/>
+    </linearGradient>
+    <linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CDE9FB"/>
+      <stop offset="100%" stop-color="#9CCDF2"/>
     </linearGradient>
   </defs>
-  <rect x="8" y="18" width="48" height="30" rx="3" fill="url(#envBody)" stroke="#5FA8DC" stroke-width="1.5"/>
-  <path d="M8 18 L32 36 L56 18" stroke="#5FA8DC" stroke-width="1.5" fill="none"/>
-  <rect x="8" y="40" width="48" height="8" fill="#6DB6E0"/>
-  <circle cx="50" cy="45" r="6" fill="#FFE082" stroke="#E09F3E" stroke-width="1"/>
-  <path d="M47 45 L50 48 L54 44" stroke="#FFF" stroke-width="1.5" fill="none"/>
+  <ellipse cx="32" cy="55" rx="21" ry="3.2" fill="#4B4256" opacity="0.07"/>
+  <rect x="8" y="17" width="48" height="32" rx="4" fill="url(#env)" stroke="#5F9FD0" stroke-width="1.3"/>
+  <path d="M8.6 19.2L32 37.6l23.4-18.4" fill="url(#envFlap)" stroke="#5F9FD0" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M9 47.4L25 34.6M55 47.4L39 34.6" stroke="#5F9FD0" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+  <rect x="43" y="21.6" width="8.6" height="9.6" rx="1" fill="#FFF8EC" stroke="#E3D6C2" stroke-width="0.9"/>
+  <path d="M45 24.4h4.6M45 26.6h4.6M45 28.8h3" stroke="#DCCDB4" stroke-width="0.8"/>
+  <path d="M13 33.6c1.8 1.6 4-1 5.8.6s4-1.6 5.8 0" stroke="#FFF" stroke-width="1.5" fill="none" opacity="0.7" stroke-linecap="round"/>
 </svg>
