@@ -6,7 +6,7 @@
 
 import { BaseUI } from './BaseUI.js';
 import { EVENTS } from '../core/EventManager.js';
-import { ICONS, iconLabel } from './Icons.js';
+import { icon } from './Icons.js';
 
 export class VisitorUI extends BaseUI {
   mount(parentEl) {
@@ -47,9 +47,8 @@ export class VisitorUI extends BaseUI {
     this.dialogue.style.textAlign = 'center';
     this.dialogue.style.padding = '0 8px';
 
-    this.hint = this.$tag('div', 'cloud-tag', '');
-    this.hint.style.maxWidth = '80%';
-    this.hint.style.fontSize = '12px';
+    this.hint = this.$tag('div', 'cloud-tag visitor-hint');
+    this.hint.style.maxWidth = '86%';
 
     el.appendChild(this.avatarWrap);
     el.appendChild(this.name);
@@ -90,6 +89,14 @@ export class VisitorUI extends BaseUI {
     }
     this.name.textContent = v.name + (v.rarity === 'rare' ? ' ✨' : v.rarity === 'special' ? ' 🌟' : '');
     this.dialogue.textContent = v.dialogue || '';
-    this.hint.innerHTML = v.hint ? iconLabel(ICONS.bulb, v.hint) : '';
+    // 材料提示：把组合部分（如「信纸 + 信封 + 邮票」）放大加粗，一眼看清
+    if (v.hint) {
+      const [combo, ...rest] = v.hint.split('，');
+      this.hint.innerHTML =
+        icon('bulb', 22) +
+        `<span><b class="hint-combo">${combo}</b>${rest.length ? '，' + rest.join('，') : ''}</span>`;
+    } else {
+      this.hint.innerHTML = '';
+    }
   }
 }
