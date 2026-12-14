@@ -139,11 +139,20 @@
 }
 
 /* ========== 图鉴页 ========== */
+.collection-progress {
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(85, 76, 100, 0.55);
+  margin-top: 6px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
 .collection-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  padding-top: 16px;
+  padding-top: 8px;
 }
 
 .collection-card {
@@ -155,19 +164,58 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: 10px 8px;
   text-align: center;
-  gap: 4px;
+  gap: 5px;
 }
 
-.collection-card img,
-.collection-card > div[style*="border-radius"] {
+.collection-avatar {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
   filter: drop-shadow(0 3px 5px rgba(85, 76, 100, 0.12));
 }
 
+/* 未解锁：灰阶剪影，保留轮廓但不暴露颜色与细节 */
+.collection-avatar.is-locked {
+  filter: grayscale(1) brightness(0.32) opacity(0.30);
+}
+
+.collection-emoji {
+  font-size: 34px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.collection-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.collection-card.is-locked .collection-name {
+  color: rgba(85, 76, 100, 0.45);
+  letter-spacing: 1px;
+}
+
+.collection-tip {
+  font-size: 10px;
+  line-height: 1.35;
+  color: rgba(85, 76, 100, 0.42);
+}
+
+.collection-hint {
+  font-size: 10px;
+  line-height: 1.45;
+  color: rgba(85, 76, 100, 0.6);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .collection-card.is-locked {
-  background: rgba(85,76,100,0.06);
-  color: rgba(85,76,100,0.4);
+  background: linear-gradient(180deg, #F4EFF3 0%, #EFE8EE 100%);
 }
 
 /* 提交按钮可提交态：仅做柔光呼吸，不做缩放（缩放会让按钮"抖"，影响点击） */
