@@ -157,6 +157,26 @@
   color: rgba(85, 76, 100, 0.55);
 }
 
+/* 7 天签到进度点 */
+.streak-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.streak-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(85, 76, 100, 0.12);
+  transition: background .2s ease, box-shadow .2s ease;
+}
+
+.streak-dot.is-on {
+  background: linear-gradient(135deg, #FFD98A 0%, #FFC85A 100%);
+  box-shadow: 0 2px 6px rgba(255, 200, 90, 0.5);
+}
+
 .meta-btn {
   min-height: 38px;
   border: none;
@@ -302,6 +322,22 @@
   margin-bottom: 16px;
 }
 
+/* 刷新本档纪录：金色小徽章 */
+.new-record {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: -6px auto 14px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFE3A8 0%, #FFC85A 100%);
+  color: #8A5A12;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(255, 200, 90, 0.45);
+  animation: success-pulse .7s ease-out both;
+}
+
 .result-stat {
   display: flex;
   justify-content: space-between;
@@ -339,6 +375,7 @@
 }
 
 .collection-card {
+  position: relative;
   aspect-ratio: 3 / 4;
   background: #fff;
   border-radius: var(--radius-md);
@@ -350,6 +387,30 @@
   padding: 10px 8px;
   text-align: center;
   gap: 5px;
+}
+
+/* 稀有度角标 */
+.rarity-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #EEF4FA;
+  color: #7A8FA6;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.rarity-tag.rarity-rare {
+  background: #FFF1D6;
+  color: #B8791C;
+}
+
+.rarity-tag.rarity-special {
+  background: #FBE4F0;
+  color: #B0508A;
 }
 
 .collection-avatar {

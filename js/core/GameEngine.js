@@ -251,7 +251,9 @@ export class GameEngine {
     const p = { ...this.state.persistent };
     p.totalGames += 1;
     if (!p.bestScores) p.bestScores = {};
-    if (s.score > (p.bestScores[tier] || 0)) p.bestScores[tier] = s.score;  // 排行榜按档位
+    const prevBest = p.bestScores[tier] || 0;
+    const isNewBest = s.score > prevBest && s.score > 0;                     // 是否刷新本档纪录
+    if (s.score > prevBest) p.bestScores[tier] = s.score;                   // 排行榜按档位
     if (s.score > p.bestScore) p.bestScore = s.score;                       // 全局最佳（兼容旧数据）
     p.totalStamps += s.stampsThisRound;
     p.totalCoins  += s.coinsThisRound;
@@ -276,6 +278,7 @@ export class GameEngine {
       stamps:         s.stampsThisRound,
       coins:          s.coinsThisRound,
       bestScore:      p.bestScores[tier] || 0,
+      isNewBest,
     });
   }
 }

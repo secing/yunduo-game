@@ -8,6 +8,12 @@
 import { BaseUI } from './BaseUI.js';
 import { ICONS, iconLabel } from './Icons.js';
 
+const RARITY_LABEL = {
+  common:  { label: '普通' },
+  rare:    { label: '稀有' },
+  special: { label: '特殊' },
+};
+
 export class CollectionUI extends BaseUI {
   mount() {
     this.clearRoot();
@@ -80,14 +86,25 @@ export class CollectionUI extends BaseUI {
       // 名字（未解锁显示 ？？？）
       card.appendChild(this.$tag('div', 'collection-name', isLocked ? '？？？' : v.name));
 
-      // 副标题：未解锁给出解锁方式，已解锁给出愿望提示
+      // 稀有度角标（已解锁时展示收集价值）
+      if (!isLocked) {
+        const rar = RARITY_LABEL[v.rarity] || RARITY_LABEL.common;
+        card.appendChild(this.$tag('div', 'rarity-tag rarity-' + (v.rarity || 'common'), rar.label));
+      }
+
+      // 副标题：未解锁给出解锁方式，已解锁给出愿望示例
       if (isLocked) {
         const tip = v.rarity === 'rare' ? '稀有访客 · 完成委托解锁'
                   : v.rarity === 'special' ? '特殊访客 · 完成委托解锁'
                   : '完成委托解锁';
         card.appendChild(this.$tag('div', 'collection-tip', tip));
-      } else if (v.hint) {
-        card.appendChild(this.$tag('div', 'collection-hint', v.hint));
+      } else {
+        const reqIds = v.requestIds || (v.requestId ? [v.requestId] : []);
+        const wish = reqIds.length ? this.engine.recipes.find(reqIds[0]) : null;
+        if (wish) {
+          const extra = reqIds.length > 1 ? ` 等 ${reqIds.length} 种` : '';
+          card.appendChild(this.$tag('div', 'collection-hint', `愿望：${wish.name}${extra}`));
+        }
       }
 
       this.grid.appendChild(card);

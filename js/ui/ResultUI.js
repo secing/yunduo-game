@@ -54,6 +54,10 @@ export class ResultUI extends BaseUI {
     const resultTitle = this.$tag('div', 'result-title', `你的称号：${title.title}`);
     this.card.appendChild(resultTitle);
 
+    if (data.isNewBest) {
+      this.card.appendChild(this.$tag('div', 'new-record', '🎉 新纪录 · 刷新本档最佳'));
+    }
+
     const stats = [
       ['对局时长',   `${Math.round((data.tier || 60) / 60)} 分钟档`],
       ['本局得分',   data.score],

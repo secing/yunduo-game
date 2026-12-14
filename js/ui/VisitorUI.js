@@ -63,9 +63,26 @@ export class VisitorUI extends BaseUI {
     parentEl.appendChild(el);
 
     this.on(EVENTS.VISITOR_CHANGED, ({ visitor, rush }) => this._render(visitor, rush));
+    // 委托成功 / 失败时给头像一点情绪反馈
+    this.on(EVENTS.VISITOR_COMPLETED, () => this._react('anim-hop'));
+    this.on(EVENTS.RECIPE_FAILED, () => this._react('anim-headshake'));
     // 初次渲染（Engine.start() 已经 emit 过了，我们也订阅一下）
     const current = this.engine.visitors.current();
     if (current) this._render(current, this.engine.getState().rushOrder);
+  }
+
+  /** 头像情绪动效（呼吸动画在外层，这里只作用于头像本身，避免 transform 冲突） */
+  _react(className) {
+    for (const el of [this.avatarImg, this.emojiFallback]) {
+      el.classList.remove('anim-hop', 'anim-headshake');
+      void el.offsetWidth;
+      el.classList.add(className);
+    }
+    clearTimeout(this._reactTimer);
+    this._reactTimer = setTimeout(() => {
+      this.avatarImg.classList.remove(className);
+      this.emojiFallback.classList.remove(className);
+    }, 700);
   }
 
   _render(v, rush = false) {

@@ -138,6 +138,16 @@ export class HomeUI extends BaseUI {
                            <span class="meta-coins">连签 ${meta.streak} 天</span>`;
     dailyCard.appendChild(dailyHead);
 
+    // 7 天签到进度点：点亮的数量 = 当前连签周期进度
+    const streakRow = this.$tag('div', 'streak-dots');
+    const streak = meta.streak;
+    const filled = streak > 0 && streak % 7 === 0 ? 7 : streak % 7;
+    for (let i = 0; i < 7; i++) {
+      const dot = this.$tag('span', 'streak-dot' + (i < filled ? ' is-on' : ''));
+      streakRow.appendChild(dot);
+    }
+    dailyCard.appendChild(streakRow);
+
     const checkBtn = this.$tag('button', 'meta-btn meta-btn--ghost', '');
     if (meta.checkedInToday) {
       checkBtn.textContent = '今日已签到';

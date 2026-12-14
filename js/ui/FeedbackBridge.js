@@ -18,6 +18,8 @@ export class FeedbackBridge {
     this.sound.setEnabled(engine.state.persistent?.soundEnabled !== false);
 
     this._unsubs = [];
+    this._pendingSuccess = null;   // 成功文案暂存，等分数/金币合并成一条 Toast
+    this._pendingScore = 0;
     this._wire();
   }
 
@@ -31,10 +33,11 @@ export class FeedbackBridge {
       }
     });
 
-    // 配方成功 → 音效 + 分数 + 奖励 + Toast
+    // 配方成功 → 音效；文案先暂存，等分数与金币算好后合并成一条提示
     on(EVENTS.RECIPE_MATCHED, (result) => {
       this.sound.play('success', { volume: 0.9 });
-      Toast.show(result.recipe?.successText || '✓ 委托完成', 'success', { style: 'pop' });
+      this._pendingSuccess = result.recipe?.successText || '✓ 委托完成';
+      this._pendingScore = 0;
     });
 
     // 配方失败 → 音效 + 温和提示 + shake
@@ -44,14 +47,23 @@ export class FeedbackBridge {
       // 触发页面 shake —— 由 UI 层监听这个事件
     });
 
-    // 分数变化 → 浮动数字
+    // 分数变化 → 有成功提示时并入，避免一次委托弹三条
     on(EVENTS.SCORE_CHANGED, ({ delta }) => {
-      if (delta > 0) Toast.show(`+${delta}`, 'score', { style: 'float', duration: 900 });
+      if (delta <= 0) return;
+      if (this._pendingSuccess) { this._pendingScore = delta; return; }
+      Toast.show(`+${delta}`, 'score', { style: 'float', duration: 900 });
     });
 
-    // 奖励发放 → Toast
+    // 奖励发放 → 与成功文案合并成一条（成功 · +分 · +金币）
     on(EVENTS.REWARD_GRANTED, ({ stamps, coins }) => {
-      Toast.show(`${stamps} 枚邮票 · ${coins} 金币`, 'reward', { duration: 1400 });
+      if (this._pendingSuccess) {
+        const scorePart = this._pendingScore > 0 ? ` +${this._pendingScore} 分` : '';
+        Toast.show(`${this._pendingSuccess}${scorePart} · ${coins} 金币`, 'success', { duration: 1500 });
+        this._pendingSuccess = null;
+        this._pendingScore = 0;
+      } else {
+        Toast.show(`${stamps} 枚邮票 · ${coins} 金币`, 'reward', { duration: 1400 });
+      }
     });
 
     // 游戏结束 → 停 bgm + 静音
@@ -60,6 +72,8 @@ export class FeedbackBridge {
     });
     on(EVENTS.GAME_FINISHED, () => {
       this.sound.stopAll();
+      this._pendingSuccess = null;
+      this._pendingScore = 0;
     });
 
     // 访客切换 → slide 已由 VisitorUI 自己的 anim-slide-up 处理
@@ -103,6 +117,8 @@ export class FeedbackBridge {
 
     // 中途退出：清理音效与浮层
     on(EVENTS.GAME_ABORTED, () => {
+      this._pendingSuccess = null;
+      this._pendingScore = 0;
       this.sound.stopAll();
       Toast.clear();
     });
