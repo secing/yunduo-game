@@ -83,4 +83,6 @@ export const EVENTS = Object.freeze({
   SCORE_CHANGED:       'SCORE_CHANGED',
   COMBO_CHANGED:       'COMBO_CHANGED',
   REWARD_GRANTED:      'REWARD_GRANTED',
+  GAME_EVENT_TRIGGERED:'GAME_EVENT_TRIGGERED',   // P1 特殊事件触发
+  GAME_EVENT_ENDED:    'GAME_EVENT_ENDED',       // P1 特殊事件过期
 });

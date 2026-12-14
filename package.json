@@ -1,0 +1,16 @@
+{
+  "name": "yunduo-game",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "云朵邮局 Cloud Post Office — healing casual HTML5 interactive game for Douyin Interactive Spaces",
+  "scripts": {
+    "serve": "python -m http.server 8080",
+    "smoke": "node test_smoke.mjs",
+    "e2e": "node test_e2e.mjs",
+    "check": "for %f in (js\\*.js js\\core\\*.js js\\modules\\*.js js\\ui\\*.js js\\data\\*.js js\\platform\\*.js) do node --check %f"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}

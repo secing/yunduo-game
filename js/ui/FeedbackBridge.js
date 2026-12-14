@@ -63,6 +63,15 @@ export class FeedbackBridge {
     });
 
     // 访客切换 → slide 已由 VisitorUI 自己的 anim-slide-up 处理
+
+    // P1 特殊事件横幅
+    on(EVENTS.GAME_EVENT_TRIGGERED, (ev) => {
+      Toast.show(`✨ ${ev.name} — ${ev.description}`, 'info', { duration: ev.durationMs > 0 ? ev.durationMs : 1800 });
+      this.sound.play('bgm', { volume: 0.4 });
+    });
+    on(EVENTS.GAME_EVENT_ENDED, ({ eventId }) => {
+      // Toast.show('效果结束', 'info', { duration: 800 });  // 太吵，静默结束
+    });
   }
 
   /** 页面切后台 / 前台静音切换 */

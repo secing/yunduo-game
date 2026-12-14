@@ -25,6 +25,7 @@ import { PackageManager }    from '../modules/PackageManager.js';
 import { ScoreManager }      from '../modules/ScoreManager.js';
 import { RewardManager }     from '../modules/RewardManager.js';
 import { CollectionManager } from '../modules/CollectionManager.js';
+import { GameEventManager }  from '../modules/GameEventManager.js';
 
 export class GameEngine {
   constructor() {
@@ -51,6 +52,10 @@ export class GameEngine {
     this.score       = new ScoreManager(this.emitter, this.state);
     this.rewards     = new RewardManager(this.emitter, this.state, this.storage);
     this.collection  = new CollectionManager(this.emitter, this.state, this.storage);
+    this.events      = new GameEventManager(this.emitter, this.timer);
+
+    // 让 ScoreManager 能读到事件倍率（通过闭包引用）
+    this.score.bindEventsSource(() => this.events);
 
     this._boundTimeUp     = () => this._onTimeUp();
     this._boundSubmit     = (payload) => this._onPackageSubmit(payload);
@@ -135,6 +140,7 @@ export class GameEngine {
       this.score.onSuccess(result, this.visitors.current());
       this.rewards.onSuccess(result, this.visitors.current());
       this.collection.tryUnlock();
+      this.events.tryTrigger();
       this.emitter.emit(EVENTS.COMBO_CHANGED, { combo: this.state.combo });
 
       this.state.setPhase(PHASES.VISITOR_COMPLETE);
