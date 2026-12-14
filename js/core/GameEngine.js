@@ -1,0 +1,188 @@
+// ============================================================================
+// GameEngine · 主引擎
+// 职责：
+//   - 一次性实例化所有模块，防止重复进入游戏时创建多份
+//   - 管理游戏 phase 状态机
+//   - 协调模块间的业务流程（访客切换 → 道具选择 → 配方匹配 → 得分 → 奖励）
+//   - 对外暴露 start() / pause() / resume() / finish() 等有限 API
+// 不负责：
+//   - 具体 UI 绘制（UI 层订阅事件 + 读取 GameState.snapshot()）
+//   - 具体配方匹配算法（交给 RecipeManager）
+//   - 具体访客数据内容（数据层负责）
+// ============================================================================
+
+import { GAME_CONFIG } from '../config.js';
+import { EventManager, EVENTS } from './EventManager.js';
+import { StorageManager }        from './StorageManager.js';
+import { GameState, PHASES }     from './GameState.js';
+import { TimerManager }          from './TimerManager.js';
+
+// 业务模块——批次 C 会实现，这里先占位，主引擎引用接口
+import { VisitorManager }    from '../modules/VisitorManager.js';
+import { ItemManager }       from '../modules/ItemManager.js';
+import { RecipeManager }     from '../modules/RecipeManager.js';
+import { PackageManager }    from '../modules/PackageManager.js';
+import { ScoreManager }      from '../modules/ScoreManager.js';
+import { RewardManager }     from '../modules/RewardManager.js';
+import { CollectionManager } from '../modules/CollectionManager.js';
+
+export class GameEngine {
+  constructor() {
+    if (GameEngine._instance) {
+      console.warn('[GameEngine] 已存在实例，复用单例');
+      return GameEngine._instance;
+    }
+    GameEngine._instance = this;
+
+    // 核心
+    this.emitter  = new EventManager();
+    this.storage  = new StorageManager();
+    this.state    = new GameState();
+    this.timer    = new TimerManager(this.emitter);
+
+    // 把持久化存档注入 GameState
+    this.state.setPersistent(this.storage.load());
+
+    // 业务模块
+    this.visitors    = new VisitorManager(this.emitter);
+    this.items       = new ItemManager(this.emitter);
+    this.recipes     = new RecipeManager(this.emitter);
+    this.packageMgr  = new PackageManager(this.emitter, GAME_CONFIG.slotCount);
+    this.score       = new ScoreManager(this.emitter, this.state);
+    this.rewards     = new RewardManager(this.emitter, this.state, this.storage);
+    this.collection  = new CollectionManager(this.emitter, this.state, this.storage);
+
+    this._boundTimeUp     = () => this._onTimeUp();
+    this._boundSubmit     = (payload) => this._onPackageSubmit(payload);
+    this._boundTimeUpdate = ({ remaining }) => this.state.setRemainingTime(remaining);
+
+    this._wire();
+  }
+
+  // ---- 对外 API ----
+  getState()  { return this.state.snapshot(); }
+  getPhase()  { return this.state.phase; }
+
+  /** 开始新一局（从任何 phase 都可调用，会重置状态） */
+  start() {
+    // 先清理旧监听（TimerManager 内部 clearInterval 已做了）
+    this.state.resetRound();
+    this.state.setPhase(PHASES.READY);
+    this.packageMgr.clearAll();
+
+    // 切换第一位访客（会触发 VISITOR_CHANGED）
+    const firstVisitor = this.visitors.pick();
+    this.state.setCurrentVisitor(firstVisitor.id);
+    this.emitter.emit(EVENTS.VISITOR_CHANGED, { visitor: firstVisitor });
+
+    this.state.setPhase(PHASES.PLAYING);
+    this.timer.start(GAME_CONFIG.duration);
+    this.emitter.emit(EVENTS.GAME_STARTED, { duration: GAME_CONFIG.duration });
+  }
+
+  pause() {
+    if (this.state.phase !== PHASES.PLAYING) return;
+    this.timer.pause();
+    this.state.setPhase(PHASES.GAME_PAUSED);
+    this.emitter.emit(EVENTS.GAME_PAUSED);
+  }
+
+  resume() {
+    if (this.state.phase !== PHASES.GAME_PAUSED) return;
+    this.timer.resume();
+    this.state.setPhase(PHASES.PLAYING);
+    this.emitter.emit(EVENTS.GAME_RESUMED);
+  }
+
+  /** 手动提交包裹（UI 层调用） */
+  submitPackage() {
+    if (this.state.phase !== PHASES.PLAYING) return;
+    this.packageMgr.submit();
+  }
+
+  /** 清理（页面销毁 / 重新进入） */
+  destroy() {
+    this.timer.stop();
+    this.emitter.clear();
+    GameEngine._instance = null;
+  }
+
+  // ---- 内部 ----
+  _wire() {
+    this.emitter.on(EVENTS.TIME_UP,      this._boundTimeUp);
+    this.emitter.on(EVENTS.TIME_UPDATED, this._boundTimeUpdate);
+    this.emitter.on(EVENTS.PACKAGE_SUBMITTED, this._boundSubmit);
+  }
+
+  _onTimeUp() {
+    this.timer.stop();
+    this.state.setPhase(PHASES.GAME_OVER);
+    this._finalizeRound();
+  }
+
+  _onPackageSubmit({ slotIds }) {
+    // 必须 PLAYING phase
+    if (this.state.phase !== PHASES.PLAYING) return;
+
+    // 配方匹配
+    const result = this.recipes.match(slotIds, this.visitors.currentRecipeId);
+
+    if (result.matched) {
+      this.emitter.emit(EVENTS.RECIPE_MATCHED, result);
+      // 先自增 combo —— Score / Reward 模块都依赖最新的 combo 值
+      this.state.incCombo();
+      this.state.incCompleted();
+      this.score.onSuccess(result, this.visitors.current());
+      this.rewards.onSuccess(result, this.visitors.current());
+      this.collection.tryUnlock();
+      this.emitter.emit(EVENTS.COMBO_CHANGED, { combo: this.state.combo });
+
+      this.state.setPhase(PHASES.VISITOR_COMPLETE);
+      this.emitter.emit(EVENTS.VISITOR_COMPLETED, { recipe: result });
+
+      // 切换下一位访客（延迟，让动画跑完）
+      setTimeout(() => this._nextVisitor(), 700);
+    } else {
+      // 配方失败 → 温和提示，连击归零
+      this.emitter.emit(EVENTS.RECIPE_FAILED, result);
+      this.state.resetCombo();
+      this.packageMgr.clearAll();  // 清空槽位，让玩家重新来
+    }
+  }
+
+  _nextVisitor() {
+    const nxt = this.visitors.pick();
+    this.state.setCurrentVisitor(nxt.id);
+    this.packageMgr.clearAll();
+    this.state.setPhase(PHASES.PLAYING);
+    this.emitter.emit(EVENTS.VISITOR_CHANGED, { visitor: nxt });
+  }
+
+  _finalizeRound() {
+    // 把本轮结果汇总并写入持久化存档
+    const s = this.state.snapshot();
+    const p = { ...this.state.persistent };
+    p.totalGames += 1;
+    if (s.score > p.bestScore) p.bestScore = s.score;
+    p.totalStamps += s.stampsThisRound;
+    p.totalCoins  += s.coinsThisRound;
+    // 合并解锁
+    const set = new Set([...(p.unlockedVisitors || []), ...this.collection.unlockedSoFar()]);
+    p.unlockedVisitors = [...set];
+
+    this.state.setPersistent(p);
+    this.storage.save(p);
+
+    this.state.setPhase(PHASES.RESULT);
+    this.emitter.emit(EVENTS.GAME_FINISHED, {
+      score:          s.score,
+      maxCombo:       s.maxCombo,
+      completed:      s.completedVisitors,
+      stamps:         s.stampsThisRound,
+      coins:          s.coinsThisRound,
+      bestScore:      p.bestScore,
+    });
+  }
+}
+
+GameEngine._instance = null;

@@ -36,6 +36,11 @@ yarn-error.log*
 $RECYCLE.BIN/
 System Volume Information/
 
+# TRAE 工具生成的分享包 / 冒烟测试
+.trae-html-share-packages/
+test_smoke.mjs
+test_*.mjs
+
 # 临时文件
 *.tmp
 *.bak

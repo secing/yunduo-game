@@ -1,0 +1,71 @@
+// ============================================================================
+// ResultUI · 结算页
+// 订阅 GAME_FINISHED
+// ============================================================================
+
+import { BaseUI } from './BaseUI.js';
+import { EVENTS } from '../core/EventManager.js';
+
+const TITLES = [
+  { min: 0,    title: '邮递员新人',    emoji: '📪' },
+  { min: 100,  title: '云朵邮递员',    emoji: '☁️' },
+  { min: 500,  title: '温暖小天使',    emoji: '💝' },
+  { min: 1000, title: '星星收藏家',    emoji: '⭐' },
+  { min: 2000, title: '邮局经营大师',  emoji: '👑' },
+];
+
+function computeTitle(score) {
+  let pick = TITLES[0];
+  for (const t of TITLES) if (score >= t.min) pick = t;
+  return pick;
+}
+
+export class ResultUI extends BaseUI {
+  mount() {
+    this.clearRoot();
+    const el = this.$tag('div', 'page result-page');
+    this.el = el;
+
+    this.card = this.$tag('div', 'result-card');
+    el.appendChild(this.card);
+    this.root.appendChild(el);
+
+    this.on(EVENTS.GAME_FINISHED, (data) => this._render(data));
+  }
+
+  _render(data) {
+    this.card.innerHTML = '';
+    const title = computeTitle(data.score);
+
+    const avatar = this.$tag('div', 'result-avatar', title.emoji);
+    this.card.appendChild(avatar);
+
+    const resultTitle = this.$tag('div', 'result-title', `你的称号：${title.title}`);
+    this.card.appendChild(resultTitle);
+
+    const stats = [
+      ['本局得分',   data.score],
+      ['完成委托',   `${data.completed} 个`],
+      ['最大连击',   `×${data.maxCombo}`],
+      ['获得邮票',   `${data.stamps} 枚`],
+      ['获得金币',   `${data.coins}`],
+      ['历史最佳',   data.bestScore],
+    ];
+    for (const [label, value] of stats) {
+      const row = this.$tag('div', 'result-stat');
+      row.appendChild(this.$tag('span', 'label', label));
+      row.appendChild(this.$tag('span', 'value', value));
+      this.card.appendChild(row);
+    }
+
+    // 按钮
+    const actions = this.$tag('div', 'result-actions');
+    const again = this.$tag('button', 'btn', '🔁 再玩一次');
+    again.addEventListener('click', () => this.engine.start());
+    const home = this.$tag('button', 'btn btn--ghost', '🏠 返回首页');
+    home.addEventListener('click', () => this.engine.emitter.emit('UI:go_home'));
+    actions.appendChild(again);
+    actions.appendChild(home);
+    this.card.appendChild(actions);
+  }
+}

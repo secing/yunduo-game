@@ -1,0 +1,135 @@
+// ============================================================================
+// main.js · 启动入口
+// 1. 数据校验（开发期拦截错误）
+// 2. 实例化 GameEngine（单例）
+// 3. UI 路由：根据事件切换页面
+// 4. 平台生命周期：后台 pause / 前台 resume
+// ============================================================================
+
+import { GameEngine }            from './core/GameEngine.js';
+import { EVENTS }                from './core/EventManager.js';
+import { PlatformAdapter }       from './platform/PlatformAdapter.js';
+
+import { HomeUI }        from './ui/HomeUI.js';
+import { GameUI }        from './ui/GameUI.js';
+import { VisitorUI }     from './ui/VisitorUI.js';
+import { PackageUI }     from './ui/PackageUI.js';
+import { ResultUI }      from './ui/ResultUI.js';
+import { CollectionUI }  from './ui/CollectionUI.js';
+
+// ---- 数据校验 ----
+import { VISITORS } from './data/visitors.js';
+import { ITEMS }    from './data/items.js';
+import { RECIPES }  from './data/recipes.js';
+
+function validateData() {
+  const errors = [];
+  const ids = new Set();
+  const itemIds = new Set(ITEMS.map(i => i.id));
+  const recipeIds = new Set(RECIPES.map(r => r.id));
+
+  for (const v of VISITORS) {
+    if (ids.has(v.id)) errors.push(`访客 ID 重复: ${v.id}`);
+    ids.add(v.id);
+    if (!recipeIds.has(v.requestId)) errors.push(`访客 ${v.id} 的 requestId ${v.requestId} 不存在`);
+    if (!v.emoji && !v.avatar) errors.push(`访客 ${v.id} 缺少 emoji/avatar`);
+  }
+  ids.clear();
+  for (const it of ITEMS) {
+    if (ids.has(it.id)) errors.push(`道具 ID 重复: ${it.id}`);
+    ids.add(it.id);
+    if (!it.emoji && !it.icon) errors.push(`道具 ${it.id} 缺少 emoji/icon`);
+  }
+  ids.clear();
+  for (const r of RECIPES) {
+    if (ids.has(r.id)) errors.push(`配方 ID 重复: ${r.id}`);
+    ids.add(r.id);
+    for (const ing of r.ingredients) {
+      if (!itemIds.has(ing)) errors.push(`配方 ${r.id} 引用了不存在的道具 ID ${ing}`);
+    }
+  }
+
+  if (errors.length > 0) {
+    console.error('[main.js] 数据校验失败：');
+    errors.forEach(e => console.error('  ✗', e));
+    throw new Error('数据校验失败，见控制台');
+  } else {
+    console.log(`[main.js] 数据校验通过 ✓ (${VISITORS.length} 访客 / ${ITEMS.length} 道具 / ${RECIPES.length} 配方)`);
+  }
+}
+
+try { validateData(); }
+catch (err) {
+  // 数据错误直接抛，阻断启动（开发期安全）
+  document.body.innerHTML = `<div style="padding:24px;color:#F49E9E;font-family:monospace">${err.message}</div>`;
+  throw err;
+}
+
+// ---- 启动 ----
+const app = document.getElementById('app');
+const engine = new GameEngine();
+
+// UI 实例管理
+let currentUI = null;
+let currentSubUI = null;
+
+function mountHome() {
+  disposeAll();
+  currentUI = new HomeUI(app, engine);
+  currentUI.mount();
+}
+
+function mountGame() {
+  disposeAll();
+  currentUI = new GameUI(app, engine);
+  currentUI.mount();
+  // GameUI 创建了 .page 容器，里面挂 Visitor + Package
+  const pageEl = currentUI.el;
+  currentSubUI = {
+    visitor: new VisitorUI(app, engine),
+    package: new PackageUI(app, engine),
+  };
+  currentSubUI.visitor.mount(pageEl);
+  currentSubUI.package.mount(pageEl);
+}
+
+function mountResult() {
+  disposeAll();
+  currentUI = new ResultUI(app, engine);
+  currentUI.mount();
+}
+
+function mountCollection() {
+  disposeAll();
+  currentUI = new CollectionUI(app, engine);
+  currentUI.mount();
+}
+
+function disposeAll() {
+  if (currentSubUI) {
+    Object.values(currentSubUI).forEach(u => u.dispose && u.dispose());
+    currentSubUI = null;
+  }
+  if (currentUI) { currentUI.dispose(); currentUI = null; }
+}
+
+// ---- 事件路由 ----
+engine.emitter.on(EVENTS.GAME_STARTED,      () => mountGame());
+engine.emitter.on(EVENTS.GAME_FINISHED,     () => mountResult());
+engine.emitter.on('UI:go_home',             () => { engine.timer.stop(); mountHome(); });
+engine.emitter.on('UI:go_collection',       () => mountCollection());
+
+// ---- 平台生命周期 ----
+PlatformAdapter.onBackground(() => {
+  if (engine.getPhase() === 'PLAYING') engine.pause();
+});
+PlatformAdapter.onForeground(() => {
+  if (engine.getPhase() === 'GAME_PAUSED') engine.resume();
+});
+
+// ---- 首次渲染 ----
+mountHome();
+
+// 暴露到 window，方便浏览器控制台调试
+window.__game = engine;
+console.log('[main.js] ☁️ 云朵邮局 已启动');
