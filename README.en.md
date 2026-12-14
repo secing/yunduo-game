@@ -4,7 +4,6 @@
 
 A cozy, light-strategy interactive game built for [Douyin Interactive Spaces](https://bytedance.larkoffice.com/wiki/IoDqwLUjeiLyEYkX5z3cKBAyncc). You run a post office floating on clouds: animal villagers arrive with wishes, you combine three items into a package, complete commissions, earn stamps and coins, and unlock characters in the collection book.
 
-[![TRAE × Douyin Interactive Space](https://img.shields.io/badge/TRAE-Douyin%20Interactive-F97316)](https://forum.trae.cn/t/topic/611218)
 ![HTML5](https://img.shields.io/badge/HTML5-%23E34F26.svg?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-%231572B6.svg?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JS-ES6%2B-F7DF1E?logo=javascript&logoColor=black)
@@ -26,7 +25,6 @@ A cozy, light-strategy interactive game built for [Douyin Interactive Spaces](ht
 - [Configuration](#configuration)
 - [Development Phases](#development-phases)
 - [Compatibility & Fallbacks](#compatibility--fallbacks)
-- [TRAE Campaign](#trae-campaign)
 - [License](#license)
 
 ---
@@ -35,18 +33,18 @@ A cozy, light-strategy interactive game built for [Douyin Interactive Spaces](ht
 
 **Version 0.4 — gameplay, art, special events, platform adaptation and automated tests are complete.**
 
-| Module | Status | Notes |
-|---|---|---|
-| Core gameplay (visitor / items / recipes / slots / submit) | ✅ Done | Full 60-second round |
-| Score / combo / stamps / coins / result page | ✅ Done | Values below |
-| Collection book & unlocks | ✅ Done | Persisted locally |
-| Local save | ✅ Done | LocalStorage with in-memory fallback |
-| Art assets | ✅ Done | 19 hand-authored SVGs (6 characters / 12 items / 1 scene) |
-| Feedback motion | ✅ Done | Slot pulse, fail shake, visitor slide-in, score float, toasts |
-| Sound | ✅ Done | Real-time Web Audio synthesis (no audio files, instant toggle) |
-| Special events (P1) | ✅ Done | Double Score / Cloud Clock / Combo Fire |
-| Douyin Interactive adaptation | ✅ Done | Share / vibrate / fullscreen / lifecycle with web fallbacks |
-| Automated tests | ✅ Done | 16 E2E assertions green, 0 console errors |
+| Module                                                     | Status | Notes                                                          |
+| ---------------------------------------------------------- | ------ | -------------------------------------------------------------- |
+| Core gameplay (visitor / items / recipes / slots / submit) | ✅ Done | Full 60-second round                                           |
+| Score / combo / stamps / coins / result page               | ✅ Done | Values below                                                   |
+| Collection book & unlocks                                  | ✅ Done | Persisted locally                                              |
+| Local save                                                 | ✅ Done | LocalStorage with in-memory fallback                           |
+| Art assets                                                 | ✅ Done | 19 hand-authored SVGs (6 characters / 12 items / 1 scene)      |
+| Feedback motion                                            | ✅ Done | Slot pulse, fail shake, visitor slide-in, score float, toasts  |
+| Sound                                                      | ✅ Done | Real-time Web Audio synthesis (no audio files, instant toggle) |
+| Special events (P1)                                        | ✅ Done | Double Score / Cloud Clock / Combo Fire                        |
+| Douyin Interactive adaptation                              | ✅ Done | Share / vibrate / fullscreen / lifecycle with web fallbacks    |
+| Automated tests                                            | ✅ Done | 16 E2E assertions green, 0 console errors                      |
 
 **Out of scope:** backend, user accounts, cloud sync, realtime multiplayer, paid gacha.
 
@@ -98,31 +96,31 @@ Time up → result page → play again
 
 ### Score
 
-| Item | Value |
-|---|---|
-| Recipe base score | 100 (Starry Chest / Ocean Wish: 200) |
-| Rare visitor bonus | +100 |
-| Special visitor bonus | +200 |
-| Combo bonus | +20 per level (1st +0, 2nd +20, 3rd +40 …) |
+| Item                  | Value                                      |
+| --------------------- | ------------------------------------------ |
+| Recipe base score     | 100 (Starry Chest / Ocean Wish: 200)       |
+| Rare visitor bonus    | +100                                       |
+| Special visitor bonus | +200                                       |
+| Combo bonus           | +20 per level (1st +0, 2nd +20, 3rd +40 …) |
 
 Final score = (recipe + rarity + combo) × event multiplier
 
 ### Rewards
 
-| Item | Value |
-|---|---|
-| Stamps | 1 (rare +1, special +2) |
-| Coins | 10 + 5 × (combo − 1) (rare +20, special +30) |
+| Item   | Value                                        |
+| ------ | -------------------------------------------- |
+| Stamps | 1 (rare +1, special +2)                      |
+| Coins  | 10 + 5 × (combo − 1) (rare +20, special +30) |
 
 ### Special events (P1)
 
 Rolled after each successful commission (only one active at a time):
 
-| Event | Chance | Effect | Duration |
-|---|---|---|---|
-| Double Score | 8% | Score ×2 | 5 s |
-| Cloud Clock | 5% | +5 s remaining time | Instant |
-| Combo Fire | 10% | Combo bonus ×1.5 | 8 s |
+| Event        | Chance | Effect              | Duration |
+| ------------ | ------ | ------------------- | -------- |
+| Double Score | 8%     | Score ×2            | 5 s      |
+| Cloud Clock  | 5%     | +5 s remaining time | Instant  |
+| Combo Fire   | 10%    | Combo bonus ×1.5    | 8 s      |
 
 ### Collection unlocks
 
@@ -130,12 +128,12 @@ After 3 completed commissions, each success has a **40%** chance to unlock a not
 
 ### Titles (by final score)
 
-| Score | Title |
-|---|---|
-| 0+ | Rookie Postman |
-| 100+ | Cloud Postman |
-| 500+ | Warm Little Angel |
-| 1000+ | Star Collector |
+| Score | Title              |
+| ----- | ------------------ |
+| 0+    | Rookie Postman     |
+| 100+  | Cloud Postman      |
+| 500+  | Warm Little Angel  |
+| 1000+ | Star Collector     |
 | 2000+ | Post Office Master |
 
 ---
@@ -213,15 +211,15 @@ Dependency direction: **UI → Modules → Core → Data**; PlatformAdapter inje
 
 ### Theme colors
 
-| Name | Value | Usage |
-|---|---|---|
-| Primary sky-blue | `#91C9F7` | Main button, title accent |
-| Secondary mauve | `#F7CDE5` | Secondary button, combo |
-| Background cream | `#FFF7EF` | Page background |
-| Accent yellow | `#FFD98A` | Score, rewards |
-| Text deep-purple-gray | `#554C64` | Body text |
-| Success mint | `#A7DDBB` | Success feedback |
-| Danger coral | `#F49E9E` | Error, urgent |
+| Name                  | Value     | Usage                     |
+| --------------------- | --------- | ------------------------- |
+| Primary sky-blue      | `#91C9F7` | Main button, title accent |
+| Secondary mauve       | `#F7CDE5` | Secondary button, combo   |
+| Background cream      | `#FFF7EF` | Page background           |
+| Accent yellow         | `#FFD98A` | Score, rewards            |
+| Text deep-purple-gray | `#554C64` | Body text                 |
+| Success mint          | `#A7DDBB` | Success feedback          |
+| Danger coral          | `#F49E9E` | Error, urgent             |
 
 ---
 
@@ -337,13 +335,13 @@ node test_debug.mjs     # Asset loading + 3 interaction paths + broken-image sca
 
 Current baseline:
 
-| Check | Result |
-|---|---|
-| JS syntax (`node --check`) | 0 failures |
-| Smoke tests | 15 / 15 |
-| E2E (headless Chromium 390×844) | 16 / 16 |
-| Tap / drag / remove interactions | All pass |
-| Broken images / 404s / console errors | 0 |
+| Check                                 | Result     |
+| ------------------------------------- | ---------- |
+| JS syntax (`node --check`)            | 0 failures |
+| Smoke tests                           | 15 / 15    |
+| E2E (headless Chromium 390×844)       | 16 / 16    |
+| Tap / drag / remove interactions      | All pass   |
+| Broken images / 404s / console errors | 0          |
 
 ---
 
@@ -406,14 +404,14 @@ Edit `js/data/recipes.js`:
 
 Edit `GAME_CONFIG` in `js/config.js`:
 
-| Key | Meaning |
-|---|---|
-| `duration` | Seconds per round |
-| `slotCount` | Slots on the bench (3) |
-| `score.normal` | Base commission score |
-| `score.comboBonusPerStep` | Combo step bonus |
-| `reward.baseStamps` / `baseCoins` | Base rewards |
-| `visitor.specialRate` / `rareRate` | Rarity probabilities |
+| Key                                | Meaning                |
+| ---------------------------------- | ---------------------- |
+| `duration`                         | Seconds per round      |
+| `slotCount`                        | Slots on the bench (3) |
+| `score.normal`                     | Base commission score  |
+| `score.comboBonusPerStep`          | Combo step bonus       |
+| `reward.baseStamps` / `baseCoins`  | Base rewards           |
+| `visitor.specialRate` / `rareRate` | Rarity probabilities   |
 
 ### Startup validation
 
@@ -430,38 +428,29 @@ Failures print explicit console errors and halt startup.
 
 ## Development Phases
 
-| Phase | Focus | Status |
-|---|---|---|
-| **1. Init** | Directory, HTML/CSS skeleton, responsive | ✅ Done |
-| **2. Core Gameplay** | State machine, visitors, items, recipes, slots, drag, timer | ✅ Done |
-| **3. Rewards** | Score, combo, stamps/coins, result page, local save | ✅ Done |
-| **4. Art & Animation** | Characters, backgrounds, icons, motion, sound | ✅ Done |
-| **5. Test & Platform** | Touch, mouse, background pause, Douyin tt.* adaptation | ✅ Done |
-| **6. Publish** | Environment validation, demo video, submission | ⏳ Pending |
+| Phase                  | Focus                                                       | Status    |
+| ---------------------- | ----------------------------------------------------------- | --------- |
+| **1. Init**            | Directory, HTML/CSS skeleton, responsive                    | ✅ Done    |
+| **2. Core Gameplay**   | State machine, visitors, items, recipes, slots, drag, timer | ✅ Done    |
+| **3. Rewards**         | Score, combo, stamps/coins, result page, local save         | ✅ Done    |
+| **4. Art & Animation** | Characters, backgrounds, icons, motion, sound               | ✅ Done    |
+| **5. Test & Platform** | Touch, mouse, background pause, Douyin tt.* adaptation      | ✅ Done    |
+| **6. Publish**         | Environment validation, demo video, submission              | ⏳ Pending |
 
 ---
 
 ## Compatibility & Fallbacks
 
-| Capability | Fallback |
-|---|---|
-| LocalStorage unavailable | In-memory save for the session |
-| Image fails to load | Emoji / inline SVG placeholder, never a broken-image icon |
-| Web Audio unavailable | Silently skip sound, gameplay unaffected |
-| Douyin APIs missing | Web Share / Vibration fallback; capability hidden if neither exists |
-| Touch devices | Pointer Events; tap vs drag distinguished by threshold |
-| App backgrounded | Timer pauses automatically, resumes on return (timestamp-calibrated) |
-| `prefers-reduced-motion` | All animations reduced to ~0 |
-| Stale browser cache | No-cache headers from `server.mjs` + `?v=` asset versions |
-
----
-
-## TRAE Campaign
-
-This project is an entry for the **TRAE × Douyin Interactive Spaces** campaign.
-
-- Campaign thread: [forum.trae.cn/t/topic/611218](https://forum.trae.cn/t/topic/611218)
-- Douyin Interactive Spaces docs: [bytedance.larkoffice.com](https://bytedance.larkoffice.com/wiki/IoDqwLUjeiLyEYkX5z3cKBAyncc)
+| Capability               | Fallback                                                             |
+| ------------------------ | -------------------------------------------------------------------- |
+| LocalStorage unavailable | In-memory save for the session                                       |
+| Image fails to load      | Emoji / inline SVG placeholder, never a broken-image icon            |
+| Web Audio unavailable    | Silently skip sound, gameplay unaffected                             |
+| Douyin APIs missing      | Web Share / Vibration fallback; capability hidden if neither exists  |
+| Touch devices            | Pointer Events; tap vs drag distinguished by threshold               |
+| App backgrounded         | Timer pauses automatically, resumes on return (timestamp-calibrated) |
+| `prefers-reduced-motion` | All animations reduced to ~0                                         |
+| Stale browser cache      | No-cache headers from `server.mjs` + `?v=` asset versions            |
 
 ---
 
