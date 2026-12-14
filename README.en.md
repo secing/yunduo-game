@@ -55,7 +55,7 @@ A cozy, light-strategy interactive game built for [Douyin Interactive Spaces](ht
 
 ## Core Gameplay
 
-Players complete as many commissions as possible within **60 seconds**:
+Players complete as many commissions as possible before time runs out. Pick a **1 / 2 / 3 / 5 minute** round before starting (1 minute by default; best scores are tracked per tier):
 
 1. **Visitor arrives** — one of 6 animal villagers shows up with a wish and a hint.
 2. **Pick items** — the item tray shows 8 of 32 items; **tap to auto-place** or **drag into a specific slot**.
@@ -426,7 +426,8 @@ Edit `GAME_CONFIG` in `js/config.js`:
 
 | Key                                | Meaning                |
 | ---------------------------------- | ---------------------- |
-| `duration`                         | Seconds per round      |
+| `duration`                         | Default tier (seconds) |
+| `durationTiers`                    | Selectable tiers (60/120/180/300 s) |
 | `slotCount`                        | Slots on the bench (3) |
 | `score.normal`                     | Base commission score  |
 | `score.comboBonusPerStep`          | Combo step bonus       |

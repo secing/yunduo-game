@@ -52,12 +52,13 @@ export class ResultUI extends BaseUI {
     this.card.appendChild(resultTitle);
 
     const stats = [
+      ['对局时长',   `${Math.round((data.tier || 60) / 60)} 分钟档`],
       ['本局得分',   data.score],
       ['完成委托',   `${data.completed} 个`],
       ['最大连击',   `×${data.maxCombo}`],
       ['获得邮票',   `${data.stamps} 枚`],
       ['获得金币',   `${data.coins}`],
-      ['历史最佳',   data.bestScore],
+      ['本档最佳',   data.bestScore],
     ];
     for (const [label, value] of stats) {
       const row = this.$tag('div', 'result-stat');

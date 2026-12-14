@@ -21,6 +21,7 @@ export const PHASES = Object.freeze({
 function initialRoundState() {
   return {
     phase: PHASES.HOME,
+    roundDuration: GAME_CONFIG.duration,   // 本局档位（秒），排行榜按此分组
     remainingTime: GAME_CONFIG.duration,
     score: 0,
     combo: 0,
@@ -49,6 +50,8 @@ export class GameState {
   setPhase(p)  { this._s.phase = p; }
 
   // ---- 时间 ----
+  get roundDuration() { return this._s.roundDuration; }
+  setRoundDuration(sec) { this._s.roundDuration = sec; }
   get remainingTime() { return this._s.remainingTime; }
   setRemainingTime(t){ this._s.remainingTime = Math.max(0, t); }
 

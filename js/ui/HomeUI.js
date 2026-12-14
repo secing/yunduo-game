@@ -6,6 +6,7 @@
 
 import { BaseUI } from './BaseUI.js';
 import { ICONS, iconLabel } from './Icons.js';
+import { GAME_CONFIG } from '../config.js';
 import { PlatformAdapter } from '../platform/PlatformAdapter.js';
 import { Toast } from './Toast.js';
 
@@ -45,15 +46,34 @@ export class HomeUI extends BaseUI {
     scene.appendChild(bgImg);
     el.appendChild(scene);
 
-    // ---- 最佳分数 ----
-    if (p.bestScore > 0) {
-      const best = this.$tag('div', 'cloud-tag');
-      best.innerHTML = iconLabel(ICONS.trophy, `最佳分数 ${p.bestScore}`);
-      el.appendChild(best);
+    // ---- 时长档位（排行榜按档位分别记录最佳分） ----
+    const tiers = GAME_CONFIG.durationTiers;
+    const selected = tiers.includes(p.selectedDuration) ? p.selectedDuration : GAME_CONFIG.duration;
+
+    const tierCard = this.$tag('div', 'tier-picker');
+    const tierHead = this.$tag('div', 'meta-head');
+    tierHead.innerHTML = `<span class="meta-title">本局时长</span>
+                          <span class="meta-coins">排行榜按档位</span>`;
+    tierCard.appendChild(tierHead);
+
+    const tierRow = this.$tag('div', 'tier-row');
+    for (const sec of tiers) {
+      const btn = this.$tag('button', 'tier-btn');
+      const best = (p.bestScores || {})[sec] || 0;
+      btn.classList.toggle('is-active', sec === selected);
+      btn.innerHTML = `<b>${sec / 60} 分钟</b><span>${best > 0 ? '最佳 ' + best : '暂无记录'}</span>`;
+      btn.addEventListener('click', () => {
+        p.selectedDuration = sec;
+        this.engine.storage.save(p);
+        this.engine.emitter.emit('UI:go_home');
+      });
+      tierRow.appendChild(btn);
     }
+    tierCard.appendChild(tierRow);
+    el.appendChild(tierCard);
 
     // ---- 开始游戏 ----
-    const startBtn = this.$tag('button', 'btn', '开始游戏');
+    const startBtn = this.$tag('button', 'btn', `开始游戏 · ${selected / 60} 分钟`);
     startBtn.addEventListener('click', () => this.engine.start());
     el.appendChild(startBtn);
 

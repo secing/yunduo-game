@@ -142,8 +142,8 @@
 }
 
 .item-card img {
-  width: 40px;
-  height: 40px;
+  width: 54px;
+  height: 54px;
   object-fit: contain;
   filter: drop-shadow(0 2px 3px rgba(85, 76, 100, 0.10));
   pointer-events: none;
@@ -156,7 +156,7 @@
   pointer-events: none;
 }
 
-.item-emoji { font-size: 26px; line-height: 1; pointer-events: none; }
+.item-emoji { font-size: 36px; line-height: 1; pointer-events: none; }
 
 .item-card:active {
   transform: scale(0.94);

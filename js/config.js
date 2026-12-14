@@ -6,7 +6,8 @@
 
 export const GAME_CONFIG = {
   // ---- 核心参数 ----
-  duration: 60,              // 单局时长（秒），活动测试时可配置
+  duration: 60,              // 默认档位（秒）
+  durationTiers: [60, 120, 180, 300],  // 可选档位：1 / 2 / 3 / 5 分钟
   slotCount: 3,              // 包裹制作台槽位数
   maxComboChain: 99,         // 连击上限（仅用于保险）
 

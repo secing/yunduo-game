@@ -83,6 +83,12 @@ export class GameEngine {
     this.packageMgr.clearAll();
     this.events.clear();
 
+    // 读取首页选择的时长档位（默认 1 分钟），再加等级加成
+    const tier = this._selectedDuration();
+    const duration = tier + this.meta.durationBonus;
+    this.state.setRoundDuration(tier);
+    this.state.setRemainingTime(duration);   // GameUI 挂载时读到的就是本局真实时长
+
     // 切换第一位访客（会触发 VISITOR_CHANGED）
     const firstVisitor = this.visitors.pick();
     this.state.setCurrentVisitor(firstVisitor.id);
@@ -90,9 +96,14 @@ export class GameEngine {
     this.emitter.emit(EVENTS.VISITOR_CHANGED, { visitor: firstVisitor, rush: this.state.rushOrder });
 
     this.state.setPhase(PHASES.PLAYING);
-    const duration = GAME_CONFIG.duration + this.meta.durationBonus;
     this.timer.start(duration);
-    this.emitter.emit(EVENTS.GAME_STARTED, { duration });
+    this.emitter.emit(EVENTS.GAME_STARTED, { duration, tier });
+  }
+
+  /** 当前选择的时长档位（秒） */
+  _selectedDuration() {
+    const sel = (this.state.persistent || {}).selectedDuration;
+    return GAME_CONFIG.durationTiers.includes(sel) ? sel : GAME_CONFIG.duration;
   }
 
   /** 中途退出（返回首页 / 进入图鉴）：停止计时、清空局内状态，避免"诈尸"到结算页 */
@@ -236,9 +247,12 @@ export class GameEngine {
 
     // 把本轮结果汇总并写入持久化存档
     const s = this.state.snapshot();
+    const tier = s.roundDuration || GAME_CONFIG.duration;
     const p = { ...this.state.persistent };
     p.totalGames += 1;
-    if (s.score > p.bestScore) p.bestScore = s.score;
+    if (!p.bestScores) p.bestScores = {};
+    if (s.score > (p.bestScores[tier] || 0)) p.bestScores[tier] = s.score;  // 排行榜按档位
+    if (s.score > p.bestScore) p.bestScore = s.score;                       // 全局最佳（兼容旧数据）
     p.totalStamps += s.stampsThisRound;
     p.totalCoins  += s.coinsThisRound;
     // 合并解锁
@@ -256,11 +270,12 @@ export class GameEngine {
     this.state.setPhase(PHASES.RESULT);
     this.emitter.emit(EVENTS.GAME_FINISHED, {
       score:          s.score,
+      tier,
       maxCombo:       s.maxCombo,
       completed:      s.completedVisitors,
       stamps:         s.stampsThisRound,
       coins:          s.coinsThisRound,
-      bestScore:      p.bestScore,
+      bestScore:      p.bestScores[tier] || 0,
     });
   }
 }

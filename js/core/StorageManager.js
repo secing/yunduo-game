@@ -12,6 +12,8 @@ const DEFAULT_SAVE = Object.freeze({
   version: GAME_CONFIG.storage.version,
   totalGames: 0,
   bestScore: 0,
+  bestScores: null,        // 按档位记录最佳分：{ '60': 1200, '300': 5000 }
+  selectedDuration: GAME_CONFIG.duration,   // 上次选择的时长档位（秒）
   totalStamps: 0,
   totalCoins: 0,
   unlockedVisitors: [],    // 初始只有第一位访客已解锁
@@ -19,10 +21,15 @@ const DEFAULT_SAVE = Object.freeze({
   soundEnabled: GAME_CONFIG.sound.defaultEnabled,
 });
 
+/** 生成一份全新的默认存档（避免共享嵌套对象） */
+function defaultSave() {
+  return { ...DEFAULT_SAVE, bestScores: {}, unlockedVisitors: ['visitor_001'] };
+}
+
 export class StorageManager {
   constructor() {
     this._key = GAME_CONFIG.storage.key;
-    this._memoryFallback = { ...DEFAULT_SAVE, unlockedVisitors: ['visitor_001'] };
+    this._memoryFallback = defaultSave();
     this._available = this._probe();
   }
 
@@ -57,7 +64,21 @@ export class StorageManager {
         console.warn(`[StorageManager] 存档版本不匹配 (${data.version} ≠ ${GAME_CONFIG.storage.version})，降级处理`);
       }
       // 合并缺失字段
-      return { ...DEFAULT_SAVE, ...data, unlockedVisitors: data.unlockedVisitors || ['visitor_001'] };
+      const merged = {
+        ...DEFAULT_SAVE,
+        ...data,
+        unlockedVisitors: data.unlockedVisitors || ['visitor_001'],
+        bestScores: { ...(data.bestScores || {}) },
+      };
+      // 旧存档只有全局 bestScore，视为 1 分钟档位的成绩
+      if (!data.bestScores && data.bestScore > 0) {
+        merged.bestScores[GAME_CONFIG.duration] = data.bestScore;
+      }
+      // 档位非法时回退到默认档位
+      if (!GAME_CONFIG.durationTiers.includes(merged.selectedDuration)) {
+        merged.selectedDuration = GAME_CONFIG.duration;
+      }
+      return merged;
     } catch (err) {
       console.error('[StorageManager] 读取存档失败，使用默认值:', err);
       return { ...this._memoryFallback };
@@ -81,6 +102,6 @@ export class StorageManager {
     if (this._available) {
       try { localStorage.removeItem(this._key); } catch {}
     }
-    this._memoryFallback = { ...DEFAULT_SAVE, unlockedVisitors: ['visitor_001'] };
+    this._memoryFallback = defaultSave();
   }
 }
