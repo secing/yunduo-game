@@ -96,12 +96,14 @@ export class VisitorUI extends BaseUI {
     }
     this.name.textContent = v.name + (v.rarity === 'rare' ? ' ✨' : v.rarity === 'special' ? ' 🌟' : '');
     this.dialogue.textContent = v.dialogue || '';
-    // 材料提示：把组合部分（如「信纸 + 信封 + 邮票」）放大加粗，一眼看清
-    if (v.hint) {
-      const [combo, ...rest] = v.hint.split('，');
+    // 材料提示：按当前愿望配方动态生成（组合部分放大加粗）
+    const recipeId = this.engine.visitors.currentRecipeId;
+    const recipe = recipeId ? this.engine.recipes.find(recipeId) : null;
+    if (recipe) {
+      const names = recipe.ingredients.map(id => this.engine.items.find(id)?.name || id);
       this.hint.innerHTML =
         icon('bulb', 22) +
-        `<span><b class="hint-combo">${combo}</b>${rest.length ? '，' + rest.join('，') : ''}</span>`;
+        `<span><b class="hint-combo">${names.join(' + ')}</b>，${recipe.name}</span>`;
     } else {
       this.hint.innerHTML = '';
     }

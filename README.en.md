@@ -380,13 +380,12 @@ Edit `js/data/visitors.js`:
   avatar: 'character_deer.svg',      // place in assets/images/characters/
   personality: 'shy',
   rarity: 'common',                  // common | rare | special
-  requestId: 'recipe_025',           // must reference a valid recipe
-  dialogue: 'Could you mail a confession letter for me…?',
-  hint: 'Rose + Letter + Stamp — the feeling of a heartbeat.'
+  requestIds: ['recipe_025', 'recipe_001'],  // several wishes, one is drawn per visit
+  dialogue: 'Could you mail a confession letter for me…?'
 }
 ```
 
-No engine changes needed. Refresh to apply.
+No engine changes needed. Refresh to apply. The material hint is generated from the active recipe, so no manual `hint` is required; give each visitor 3–4 recipes and make sure every recipe is referenced by at least one visitor, otherwise it can never be drawn.
 
 ### Add a new item
 
@@ -439,7 +438,7 @@ Edit `GAME_CONFIG` in `js/config.js`:
 `main.js` checks:
 
 1. Duplicate IDs across data files
-2. Every visitor `requestId` exists
+2. Every visitor `requestIds` entry exists and every recipe is referenced by at least one visitor
 3. Every recipe ingredient exists
 4. Every visitor/item has an emoji or image
 

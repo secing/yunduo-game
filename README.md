@@ -381,13 +381,12 @@ node test_debug.mjs     # 资源加载 + 三条交互路径 + 破图检查
   avatar: 'character_deer.svg',      // 放到 assets/images/characters/
   personality: 'shy',
   rarity: 'common',                  // common | rare | special
-  requestId: 'recipe_025',           // 必须关联有效配方
-  dialogue: '可以帮我寄一封告白信吗……',
-  hint: '玫瑰 + 信纸 + 邮票，就是心动的感觉。'
+  requestIds: ['recipe_025', 'recipe_001'],  // 可配多个愿望，到访时随机抽一个
+  dialogue: '可以帮我寄一封告白信吗……'
 }
 ```
 
-无需改核心代码，刷新即可生效。
+无需改核心代码，刷新即可生效。材料提示由当前愿望配方自动生成，不需要手写；每位访客的 `requestIds` 建议覆盖 3–4 个配方，并保证每个配方至少被一位访客引用，否则该配方永远不会被抽到。
 
 ### 添加一个新道具
 
@@ -440,7 +439,7 @@ node test_debug.mjs     # 资源加载 + 三条交互路径 + 破图检查
 `main.js` 在启动阶段会检查：
 
 1. 所有 data 文件 ID 是否重复
-2. 访客 `requestId` 是否指向真实配方
+2. 访客 `requestIds` 是否都指向真实配方，且每个配方都被至少一位访客引用
 3. 配方 `ingredients` 是否都指向真实道具
 4. 访客 / 道具是否至少有 `emoji` 或图片
 

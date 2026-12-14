@@ -1,7 +1,8 @@
-﻿// ============================================================================
+// ============================================================================
 // 访客角色数据
 // MVP：6 个访客（common × 4, rare × 1, special × 1）
-// 所有访客必须关联有效的 recipeId
+// 每位访客拥有多个愿望变体（requestIds），每次到访随机抽取一个，
+// 24 个配方全部被覆盖，保证新旧道具都会出现在委托组合里。
 // ============================================================================
 
 export const VISITORS = [
@@ -12,9 +13,8 @@ export const VISITORS = [
     avatar: 'character_rabbit.svg',
     personality: 'warm',
     rarity: 'common',
-    requestId: 'recipe_001',
+    requestIds: ['recipe_001', 'recipe_013', 'recipe_020', 'recipe_007'],
     dialogue: '我想寄一份温暖的礼物给远方的朋友！',
-    hint: '鲜花 + 蜂蜜 + 信纸，就是温暖的味道～',
   },
   {
     id: 'visitor_002',
@@ -23,9 +23,8 @@ export const VISITORS = [
     avatar: 'character_bear.svg',
     personality: 'cheerful',
     rarity: 'common',
-    requestId: 'recipe_002',
+    requestIds: ['recipe_002', 'recipe_015', 'recipe_022', 'recipe_014'],
     dialogue: '嘿嘿，今天想尝尝甜甜的下午茶！',
-    hint: '蛋糕 + 蜂蜜 + 糖果，我全都想要！',
   },
   {
     id: 'visitor_003',
@@ -34,9 +33,8 @@ export const VISITORS = [
     avatar: 'character_star.svg',
     personality: 'curious',
     rarity: 'rare',
-    requestId: 'recipe_003',
+    requestIds: ['recipe_003', 'recipe_010', 'recipe_019', 'recipe_021'],
     dialogue: '我要收集装满一整个星空的宝箱！',
-    hint: '星星 + 月亮 + 彩虹，一起发光吧！',
   },
   {
     id: 'visitor_004',
@@ -45,9 +43,8 @@ export const VISITORS = [
     avatar: 'character_cloud.svg',
     personality: 'gentle',
     rarity: 'common',
-    requestId: 'recipe_004',
-    dialogue: '请帮我把信和邮票装进信封里吧～',
-    hint: '信纸 + 信封 + 邮票，诗意的组合。',
+    requestIds: ['recipe_004', 'recipe_017', 'recipe_023', 'recipe_008'],
+    dialogue: '请帮我把心意装进信封里吧～',
   },
   {
     id: 'visitor_005',
@@ -56,9 +53,8 @@ export const VISITORS = [
     avatar: 'character_whale.svg',
     personality: 'playful',
     rarity: 'special',
-    requestId: 'recipe_005',
+    requestIds: ['recipe_005', 'recipe_016', 'recipe_009', 'recipe_018'],
     dialogue: '嘻嘻，我想要一份来自大海的惊喜！',
-    hint: '鲜花 + 星星 + 糖果，就是大海的颜色哦！',
   },
   {
     id: 'visitor_006',
@@ -67,8 +63,7 @@ export const VISITORS = [
     avatar: 'character_firefly.svg',
     personality: 'mysterious',
     rarity: 'common',
-    requestId: 'recipe_006',
+    requestIds: ['recipe_006', 'recipe_011', 'recipe_012', 'recipe_024'],
     dialogue: '夜晚的时候，需要一点点亮它的东西……',
-    hint: '月亮 + 邮票 + 鲜花，会在夜里发光。',
   },
 ];

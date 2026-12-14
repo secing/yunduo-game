@@ -34,8 +34,21 @@ function validateData() {
   for (const v of VISITORS) {
     if (ids.has(v.id)) errors.push(`访客 ID 重复: ${v.id}`);
     ids.add(v.id);
-    if (!recipeIds.has(v.requestId)) errors.push(`访客 ${v.id} 的 requestId ${v.requestId} 不存在`);
+    const reqIds = v.requestIds || (v.requestId ? [v.requestId] : []);
+    if (reqIds.length === 0) errors.push(`访客 ${v.id} 缺少 requestIds`);
+    for (const rid of reqIds) {
+      if (!recipeIds.has(rid)) errors.push(`访客 ${v.id} 的愿望配方 ${rid} 不存在`);
+    }
     if (!v.emoji && !v.avatar) errors.push(`访客 ${v.id} 缺少 emoji/avatar`);
+  }
+
+  // 每个配方都应至少出现在一位访客的愿望里，避免"永远抽不到"
+  const usedRecipes = new Set();
+  for (const v of VISITORS) {
+    for (const rid of (v.requestIds || (v.requestId ? [v.requestId] : []))) usedRecipes.add(rid);
+  }
+  for (const r of RECIPES) {
+    if (!usedRecipes.has(r.id)) errors.push(`配方 ${r.id} 未被任何访客使用`);
   }
   ids.clear();
   for (const it of ITEMS) {

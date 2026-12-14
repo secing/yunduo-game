@@ -14,6 +14,7 @@ export class VisitorManager {
   constructor(emitter) {
     this.emitter = emitter;
     this._current = null;
+    this._currentRecipeId = null;
     this._recent = [];  // 最近 N 次 pick 结果，用于去重
     this._byId = new Map(VISITORS.map(v => [v.id, v]));
   }
@@ -47,6 +48,15 @@ export class VisitorManager {
 
     const pick = pool[Math.floor(Math.random() * pool.length)];
     this._current = pick;
+
+    // 为本次到访随机抽一个愿望变体（覆盖所有配方，包含新道具）
+    const variants = (pick.requestIds && pick.requestIds.length)
+      ? pick.requestIds
+      : (pick.requestId ? [pick.requestId] : []);
+    this._currentRecipeId = variants.length
+      ? variants[Math.floor(Math.random() * variants.length)]
+      : null;
+
     this._recent.push(pick.id);
     if (this._recent.length > 10) this._recent.shift();
     return pick;
@@ -54,8 +64,8 @@ export class VisitorManager {
 
   /** 当前访客对象 */
   current()            { return this._current; }
-  /** 当前访客愿望对应的配方 ID */
-  get currentRecipeId(){ return this._current?.requestId || null; }
+  /** 当前访客愿望对应的配方 ID（每次到访随机） */
+  get currentRecipeId(){ return this._currentRecipeId; }
   /** 按 id 查找（图鉴用） */
   find(id)             { return this._byId.get(id) || null; }
   all()                { return VISITORS; }
