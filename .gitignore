@@ -36,6 +36,9 @@ yarn-error.log*
 $RECYCLE.BIN/
 System Volume Information/
 
+# 本地私有设计文档（不推 GitHub）
+云朵邮局_游戏架构与工程设计文档.md
+
 # TRAE 工具生成的分享包 / 冒烟测试
 .trae-html-share-packages/
 test_smoke.mjs
