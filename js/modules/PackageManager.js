@@ -45,8 +45,9 @@ export class PackageManager {
     return this.placeAt(idx, itemId);
   }
 
-  /** 移除指定槽位的道具 */
+  /** 移除指定槽位的道具（提交处理中不允许改动） */
   removeAt(index) {
+    if (this._locked) return null;
     if (index < 0 || index >= this._count) return null;
     const prev = this._slots[index];
     this._slots[index] = null;

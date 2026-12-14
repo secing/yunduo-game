@@ -64,16 +64,19 @@ export class PackageUI extends BaseUI {
     parentEl.appendChild(container);
 
     // ---- 订阅事件 ----
+    // 注意：不要监听 PACKAGE_SUBMITTED 去"锁按钮"。
+    // 该事件由 PackageManager 发出后，引擎会先于本 UI 处理并同步派发
+    // VISITOR_COMPLETED / RECIPE_FAILED（解锁），随后本监听器才执行（上锁），
+    // 顺序颠倒会让按钮在第一局之后永久禁用。锁定状态一律由
+    // PackageManager.isLocked 统一驱动（见 _syncSubmitState）。
     this.on(EVENTS.ITEM_PLACED,  ({ slots }) => { this._renderSlots(slots); this._syncSubmitState(); });
     this.on(EVENTS.ITEM_REMOVED, ({ slots }) => { this._renderSlots(slots); this._syncSubmitState(); });
-    this.on(EVENTS.PACKAGE_SUBMITTED, () => this._lockSlots(true));
     this.on(EVENTS.RECIPE_FAILED, () => {
-      this._lockSlots(false);
       this._shakeSlots();
       this._renderSlots(Array(this.engine.packageMgr.count).fill(null));
       this._syncSubmitState();
     });
-    this.on(EVENTS.VISITOR_COMPLETED, () => this._lockSlots(false));
+    this.on(EVENTS.VISITOR_COMPLETED, () => this._syncSubmitState());
     this.on(EVENTS.VISITOR_CHANGED, () => {
       this._renderSlots(Array(this.engine.packageMgr.count).fill(null));
       this._renderItems();
@@ -157,7 +160,9 @@ export class PackageUI extends BaseUI {
 
   _syncSubmitState() {
     const full = this.engine.packageMgr.isFull;
-    this.submitBtn.classList.toggle('is-ready', full);
+    const locked = this.engine.packageMgr.isLocked;
+    this.submitBtn.classList.toggle('is-ready', full && !locked);
+    this.submitBtn.disabled = locked;
   }
 
   _shakeSlots() {
@@ -166,13 +171,6 @@ export class PackageUI extends BaseUI {
       void s.offsetWidth;
       s.classList.add('anim-shake');
     }
-  }
-
-  _lockSlots(locked) {
-    for (const s of this.slotEls) {
-      s.style.pointerEvents = locked ? 'none' : '';
-    }
-    if (this.submitBtn) this.submitBtn.disabled = locked;
   }
 
   // ---- 交互：轻触放置 / 拖拽入槽 ----
