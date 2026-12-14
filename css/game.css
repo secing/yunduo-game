@@ -4,10 +4,11 @@
 
 /* ========== 首页 ========== */
 .home-page {
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   text-align: center;
-  gap: 24px;
+  gap: 14px;
+  padding-bottom: calc(24px + var(--safe-bottom));
 }
 
 .home-logo {
@@ -48,7 +49,7 @@
 
 .home-cloud-scene {
   width: 260px;
-  height: 180px;
+  height: 150px;
   border-radius: var(--radius-lg);
   background: linear-gradient(180deg, #CFE8FE 0%, #FFF7EF 100%);
   display: flex;
@@ -56,6 +57,123 @@
   justify-content: center;
   box-shadow: var(--shadow-soft);
   position: relative;
+  overflow: hidden;
+}
+
+/* ---- 首页：成长与日常面板 ---- */
+.home-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn--sm {
+  min-height: 40px;
+  font-size: 13px;
+  padding: 0 16px;
+}
+
+.meta-card {
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.meta-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.meta-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.meta-coins {
+  font-size: 12px;
+  font-weight: 700;
+  color: #C98A28;
+}
+
+.meta-sub {
+  font-size: 11px;
+  color: rgba(85, 76, 100, 0.55);
+}
+
+.meta-btn {
+  min-height: 38px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #A9D9F7 0%, #7EBBEC 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(126, 187, 236, 0.3);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.meta-btn:active { transform: scale(.97); }
+
+.meta-btn:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: default;
+}
+
+.meta-btn--ghost {
+  background: rgba(145, 201, 247, 0.16);
+  color: #3F7FA8;
+  box-shadow: none;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.task-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(85, 76, 100, 0.75);
+}
+
+.task-progress {
+  font-size: 12px;
+  color: #9C8FA8;
+}
+
+.task-progress.is-done {
+  color: #3E9A6A;
+  font-weight: 700;
+}
+
+/* ---- 加急订单标记 ---- */
+.rush-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFE3A8 0%, #FFC85A 100%);
+  color: #8A5A12;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(255, 200, 90, 0.4);
+  animation: ready-glow 1.8s ease-in-out infinite;
 }
 
 /* ========== 游戏页 ========== */

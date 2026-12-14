@@ -30,6 +30,7 @@ function initialRoundState() {
     selectedItems: [],          // [itemId | null]  长度 = slotCount
     stampsThisRound: 0,
     coinsThisRound: 0,
+    rushOrder: false,           // 当前访客是否为加急订单
   };
 }
 
@@ -80,6 +81,10 @@ export class GameState {
   get coinsThisRound()    { return this._s.coinsThisRound; }
   addStamps(n)            { this._s.stampsThisRound += n; }
   addCoins(n)             { this._s.coinsThisRound += n; }
+
+  // ---- 加急订单 ----
+  get rushOrder()         { return !!this._s.rushOrder; }
+  setRushOrder(v)         { this._s.rushOrder = !!v; }
 
   // ---- 持久化存档（由 Engine 注入）----
   setPersistent(p) { this._persistent = p; }

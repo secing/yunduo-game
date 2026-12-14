@@ -1,10 +1,13 @@
 // ============================================================================
 // HomeUI · 首页
-// 包含：Logo / 云朵场景 / 开始按钮 / 图鉴入口 / 音效开关 / 最佳分数
+// 包含：Logo / 云朵场景 / 开始按钮 / 图鉴 / 分享 /
+//       邮局等级与升级 / 今日签到 / 今日任务 / 音效开关
 // ============================================================================
 
 import { BaseUI } from './BaseUI.js';
 import { ICONS, iconLabel } from './Icons.js';
+import { PlatformAdapter } from '../platform/PlatformAdapter.js';
+import { Toast } from './Toast.js';
 
 export class HomeUI extends BaseUI {
   mount() {
@@ -12,7 +15,11 @@ export class HomeUI extends BaseUI {
     const el = this.$tag('div', 'page home-page');
     this.el = el;
 
-    // Logo（内联 SVG 云朵+信件标记，替代 emoji，视觉更统一）
+    const meta = this.engine.meta;
+    meta.refreshDaily();                       // 跨天时重置任务与签到状态
+    const p = this.engine.state.persistent || {};
+
+    // ---- Logo ----
     const logo = this.$tag('div', 'home-logo');
     logo.innerHTML = `
       <svg class="logo-mark" viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
@@ -24,10 +31,9 @@ export class HomeUI extends BaseUI {
       <span>云朵邮局</span>`;
     el.appendChild(logo);
 
-    const sub = this.$tag('div', 'home-subtitle', '今天给谁寄一份好心情？');
-    el.appendChild(sub);
+    el.appendChild(this.$tag('div', 'home-subtitle', '今天给谁寄一份好心情？'));
 
-    // 云朵邮局场景（真实 SVG）
+    // ---- 云朵场景 ----
     const scene = this.$tag('div', 'home-cloud-scene anim-cloud');
     scene.style.padding = '0';
     const bgImg = document.createElement('img');
@@ -39,27 +45,109 @@ export class HomeUI extends BaseUI {
     scene.appendChild(bgImg);
     el.appendChild(scene);
 
-    // 最佳分数
-    const persistent = this.engine.state.persistent || {};
-    if (persistent.bestScore > 0) {
+    // ---- 最佳分数 ----
+    if (p.bestScore > 0) {
       const best = this.$tag('div', 'cloud-tag');
-      best.innerHTML = iconLabel(ICONS.trophy, `最佳分数 ${persistent.bestScore}`);
+      best.innerHTML = iconLabel(ICONS.trophy, `最佳分数 ${p.bestScore}`);
       el.appendChild(best);
     }
 
-    // 开始按钮
+    // ---- 开始游戏 ----
     const startBtn = this.$tag('button', 'btn', '开始游戏');
-    startBtn.style.marginTop = '16px';
     startBtn.addEventListener('click', () => this.engine.start());
     el.appendChild(startBtn);
 
-    // 图鉴入口
-    const bookBtn = this.$tag('button', 'btn btn--ghost');
+    // ---- 次要操作：图鉴 + 分享 ----
+    const actions = this.$tag('div', 'home-actions');
+    const bookBtn = this.$tag('button', 'btn btn--ghost btn--sm');
     bookBtn.innerHTML = iconLabel(ICONS.book, '角色图鉴');
     bookBtn.addEventListener('click', () => this.engine.emitter.emit('UI:go_collection'));
-    el.appendChild(bookBtn);
+    actions.appendChild(bookBtn);
 
-    // 音效开关（真正作用于 SoundManager）
+    const shareCap = PlatformAdapter.shareSupported();
+    if (shareCap.supported) {
+      const shareBtn = this.$tag('button', 'btn btn--ghost btn--sm');
+      shareBtn.innerHTML = iconLabel(ICONS.send, meta.shareAvailableToday ? '分享 +20 金币' : '今日已分享');
+      shareBtn.disabled = !meta.shareAvailableToday;
+      shareBtn.addEventListener('click', async () => {
+        const res = await PlatformAdapter.share({
+          title: '云朵邮局 · 今天给谁寄一份好心情？',
+          text: '来一起经营云朵上的邮局，收集可爱访客吧！',
+          url: location.href,
+        });
+        if (!res.ok) { Toast.show('分享未完成', 'info', { duration: 1200 }); return; }
+        const gain = meta.recordShare();
+        if (gain > 0) {
+          Toast.show(`分享成功 +${gain} 金币`, 'reward');
+          this.engine.emitter.emit('UI:go_home');
+        }
+      });
+      actions.appendChild(shareBtn);
+    }
+    el.appendChild(actions);
+
+    // ---- 邮局等级 ----
+    const lvCard = this.$tag('div', 'meta-card');
+    const lvHead = this.$tag('div', 'meta-head');
+    lvHead.innerHTML = `<span class="meta-title">邮局 Lv.${meta.level}</span>
+                        <span class="meta-coins">金币 ${meta.walletCoins}</span>`;
+    lvCard.appendChild(lvHead);
+    lvCard.appendChild(this.$tag('div', 'meta-sub', '每升 1 级：局时 +2 秒 · 得分 +3%'));
+
+    const upBtn = this.$tag('button', 'meta-btn', '');
+    if (meta.level >= meta.maxLevel) {
+      upBtn.textContent = '已满级';
+      upBtn.disabled = true;
+    } else {
+      upBtn.textContent = `升级（${meta.upgradeCost()} 金币）`;
+      upBtn.disabled = !meta.canUpgrade();
+      upBtn.addEventListener('click', () => {
+        if (meta.upgrade()) {
+          Toast.show(`邮局升级到 Lv.${meta.level}！`, 'success');
+          this.engine.emitter.emit('UI:go_home');
+        }
+      });
+    }
+    lvCard.appendChild(upBtn);
+    el.appendChild(lvCard);
+
+    // ---- 签到 + 任务 ----
+    const dailyCard = this.$tag('div', 'meta-card');
+    const dailyHead = this.$tag('div', 'meta-head');
+    dailyHead.innerHTML = `<span class="meta-title">每日</span>
+                           <span class="meta-coins">连签 ${meta.streak} 天</span>`;
+    dailyCard.appendChild(dailyHead);
+
+    const checkBtn = this.$tag('button', 'meta-btn meta-btn--ghost', '');
+    if (meta.checkedInToday) {
+      checkBtn.textContent = '今日已签到';
+      checkBtn.disabled = true;
+    } else {
+      checkBtn.textContent = `今日签到 +${meta.nextCheckInReward()} 金币`;
+      checkBtn.addEventListener('click', () => {
+        const gain = meta.checkIn();
+        if (gain > 0) {
+          Toast.show(`签到成功 +${gain} 金币`, 'reward');
+          this.engine.emitter.emit('UI:go_home');
+        }
+      });
+    }
+    dailyCard.appendChild(checkBtn);
+
+    const taskList = this.$tag('div', 'task-list');
+    for (const t of meta.tasks()) {
+      const row = this.$tag('div', 'task-row');
+      row.appendChild(this.$tag('div', 'task-name', t.name));
+      const prog = this.$tag('div', 'task-progress',
+        t.claimed ? '✓ 已领取' : `${t.progress}/${t.target}`);
+      prog.classList.toggle('is-done', t.claimed);
+      row.appendChild(prog);
+      taskList.appendChild(row);
+    }
+    dailyCard.appendChild(taskList);
+    el.appendChild(dailyCard);
+
+    // ---- 音效开关 ----
     const isSoundOn = () => (this.engine.state.persistent || {}).soundEnabled !== false;
     const sound = this.$tag('button', 'cloud-tag sound-toggle');
     sound.innerHTML = iconLabel(isSoundOn() ? ICONS.soundOn : ICONS.soundOff, '音效');
@@ -68,7 +156,7 @@ export class HomeUI extends BaseUI {
       const next = !isSoundOn();
       s.soundEnabled = next;
       this.engine.storage.save(s);
-      this.engine.sound?.setEnabled(next);      // 修复：原实现只改存档，音效状态没变
+      this.engine.sound?.setEnabled(next);
       sound.innerHTML = iconLabel(next ? ICONS.soundOn : ICONS.soundOff, '音效');
     });
     el.appendChild(sound);

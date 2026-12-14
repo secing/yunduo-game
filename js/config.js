@@ -32,6 +32,18 @@ export const GAME_CONFIG = {
     maxRepeatSame: 2,        // 不允许超过连续 N 次同一访客
   },
 
+  // ---- 加急订单（盲盒感：随机访客带额外奖励）----
+  rushChance: 0.08,
+  rushBonus: { score: 50, coins: 10 },
+
+  // ---- 连击里程碑（触发大反馈 + 加时/金币）----
+  comboMilestones: [
+    { combo: 3,  seconds: 0, coins: 15 },
+    { combo: 5,  seconds: 2, coins: 20 },
+    { combo: 8,  seconds: 0, coins: 30 },
+    { combo: 12, seconds: 3, coins: 50 },
+  ],
+
   // ---- 本地存储 ----
   storage: {
     key: 'cloud_post_office_save',

@@ -79,6 +79,28 @@ export class FeedbackBridge {
       Toast.show(`🎉 解锁新角色：${visitor?.name || '???'}`, 'reward', { duration: 1800 });
     });
 
+    // 连击里程碑：大反馈
+    on(EVENTS.COMBO_MILESTONE, ({ combo, seconds, coins }) => {
+      this.sound.play('reward', { volume: 0.95 });
+      const extra = [
+        seconds ? `+${seconds} 秒` : '',
+        coins ? `+${coins} 金币` : '',
+      ].filter(Boolean).join(' · ');
+      Toast.show(`🔥 ${combo} 连击！${extra}`, 'success', { duration: 1600 });
+    });
+
+    // 加急订单完成
+    on(EVENTS.RUSH_COMPLETED, ({ bonusScore, bonusCoins }) => {
+      this.sound.play('success', { volume: 1 });
+      Toast.show(`⚡ 加急订单 +${bonusScore} 分 · +${bonusCoins} 金币`, 'reward', { duration: 1500 });
+    });
+
+    // 图鉴集齐
+    on(EVENTS.COLLECT_ALL_DONE, ({ reward }) => {
+      this.sound.play('reward', { volume: 1 });
+      Toast.show(`🏆 图鉴集齐！奖励 ${reward} 金币`, 'reward', { duration: 2200 });
+    });
+
     // 中途退出：清理音效与浮层
     on(EVENTS.GAME_ABORTED, () => {
       this.sound.stopAll();

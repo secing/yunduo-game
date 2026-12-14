@@ -18,6 +18,7 @@ import { ResultUI }      from './ui/ResultUI.js';
 import { CollectionUI }  from './ui/CollectionUI.js';
 import { FeedbackBridge } from './ui/FeedbackBridge.js';
 import { SoundManager }   from './modules/SoundManager.js';
+import { Toast }          from './ui/Toast.js';
 
 // ---- 数据校验 ----
 import { VISITORS } from './data/visitors.js';
@@ -98,6 +99,23 @@ function mountGame() {
   };
   currentSubUI.visitor.mount(pageEl);
   currentSubUI.package.mount(pageEl);
+  maybeShowTutorial();
+}
+
+/** 首次进入游戏时的 3 步引导（只出现一次） */
+function maybeShowTutorial() {
+  const p = engine.state.persistent || {};
+  if (p.tutorialSeen) return;
+  p.tutorialSeen = true;
+  engine.storage.save(p);
+  const steps = [
+    '① 轻触道具，自动放进包裹槽',
+    '② 集齐 3 件后点「提交包裹」',
+    '③ 连续答对累积连击，分数更高',
+  ];
+  steps.forEach((text, i) => {
+    setTimeout(() => Toast.show(text, 'info', { duration: 2000 }), 700 + i * 1700);
+  });
 }
 
 function mountResult(data) {

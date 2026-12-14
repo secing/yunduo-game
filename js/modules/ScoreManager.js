@@ -12,17 +12,22 @@ export class ScoreManager {
     this.emitter = emitter;
     this.state   = state;
     this._getEvents = null;   // () => GameEventManager
+    this._getMetaMult = null; // () => number（邮局等级得分倍率）
   }
 
   /** 由 Engine 注入事件管理器引用（延迟绑定，避免循环依赖） */
   bindEventsSource(getter) { this._getEvents = getter; }
 
+  /** 由 Engine 注入局外成长倍率（邮局等级） */
+  bindMetaMultiplier(getter) { this._getMetaMult = getter; }
+
   /**
    * 配方匹配成功时调用
    * @param {{ matched:boolean, recipe:any }} result RecipeManager 结果
    * @param {any} visitor 当前访客对象（含 rarity）
+   * @param {{ rush?:boolean }} [opts] 加急订单等附加项
    */
-  onSuccess(result, visitor) {
+  onSuccess(result, visitor, opts = {}) {
     const recipeScore = result.recipe?.reward ?? GAME_CONFIG.score.normal;
     const rarityBonus = this._rarityBonus(visitor?.rarity);
 
@@ -42,14 +47,21 @@ export class ScoreManager {
     }
     // comboBonus 再乘 comboMult
     const multedComboBonus = Math.round(comboBonus * comboMult);
-    const total = Math.round((base - comboBonus + multedComboBonus) * scoreMult);
+
+    // 加急订单额外分（不参与连击倍率）
+    const rushBonus = opts.rush ? GAME_CONFIG.rushBonus.score : 0;
+
+    // 邮局等级带来的全局加成
+    const metaMult = this._getMetaMult ? this._getMetaMult() : 1;
+
+    const total = Math.round((base - comboBonus + multedComboBonus + rushBonus) * scoreMult * metaMult);
 
     this.state.addScore(total);
 
     this.emitter.emit(EVENTS.SCORE_CHANGED, {
       score: this.state.score,
       delta: total,
-      detail: { recipeScore, rarityBonus, comboBonus: multedComboBonus, combo: comboLevel, scoreMult, comboMult },
+      detail: { recipeScore, rarityBonus, comboBonus: multedComboBonus, combo: comboLevel, scoreMult, comboMult, rushBonus, metaMult },
     });
   }
 

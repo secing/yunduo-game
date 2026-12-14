@@ -87,4 +87,7 @@ export const EVENTS = Object.freeze({
   GAME_EVENT_ENDED:    'GAME_EVENT_ENDED',       // P1 特殊事件过期
   COLLECTION_UNLOCKED: 'COLLECTION_UNLOCKED',    // 图鉴角色解锁
   GAME_ABORTED:        'GAME_ABORTED',           // 玩家中途退出
+  COMBO_MILESTONE:     'COMBO_MILESTONE',        // 连击里程碑
+  RUSH_COMPLETED:      'RUSH_COMPLETED',         // 加急订单完成
+  COLLECT_ALL_DONE:    'COLLECT_ALL_DONE',       // 图鉴集齐奖励
 });

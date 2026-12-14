@@ -41,6 +41,10 @@ export class VisitorUI extends BaseUI {
     this.name.style.fontWeight = '700';
     this.name.style.fontSize = '16px';
 
+    // 加急订单标记（随机出现，带来额外分数与金币）
+    this.rushTag = this.$tag('div', 'rush-tag', '⚡ 加急订单 +50 分 · +10 金币');
+    this.rushTag.style.display = 'none';
+
     this.dialogue = this.$tag('div', 'visitor-dialogue', '');
     this.dialogue.style.fontSize = '13px';
     this.dialogue.style.color = 'rgba(85,76,100,0.8)';
@@ -52,23 +56,26 @@ export class VisitorUI extends BaseUI {
 
     el.appendChild(this.avatarWrap);
     el.appendChild(this.name);
+    el.appendChild(this.rushTag);
     el.appendChild(this.dialogue);
     el.appendChild(this.hint);
 
     parentEl.appendChild(el);
 
-    this.on(EVENTS.VISITOR_CHANGED, ({ visitor }) => this._render(visitor));
+    this.on(EVENTS.VISITOR_CHANGED, ({ visitor, rush }) => this._render(visitor, rush));
     // 初次渲染（Engine.start() 已经 emit 过了，我们也订阅一下）
     const current = this.engine.visitors.current();
-    if (current) this._render(current);
+    if (current) this._render(current, this.engine.getState().rushOrder);
   }
 
-  _render(v) {
+  _render(v, rush = false) {
     if (!v) return;
     this.el.classList.remove('anim-slide-up');
     // 强制重排以重启动画
     void this.el.offsetWidth;
     this.el.classList.add('anim-slide-up');
+
+    this.rushTag.style.display = rush ? 'inline-flex' : 'none';
 
     this.avatarImg.onerror = null;
     if (v.avatar) {

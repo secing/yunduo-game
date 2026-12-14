@@ -26,6 +26,7 @@ import { ScoreManager }      from '../modules/ScoreManager.js';
 import { RewardManager }     from '../modules/RewardManager.js';
 import { CollectionManager } from '../modules/CollectionManager.js';
 import { GameEventManager }  from '../modules/GameEventManager.js';
+import { MetaManager }       from '../modules/MetaManager.js';
 
 export class GameEngine {
   constructor() {
@@ -54,8 +55,12 @@ export class GameEngine {
     this.collection  = new CollectionManager(this.emitter, this.state, this.storage);
     this.events      = new GameEventManager(this.emitter, this.timer);
 
-    // 让 ScoreManager 能读到事件倍率（通过闭包引用）
+    // 局外成长（等级 / 签到 / 每日任务）
+    this.meta        = new MetaManager(this.state, this.storage);
+
+    // 让 ScoreManager 能读到事件倍率与成长倍率（通过闭包引用）
     this.score.bindEventsSource(() => this.events);
+    this.score.bindMetaMultiplier(() => this.meta.scoreMultiplier);
 
     this._boundTimeUp     = () => this._onTimeUp();
     this._boundSubmit     = (payload) => this._onPackageSubmit(payload);
@@ -81,11 +86,13 @@ export class GameEngine {
     // 切换第一位访客（会触发 VISITOR_CHANGED）
     const firstVisitor = this.visitors.pick();
     this.state.setCurrentVisitor(firstVisitor.id);
-    this.emitter.emit(EVENTS.VISITOR_CHANGED, { visitor: firstVisitor });
+    this.state.setRushOrder(Math.random() < GAME_CONFIG.rushChance);
+    this.emitter.emit(EVENTS.VISITOR_CHANGED, { visitor: firstVisitor, rush: this.state.rushOrder });
 
     this.state.setPhase(PHASES.PLAYING);
-    this.timer.start(GAME_CONFIG.duration);
-    this.emitter.emit(EVENTS.GAME_STARTED, { duration: GAME_CONFIG.duration });
+    const duration = GAME_CONFIG.duration + this.meta.durationBonus;
+    this.timer.start(duration);
+    this.emitter.emit(EVENTS.GAME_STARTED, { duration });
   }
 
   /** 中途退出（返回首页 / 进入图鉴）：停止计时、清空局内状态，避免"诈尸"到结算页 */
@@ -154,8 +161,35 @@ export class GameEngine {
       // 先自增 combo —— Score / Reward 模块都依赖最新的 combo 值
       this.state.incCombo();
       this.state.incCompleted();
-      this.score.onSuccess(result, this.visitors.current());
-      this.rewards.onSuccess(result, this.visitors.current());
+
+      const rush = this.state.rushOrder;
+      this.score.onSuccess(result, this.visitors.current(), { rush });
+      this.rewards.onSuccess(result, this.visitors.current(), { rush });
+
+      // 局外记录：每日任务进度
+      this.meta.recordCommission();
+      this.meta.recordCombo(this.state.combo);
+
+      if (rush) {
+        this.meta.recordRush();
+        this.emitter.emit(EVENTS.RUSH_COMPLETED, {
+          bonusScore: GAME_CONFIG.rushBonus.score,
+          bonusCoins: GAME_CONFIG.rushBonus.coins,
+        });
+      }
+
+      // 连击里程碑：加时 / 金币 + 大反馈
+      const milestone = GAME_CONFIG.comboMilestones.find(m => m.combo === this.state.combo);
+      if (milestone) {
+        if (milestone.seconds) this.timer.addSeconds(milestone.seconds);
+        if (milestone.coins)   this.state.addCoins(milestone.coins);
+        this.emitter.emit(EVENTS.COMBO_MILESTONE, {
+          combo: this.state.combo,
+          seconds: milestone.seconds || 0,
+          coins: milestone.coins || 0,
+        });
+      }
+
       this.collection.tryUnlock();
       this.events.tryTrigger();
       this.emitter.emit(EVENTS.COMBO_CHANGED, { combo: this.state.combo });
@@ -190,9 +224,10 @@ export class GameEngine {
   _nextVisitor() {
     const nxt = this.visitors.pick();
     this.state.setCurrentVisitor(nxt.id);
+    this.state.setRushOrder(Math.random() < GAME_CONFIG.rushChance);
     this.packageMgr.clearAll();
     this.state.setPhase(PHASES.PLAYING);
-    this.emitter.emit(EVENTS.VISITOR_CHANGED, { visitor: nxt });
+    this.emitter.emit(EVENTS.VISITOR_CHANGED, { visitor: nxt, rush: this.state.rushOrder });
   }
 
   _finalizeRound() {
@@ -212,6 +247,11 @@ export class GameEngine {
 
     this.state.setPersistent(p);
     this.storage.save(p);
+
+    // 图鉴集齐奖励（全部角色解锁时一次性发放）
+    if (this.meta.checkCollectAll(this.visitors.all().length)) {
+      this.emitter.emit(EVENTS.COLLECT_ALL_DONE, { reward: 300 });
+    }
 
     this.state.setPhase(PHASES.RESULT);
     this.emitter.emit(EVENTS.GAME_FINISHED, {

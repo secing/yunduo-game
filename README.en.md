@@ -31,7 +31,7 @@ A cozy, light-strategy interactive game built for [Douyin Interactive Spaces](ht
 
 ## Project Status
 
-**Version 0.4 — gameplay, art, special events, platform adaptation and automated tests are complete.**
+**Version 0.5 — gameplay, art, special events, platform adaptation, progression and daily systems are complete.**
 
 | Module                                                     | Status | Notes                                                          |
 | ---------------------------------------------------------- | ------ | -------------------------------------------------------------- |
@@ -43,6 +43,9 @@ A cozy, light-strategy interactive game built for [Douyin Interactive Spaces](ht
 | Feedback motion                                            | ✅ Done | Slot pulse, fail shake, visitor slide-in, score float, toasts  |
 | Sound                                                      | ✅ Done | Real-time Web Audio synthesis (no audio files, instant toggle) |
 | Special events (P1)                                        | ✅ Done | Double Score / Cloud Clock / Combo Fire                        |
+| Progression (post office level)                            | ✅ Done | Spend coins to permanently add time / score                    |
+| Daily check-in & tasks                                     | ✅ Done | 7-day streak loop + 3 daily tasks                              |
+| Rush orders (random bonus)                                 | ✅ Done | 8% chance, extra +50 score / +10 coins                         |
 | Douyin Interactive adaptation                              | ✅ Done | Share / vibrate / fullscreen / lifecycle with web fallbacks    |
 | Automated tests                                            | ✅ Done | 16 E2E assertions green, 0 console errors                      |
 
@@ -126,6 +129,19 @@ Rolled after each successful commission (only one active at a time):
 
 After 3 completed commissions, each success has a **40%** chance to unlock a not-yet-owned visitor.
 
+### Progression & Daily
+
+| System | Rules |
+|---|---|
+| Post office level | Upgrade with coins, max Lv.10; cost = 100 × current level |
+| Level bonuses | +2 seconds per level, +3% score per level |
+| Daily check-in | 7-day loop: 30 / 40 / 50 / 60 / 80 / 100 / 150 coins; a missed day resets the streak |
+| Daily tasks | 5 commissions (60 coins) · 3-combo (50) · 1 rush order (40); auto-granted on completion |
+| Rush order | Each visitor has an 8% chance to carry ⚡; +50 score and +10 coins on success |
+| Combo milestones | 3 / 5 / 8 / 12 combo grant coins or extra time with a banner |
+| Share reward | First share each day grants +20 coins (button hidden if unsupported) |
+| Full collection | Unlocking all 6 visitors grants a one-time +300 coins |
+
 ### Titles (by final score)
 
 | Score | Title              |
@@ -159,10 +175,14 @@ After 3 completed commissions, each success has a **40%** chance to unlock a not
 
 **P1 (all done)**
 
-- ✅ Collection book (locked placeholders)
+- ✅ Collection book (locked silhouettes)
 - ✅ 3 special events
 - ✅ Rare / special visitor bonuses
 - ✅ Douyin share / vibrate / fullscreen / lifecycle
+- ✅ Post office level (meta progression)
+- ✅ Daily check-in + daily tasks
+- ✅ Rush orders / combo milestones / full-collection reward
+- ✅ First-run 3-step tutorial
 
 ---
 
@@ -275,6 +295,7 @@ yunduo-game/
     │   ├── RewardManager.js
     │   ├── CollectionManager.js
     │   ├── GameEventManager.js # P1 events (trigger / expire / cleanup)
+    │   ├── MetaManager.js      # Progression / check-in / daily tasks / share
     │   └── SoundManager.js     # Web Audio synth + toggle
     ├── ui/
     │   ├── BaseUI.js

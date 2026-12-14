@@ -24,7 +24,7 @@ export class GameUI extends BaseUI {
       this.engine.emitter.emit('UI:go_home');
     });
 
-    this.timerBadge = this.$tag('div', 'timer-badge', '01:00');
+    this.timerBadge = this.$tag('div', 'timer-badge', this._formatTimer(this.engine.getState().remainingTime));
     this.scoreBadge = this.$tag('div', 'score-badge', '0');
     this.comboBadge = this.$tag('div', 'combo-badge', '×0');
 
@@ -47,10 +47,14 @@ export class GameUI extends BaseUI {
     });
   }
 
-  _updateTimer(sec) {
+  _formatTimer(sec) {
     const mm = String(Math.floor(sec / 60)).padStart(2, '0');
     const ss = String(sec % 60).padStart(2, '0');
-    this.timerBadge.textContent = `${mm}:${ss}`;
+    return `${mm}:${ss}`;
+  }
+
+  _updateTimer(sec) {
+    this.timerBadge.textContent = this._formatTimer(sec);
     this.timerBadge.classList.toggle('is-urgent', sec <= 10);
   }
 }
