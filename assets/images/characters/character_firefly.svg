@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- 萤火虫信使 -->
+  <!-- 翅膀 -->
+  <ellipse cx="32" cy="62" rx="20" ry="36" fill="#EAF7E0" opacity="0.7" stroke="#A7DDBB" stroke-width="1.5"/>
+  <ellipse cx="96" cy="62" rx="20" ry="36" fill="#EAF7E0" opacity="0.7" stroke="#A7DDBB" stroke-width="1.5"/>
+  <!-- 身体 -->
+  <ellipse cx="64" cy="64" rx="16" ry="32" fill="#FFD98A" stroke="#E0BE6A" stroke-width="2"/>
+  <!-- 亮尾 -->
+  <ellipse cx="64" cy="102" rx="10" ry="12" fill="#FFEFA0" stroke="#FFC85A" stroke-width="2" filter="url(#glow)"/>
+  <!-- 头 -->
+  <circle cx="64" cy="34" r="14" fill="#FFD98A" stroke="#E0BE6A" stroke-width="2"/>
+  <!-- 眼睛 -->
+  <circle cx="58" cy="32" r="3" fill="#554C64"/>
+  <circle cx="70" cy="32" r="3" fill="#554C64"/>
+  <!-- 触须 -->
+  <path d="M56 22 Q52 10 58 12" stroke="#E0BE6A" stroke-width="2" fill="none"/>
+  <path d="M72 22 Q76 10 70 12" stroke="#E0BE6A" stroke-width="2" fill="none"/>
+  <circle cx="58" cy="12" r="3" fill="#E0BE6A"/>
+  <circle cx="70" cy="12" r="3" fill="#E0BE6A"/>
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>

@@ -57,7 +57,12 @@ export class PackageUI extends BaseUI {
     this.on(EVENTS.ITEM_PLACED,  ({ slots }) => this._renderSlots(slots));
     this.on(EVENTS.ITEM_REMOVED, ({ slots }) => this._renderSlots(slots));
     this.on(EVENTS.PACKAGE_SUBMITTED, () => this._lockSlots(true));
-    this.on(EVENTS.RECIPE_FAILED, () => { this._lockSlots(false); this._renderSlots([null,null,null]); });
+    this.on(EVENTS.RECIPE_FAILED, () => {
+      this._lockSlots(false);
+      for (const s of this.slotEls) { void s.offsetWidth; s.classList.add('anim-shake'); }
+      setTimeout(() => { for (const s of this.slotEls) s.classList.remove('anim-shake'); }, 400);
+      this._renderSlots([null,null,null]);
+    });
     this.on(EVENTS.VISITOR_COMPLETED, () => this._lockSlots(false));
     this.on(EVENTS.VISITOR_CHANGED,  () => { this._renderSlots([null,null,null]); this._renderItems(); });
   }
@@ -70,7 +75,24 @@ export class PackageUI extends BaseUI {
       const card = this.$tag('div', 'item-card');
       card.dataset.itemId = it.id;
       card.setAttribute('draggable', 'true');
-      card.innerHTML = `<div style="font-size:24px">${it.emoji || '🎁'}</div><div>${it.name}</div>`;
+      // SVG 图标 + 名字
+      const imgSrc = it.icon ? `assets/images/items/${it.icon}` : '';
+      const img = document.createElement('img');
+      img.src = imgSrc;
+      img.alt = it.name;
+      img.style.width = '40px';
+      img.style.height = '40px';
+      img.style.objectFit = 'contain';
+      const nameDiv = document.createElement('div');
+      nameDiv.textContent = it.name;
+      nameDiv.style.fontSize = '12px';
+      nameDiv.style.color = '#554C64';
+      card.appendChild(img);
+      card.appendChild(nameDiv);
+      card.addEventListener('error', () => {
+        // SVG 加载失败时 fallback 到 emoji
+        card.innerHTML = `<div style="font-size:24px">${it.emoji || '🎁'}</div><div>${it.name}</div>`;
+      });
 
       // 拖拽模式
       card.addEventListener('pointerdown', (e) => this._startDrag(e, it, card));
@@ -78,7 +100,6 @@ export class PackageUI extends BaseUI {
       card.addEventListener('dblclick', () => this.engine.packageMgr.placeFirstEmpty(it.id));
       // 触摸端：pointerdown 就当成选择（更自然）
       card.addEventListener('pointerup', () => {
-        // 如果不是拖拽（没创建 ghost），就当点击
         if (!this._ghost) this.engine.packageMgr.placeFirstEmpty(it.id);
       }, { once: true });
 
@@ -90,13 +111,25 @@ export class PackageUI extends BaseUI {
   _renderSlots(slotIds) {
     for (let i = 0; i < this.slotEls.length; i++) {
       const slot = this.slotEls[i];
-      slot.classList.remove('is-filled');
+      slot.classList.remove('is-filled', 'anim-pulse');
       slot.innerHTML = '';
       const itemId = slotIds[i];
       if (itemId) {
         const item = this.engine.items.find(itemId);
         slot.classList.add('is-filled');
-        slot.innerHTML = `<div style="font-size:28px">${item?.emoji || '🎁'}</div>`;
+        const img = document.createElement('img');
+        img.src = item?.icon ? `assets/images/items/${item.icon}` : '';
+        img.alt = item?.name || '';
+        img.style.width = '56px';
+        img.style.height = '56px';
+        img.style.objectFit = 'contain';
+        img.addEventListener('error', () => {
+          slot.innerHTML = `<div style="font-size:36px">${item?.emoji || '🎁'}</div>`;
+        });
+        slot.appendChild(img);
+        // 重启动画
+        void slot.offsetWidth;
+        slot.classList.add('anim-pulse');
       }
     }
   }

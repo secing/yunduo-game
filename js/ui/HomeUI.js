@@ -18,9 +18,16 @@ export class HomeUI extends BaseUI {
     const sub = this.$tag('div', 'home-subtitle', '今天给谁寄一份好心情？');
     el.appendChild(sub);
 
-    // 云朵场景（emoji 占位，美术阶段替换图片）
+    // 云朵邮局场景（真实 SVG）
     const scene = this.$tag('div', 'home-cloud-scene anim-cloud');
-    scene.innerHTML = '🐰 ✉️ ☁️';
+    scene.style.padding = '0';
+    const bgImg = document.createElement('img');
+    bgImg.src = 'assets/images/backgrounds/bg_cloud_post.svg';
+    bgImg.style.width = '100%';
+    bgImg.style.height = '100%';
+    bgImg.style.objectFit = 'cover';
+    bgImg.alt = '云朵邮局';
+    scene.appendChild(bgImg);
     el.appendChild(scene);
 
     // 最佳分数

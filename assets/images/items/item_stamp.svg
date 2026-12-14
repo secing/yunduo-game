@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 邮票 -->
+  <rect x="10" y="12" width="44" height="40" rx="2" fill="#F7CDE5" stroke="#E8A5C7" stroke-width="2" stroke-dasharray="3,2"/>
+  <rect x="14" y="16" width="36" height="32" rx="1" fill="#FFF" opacity="0.9"/>
+  <text x="32" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#554C64">¥</text>
+  <text x="32" y="50" text-anchor="middle" font-size="8" fill="#999">2026</text>
+</svg>

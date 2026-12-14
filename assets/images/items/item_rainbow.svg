@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 彩虹 -->
+  <path d="M6 54 Q32 -4 58 54" fill="none" stroke="#F49E9E" stroke-width="6"/>
+  <path d="M12 54 Q32 4 52 54" fill="none" stroke="#FFD98A" stroke-width="6"/>
+  <path d="M18 54 Q32 12 46 54" fill="none" stroke="#A7DDBB" stroke-width="6"/>
+  <path d="M24 54 Q32 20 40 54" fill="none" stroke="#91C9F7" stroke-width="6"/>
+</svg>

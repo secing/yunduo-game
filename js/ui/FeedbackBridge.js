@@ -1,0 +1,78 @@
+// ============================================================================
+// FeedbackBridge · 事件 → 反馈动效 / Toast / 音效 的桥接层
+// GameEngine 只管发事件，这里统一转成 UI + 音效反馈
+// ============================================================================
+
+import { EVENTS } from '../core/EventManager.js';
+import { Toast } from './Toast.js';
+import { SoundManager } from '../modules/SoundManager.js';
+
+export class FeedbackBridge {
+  /**
+   * @param {GameEngine} engine
+   * @param {SoundManager} [soundManager] 未传时会创建新实例
+   */
+  constructor(engine, soundManager) {
+    this.engine = engine;
+    this.sound = soundManager || new SoundManager();
+    this.sound.setEnabled(engine.state.persistent?.soundEnabled !== false);
+
+    this._unsubs = [];
+    this._wire();
+  }
+
+  _wire() {
+    const on = (ev, fn) => { this._unsubs.push(this.engine.emitter.on(ev, fn)); };
+
+    // 计时器倒计时紧迫提示
+    on(EVENTS.TIME_UPDATED, ({ remaining }) => {
+      if (remaining === 10 || remaining === 5 || remaining === 1) {
+        this.sound.play('timer', { volume: 0.7 });
+      }
+    });
+
+    // 配方成功 → 音效 + 分数 + 奖励 + Toast
+    on(EVENTS.RECIPE_MATCHED, (result) => {
+      this.sound.play('success', { volume: 0.9 });
+      Toast.show(result.recipe?.successText || '✓ 委托完成', 'success', { style: 'pop' });
+    });
+
+    // 配方失败 → 音效 + 温和提示 + shake
+    on(EVENTS.RECIPE_FAILED, (result) => {
+      this.sound.play('fail', { volume: 0.6 });
+      Toast.show('再想想这个组合～', 'fail');
+      // 触发页面 shake —— 由 UI 层监听这个事件
+    });
+
+    // 分数变化 → 浮动数字
+    on(EVENTS.SCORE_CHANGED, ({ delta }) => {
+      if (delta > 0) Toast.show(`+${delta}`, 'score', { style: 'float', duration: 900 });
+    });
+
+    // 奖励发放 → Toast
+    on(EVENTS.REWARD_GRANTED, ({ stamps, coins }) => {
+      Toast.show(`${stamps} 枚邮票 · ${coins} 金币`, 'reward', { duration: 1400 });
+    });
+
+    // 游戏结束 → 停 bgm + 静音
+    on(EVENTS.GAME_STARTED, () => {
+      this.sound.play('bgm', { loop: true, volume: 0.3 });
+    });
+    on(EVENTS.GAME_FINISHED, () => {
+      this.sound.stopAll();
+    });
+
+    // 访客切换 → slide 已由 VisitorUI 自己的 anim-slide-up 处理
+  }
+
+  /** 页面切后台 / 前台静音切换 */
+  onBackground() { this.sound.setMuted(true); }
+  onForeground() { this.sound.setMuted(false); }
+
+  dispose() {
+    for (const off of this._unsubs) off();
+    this._unsubs.length = 0;
+    this.sound.stopAll();
+    Toast.clear();
+  }
+}

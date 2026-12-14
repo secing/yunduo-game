@@ -12,9 +12,22 @@ export class VisitorUI extends BaseUI {
     const el = this.$tag('div', 'visitor-area');
     this.el = el;
 
-    this.avatar = this.$tag('div', 'visitor-avatar anim-breath', '', );
-    this.avatar.style.fontSize = '56px';
-    this.avatar.style.lineHeight = '1';
+    this.avatarWrap = this.$tag('div', 'visitor-avatar-wrap anim-breath');
+    this.avatarWrap.style.width = '80px';
+    this.avatarWrap.style.height = '80px';
+    this.avatarWrap.style.display = 'flex';
+    this.avatarWrap.style.alignItems = 'center';
+    this.avatarWrap.style.justifyContent = 'center';
+    this.avatarWrap.style.background = '#FFF';
+    this.avatarWrap.style.borderRadius = '50%';
+    this.avatarWrap.style.boxShadow = '0 4px 16px rgba(85,76,100,0.1)';
+    this.avatarWrap.style.overflow = 'hidden';
+    this.avatarImg = document.createElement('img');
+    this.avatarImg.style.width = '100%';
+    this.avatarImg.style.height = '100%';
+    this.avatarImg.style.objectFit = 'contain';
+    this.avatarImg.alt = '';
+    this.avatarWrap.appendChild(this.avatarImg);
 
     this.name = this.$tag('div', 'visitor-name', '');
     this.name.style.fontWeight = '700';
@@ -30,7 +43,7 @@ export class VisitorUI extends BaseUI {
     this.hint.style.maxWidth = '80%';
     this.hint.style.fontSize = '12px';
 
-    el.appendChild(this.avatar);
+    el.appendChild(this.avatarWrap);
     el.appendChild(this.name);
     el.appendChild(this.dialogue);
     el.appendChild(this.hint);
@@ -50,7 +63,8 @@ export class VisitorUI extends BaseUI {
     void this.el.offsetWidth;
     this.el.classList.add('anim-slide-up');
 
-    this.avatar.textContent = v.emoji || '🐾';
+    this.avatarImg.src = v.avatar ? `assets/images/characters/${v.avatar}` : '';
+    this.avatarImg.onerror = () => { this.avatarImg.alt = v.emoji || '🐾'; };
     this.name.textContent = v.name + (v.rarity === 'rare' ? ' ✨' : v.rarity === 'special' ? ' 🌟' : '');
     this.dialogue.textContent = v.dialogue || '';
     this.hint.textContent = `💡 ${v.hint || ''}`;

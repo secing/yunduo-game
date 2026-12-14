@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- 小熊面包师 -->
+  <ellipse cx="64" cy="72" rx="44" ry="40" fill="#C79B6B" stroke="#9B7247" stroke-width="2"/>
+  <!-- 耳朵 -->
+  <circle cx="28" cy="38" r="14" fill="#C79B6B" stroke="#9B7247" stroke-width="2"/>
+  <circle cx="28" cy="38" r="7" fill="#F2D0A9"/>
+  <circle cx="100" cy="38" r="14" fill="#C79B6B" stroke="#9B7247" stroke-width="2"/>
+  <circle cx="100" cy="38" r="7" fill="#F2D0A9"/>
+  <!-- 脸中心 -->
+  <ellipse cx="64" cy="80" rx="26" ry="22" fill="#F2D0A9"/>
+  <!-- 眼睛 -->
+  <circle cx="52" cy="70" r="4" fill="#554C64"/>
+  <circle cx="76" cy="70" r="4" fill="#554C64"/>
+  <!-- 鼻子 -->
+  <ellipse cx="64" cy="82" rx="5" ry="4" fill="#554C64"/>
+  <!-- 嘴 -->
+  <path d="M56 90 Q64 96 72 90" stroke="#554C64" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- 面包师帽 -->
+  <ellipse cx="64" cy="32" rx="20" ry="12" fill="#FFF" stroke="#E8E0EC" stroke-width="2"/>
+  <path d="M44 32 Q54 18 64 22 Q74 14 84 32" stroke="#FFF" stroke-width="2" fill="none"/>
+</svg>

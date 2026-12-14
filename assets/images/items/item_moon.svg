@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 月亮 -->
+  <path d="M46 12 A26 26 0 1 0 46 52 A20 20 0 1 1 46 12 Z" fill="#FFEFA0" stroke="#E0BE6A" stroke-width="2"/>
+  <circle cx="34" cy="28" r="2" fill="#E0BE6A" opacity="0.5"/>
+  <circle cx="40" cy="38" r="1.5" fill="#E0BE6A" opacity="0.5"/>
+  <circle cx="30" cy="44" r="2" fill="#E0BE6A" opacity="0.4"/>
+</svg>

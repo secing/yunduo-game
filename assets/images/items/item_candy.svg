@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 糖果 -->
+  <circle cx="32" cy="32" r="14" fill="#F7CDE5" stroke="#E8A5C7" stroke-width="2"/>
+  <path d="M10 32 L20 32" stroke="#E8A5C7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M44 32 L54 32" stroke="#E8A5C7" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="26" cy="26" r="3" fill="#FFF" opacity="0.6"/>
+  <circle cx="38" cy="36" r="2" fill="#FFF" opacity="0.5"/>
+</svg>

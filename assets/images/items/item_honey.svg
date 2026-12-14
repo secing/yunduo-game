@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 蜂蜜罐 -->
+  <rect x="14" y="22" width="36" height="34" rx="4" fill="#FFD98A" stroke="#E0BE6A" stroke-width="2"/>
+  <rect x="10" y="16" width="44" height="10" rx="2" fill="#E0BE6A"/>
+  <path d="M18 28 Q22 24 26 28 Q30 32 34 28 Q38 24 42 28 Q46 32 50 28" stroke="#B89A4F" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <circle cx="24" cy="44" r="3" fill="#FFEFA0" opacity="0.8"/>
+  <circle cx="40" cy="48" r="2" fill="#FFEFA0" opacity="0.8"/>
+</svg>

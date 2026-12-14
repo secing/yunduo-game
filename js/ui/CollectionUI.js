@@ -39,8 +39,17 @@ export class CollectionUI extends BaseUI {
     for (const v of this.engine.visitors.all()) {
       const card = this.$tag('div', 'collection-card' + (unlocked.has(v.id) ? '' : ' is-locked'));
       const isLocked = !unlocked.has(v.id);
-      const avatar = this.$tag('div', '', isLocked ? '❓' : (v.emoji || '🐾'));
-      avatar.style.fontSize = '32px';
+      const avatar = document.createElement('img');
+      avatar.style.width = '48px';
+      avatar.style.height = '48px';
+      avatar.style.objectFit = 'contain';
+      avatar.style.marginBottom = '4px';
+      if (isLocked) {
+        avatar.alt = '?';
+      } else {
+        avatar.src = v.avatar ? `assets/images/characters/${v.avatar}` : '';
+        avatar.addEventListener('error', () => { avatar.alt = v.emoji || '🐾'; });
+      }
       card.appendChild(avatar);
       card.appendChild(this.$tag('div', '', isLocked ? '???' : v.name));
       if (!isLocked) card.appendChild(this.$tag('div', '', v.hint || ''));

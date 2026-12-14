@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- 小鲸宝宝 -->
+  <ellipse cx="64" cy="76" rx="44" ry="26" fill="#91C9F7" stroke="#6DB6E0" stroke-width="2"/>
+  <!-- 尾巴 -->
+  <path d="M108 76 Q124 60 120 84 Q126 78 108 90 Z" fill="#91C9F7" stroke="#6DB6E0" stroke-width="2"/>
+  <!-- 鳍 -->
+  <path d="M52 100 Q48 118 70 108 Z" fill="#6DB6E0"/>
+  <!-- 肚子 -->
+  <ellipse cx="64" cy="84" rx="30" ry="14" fill="#FFF" opacity="0.6"/>
+  <!-- 喷水 -->
+  <path d="M40 54 Q40 38 34 34 M46 54 Q50 32 48 28" stroke="#CFE8FE" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="34" cy="30" r="4" fill="#CFE8FE"/>
+  <circle cx="48" cy="24" r="3" fill="#CFE8FE"/>
+  <!-- 眼睛 -->
+  <circle cx="48" cy="70" r="5" fill="#FFF"/>
+  <circle cx="48" cy="71" r="3" fill="#554C64"/>
+  <!-- 微笑 -->
+  <path d="M38 84 Q44 92 54 86" stroke="#FFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- 星星点缀 -->
+  <circle cx="80" cy="66" r="3" fill="#FFD98A"/>
+  <circle cx="96" cy="72" r="2" fill="#F7CDE5"/>
+</svg>

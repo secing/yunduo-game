@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- 星星采集者 -->
+  <polygon points="64,8 76,44 114,44 82,66 94,102 64,80 34,102 46,66 14,44 52,44"
+           fill="#FFD98A" stroke="#E0BE6A" stroke-width="3"/>
+  <!-- 星星中心脸 -->
+  <circle cx="64" cy="62" r="18" fill="#FFF7EF" opacity="0.8"/>
+  <circle cx="56" cy="58" r="3" fill="#554C64"/>
+  <circle cx="72" cy="58" r="3" fill="#554C64"/>
+  <path d="M58 68 Q64 73 70 68" stroke="#554C64" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- 眨眼装饰 -->
+  <circle cx="64" cy="30" r="3" fill="#FFD98A"/>
+  <circle cx="100" cy="54" r="2" fill="#FFD98A"/>
+  <circle cx="28" cy="54" r="2" fill="#FFD98A"/>
+  <circle cx="64" cy="110" r="3" fill="#FFD98A"/>
+</svg>

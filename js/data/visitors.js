@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // 访客角色数据
 // MVP：6 个访客（common × 4, rare × 1, special × 1）
 // 所有访客必须关联有效的 recipeId
@@ -9,7 +9,7 @@ export const VISITORS = [
     id: 'visitor_001',
     name: '兔兔邮递员',
     emoji: '🐰',
-    avatar: 'character_rabbit.png',
+    avatar: 'character_rabbit.svg',
     personality: 'warm',
     rarity: 'common',
     requestId: 'recipe_001',
@@ -20,7 +20,7 @@ export const VISITORS = [
     id: 'visitor_002',
     name: '小熊面包师',
     emoji: '🐻',
-    avatar: 'character_bear.png',
+    avatar: 'character_bear.svg',
     personality: 'cheerful',
     rarity: 'common',
     requestId: 'recipe_002',
@@ -31,7 +31,7 @@ export const VISITORS = [
     id: 'visitor_003',
     name: '星星采集者',
     emoji: '⭐',
-    avatar: 'character_star.png',
+    avatar: 'character_star.svg',
     personality: 'curious',
     rarity: 'rare',
     requestId: 'recipe_003',
@@ -42,7 +42,7 @@ export const VISITORS = [
     id: 'visitor_004',
     name: '云朵诗人',
     emoji: '☁️',
-    avatar: 'character_cloud.png',
+    avatar: 'character_cloud.svg',
     personality: 'gentle',
     rarity: 'common',
     requestId: 'recipe_004',
@@ -53,7 +53,7 @@ export const VISITORS = [
     id: 'visitor_005',
     name: '小鲸宝宝',
     emoji: '🐋',
-    avatar: 'character_whale.png',
+    avatar: 'character_whale.svg',
     personality: 'playful',
     rarity: 'special',
     requestId: 'recipe_005',
@@ -64,7 +64,7 @@ export const VISITORS = [
     id: 'visitor_006',
     name: '萤火虫信使',
     emoji: '🦋',
-    avatar: 'character_firefly.png',
+    avatar: 'character_firefly.svg',
     personality: 'mysterious',
     rarity: 'common',
     requestId: 'recipe_006',

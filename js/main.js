@@ -16,6 +16,8 @@ import { VisitorUI }     from './ui/VisitorUI.js';
 import { PackageUI }     from './ui/PackageUI.js';
 import { ResultUI }      from './ui/ResultUI.js';
 import { CollectionUI }  from './ui/CollectionUI.js';
+import { FeedbackBridge } from './ui/FeedbackBridge.js';
+import { SoundManager }   from './modules/SoundManager.js';
 
 // ---- 数据校验 ----
 import { VISITORS } from './data/visitors.js';
@@ -68,6 +70,10 @@ catch (err) {
 // ---- 启动 ----
 const app = document.getElementById('app');
 const engine = new GameEngine();
+
+// 音效 + 反馈桥接（统一转事件 → 音频 / Toast / 动效）
+const sound = new SoundManager();
+const feedback = new FeedbackBridge(engine, sound);
 
 // UI 实例管理
 let currentUI = null;
@@ -122,9 +128,11 @@ engine.emitter.on('UI:go_collection',       () => mountCollection());
 // ---- 平台生命周期 ----
 PlatformAdapter.onBackground(() => {
   if (engine.getPhase() === 'PLAYING') engine.pause();
+  feedback.onBackground();
 });
 PlatformAdapter.onForeground(() => {
   if (engine.getPhase() === 'GAME_PAUSED') engine.resume();
+  feedback.onForeground();
 });
 
 // ---- 首次渲染 ----
@@ -132,4 +140,5 @@ mountHome();
 
 // 暴露到 window，方便浏览器控制台调试
 window.__game = engine;
+window.__sound = sound;
 console.log('[main.js] ☁️ 云朵邮局 已启动');

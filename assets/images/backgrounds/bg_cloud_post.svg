@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200">
+  <!-- 云朵邮局背景 -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CFE8FE"/>
+      <stop offset="100%" stop-color="#FFF7EF"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="200" fill="url(#sky)"/>
+  <!-- 远处的云 -->
+  <ellipse cx="60" cy="60" rx="36" ry="18" fill="#FFF" opacity="0.7"/>
+  <ellipse cx="100" cy="50" rx="28" ry="14" fill="#FFF" opacity="0.6"/>
+  <ellipse cx="340" cy="70" rx="40" ry="20" fill="#FFF" opacity="0.6"/>
+  <ellipse cx="300" cy="55" rx="30" ry="15" fill="#FFF" opacity="0.5"/>
+  <!-- 主云（邮局底座） -->
+  <ellipse cx="200" cy="140" rx="140" ry="40" fill="#FFF" stroke="#CFE8FE" stroke-width="2"/>
+  <!-- 邮局 -->
+  <rect x="160" y="70" width="80" height="70" fill="#FFD98A" stroke="#E0BE6A" stroke-width="2"/>
+  <!-- 屋顶 -->
+  <polygon points="155,70 200,36 245,70" fill="#F49E9E" stroke="#D47C7C" stroke-width="2"/>
+  <!-- 门 -->
+  <rect x="184" y="100" width="32" height="40" rx="2" fill="#FFF" stroke="#E8E0EC" stroke-width="2"/>
+  <circle cx="210" cy="122" r="2" fill="#554C64"/>
+  <!-- 窗 -->
+  <rect x="166" y="82" width="20" height="16" fill="#91C9F7" stroke="#6DB6E0" stroke-width="1.5"/>
+  <rect x="214" y="82" width="20" height="16" fill="#91C9F7" stroke="#6DB6E0" stroke-width="1.5"/>
+  <!-- 小旗 -->
+  <line x1="200" y1="36" x2="200" y2="18" stroke="#554C64" stroke-width="1.5"/>
+  <polygon points="200,18 218,22 200,26" fill="#F7CDE5"/>
+  <!-- 装饰 -->
+  <circle cx="120" cy="140" r="5" fill="#F7CDE5"/>
+  <circle cx="280" cy="145" r="4" fill="#91C9F7"/>
+  <circle cx="140" cy="150" r="3" fill="#FFD98A"/>
+</svg>
