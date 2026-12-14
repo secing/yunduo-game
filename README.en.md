@@ -2,7 +2,7 @@
 
 > **What kind of mood would you like to mail today?**
 
-A cozy, light-养成 (collection) interactive game built for [Douyin Interactive Spaces](https://bytedance.larkoffice.com/wiki/IoDqwLUjeiLyEYkX5z3cKBAyncc) — a new content format where users **play**, not just watch. The game is HTML-based, instant-play inside Douyin, and needs no download.
+A cozy, light-strategy interactive game built for [Douyin Interactive Spaces](https://bytedance.larkoffice.com/wiki/IoDqwLUjeiLyEYkX5z3cKBAyncc). You run a post office floating on clouds: animal villagers arrive with wishes, you combine three items into a package, complete commissions, earn stamps and coins, and unlock characters in the collection book.
 
 [![TRAE × Douyin Interactive Space](https://img.shields.io/badge/TRAE-Douyin%20Interactive-F97316)](https://forum.trae.cn/t/topic/611218)
 ![HTML5](https://img.shields.io/badge/HTML5-%23E34F26.svg?logo=html5&logoColor=white)
@@ -13,12 +13,15 @@ A cozy, light-养成 (collection) interactive game built for [Douyin Interactive
 
 ## Table of Contents
 
+- [Project Status](#project-status)
 - [Core Gameplay](#core-gameplay)
 - [Core Loop](#core-loop)
-- [MVP Scope](#mvp-scope)
+- [Numbers & Balance](#numbers--balance)
+- [Feature Checklist](#feature-checklist)
 - [Tech Architecture](#tech-architecture)
 - [Directory Layout](#directory-layout)
 - [Quick Start](#quick-start)
+- [Testing](#testing)
 - [Developer Guide](#developer-guide)
 - [Configuration](#configuration)
 - [Development Phases](#development-phases)
@@ -28,16 +31,40 @@ A cozy, light-养成 (collection) interactive game built for [Douyin Interactive
 
 ---
 
+## Project Status
+
+**Version 0.4 — gameplay, art, special events, platform adaptation and automated tests are complete.**
+
+| Module | Status | Notes |
+|---|---|---|
+| Core gameplay (visitor / items / recipes / slots / submit) | ✅ Done | Full 60-second round |
+| Score / combo / stamps / coins / result page | ✅ Done | Values below |
+| Collection book & unlocks | ✅ Done | Persisted locally |
+| Local save | ✅ Done | LocalStorage with in-memory fallback |
+| Art assets | ✅ Done | 19 hand-authored SVGs (6 characters / 12 items / 1 scene) |
+| Feedback motion | ✅ Done | Slot pulse, fail shake, visitor slide-in, score float, toasts |
+| Sound | ✅ Done | Real-time Web Audio synthesis (no audio files, instant toggle) |
+| Special events (P1) | ✅ Done | Double Score / Cloud Clock / Combo Fire |
+| Douyin Interactive adaptation | ✅ Done | Share / vibrate / fullscreen / lifecycle with web fallbacks |
+| Automated tests | ✅ Done | 16 E2E assertions green, 0 console errors |
+
+**Out of scope:** backend, user accounts, cloud sync, realtime multiplayer, paid gacha.
+
+---
+
 ## Core Gameplay
 
-Players run a post office floating on clouds. Animal villagers arrive with wishes. Players **combine three items into a package** and submit it to match the correct recipe. Everything must be finished within **60 seconds**.
+Players complete as many commissions as possible within **60 seconds**:
 
-1. Visitor arrives (6 animal characters, randomly picked).
-2. Drag (or tap-select) items to fill **three package slots**.
-3. Submit — matched recipe → success, score, combo; wrong recipe → gentle hint, no penalty.
-4. Earn **stamps** and **coins**, unlock characters in the collection book.
+1. **Visitor arrives** — one of 6 animal villagers shows up with a wish and a hint.
+2. **Pick items** — the item tray shows 8 of 12 items; **tap to auto-place** or **drag into a specific slot**.
+3. **Build the package** — place 3 items on the bench.
+4. **Submit** — correct recipe → success feedback, score, combo +1; wrong recipe → gentle hint and slot shake, combo resets but no score is lost.
+5. **Rewards** — stamps, coins, and a chance to unlock a new character.
 
-**Target platform:** mobile portrait-first, works on desktop too. No backend, no account, no network required for core gameplay in MVP.
+> The tray **always contains every ingredient required by the current visitor's recipe**, so a commission is always completable. Other valid recipes are also accepted, so free-form play still scores.
+
+**Target platform:** mobile portrait-first, desktop-friendly. No backend, no account, no network needed for core play.
 
 ---
 
@@ -46,89 +73,145 @@ Players run a post office floating on clouds. Animal villagers arrive with wishe
 ```text
 Visitor arrives
       ↓
-Shows character + wish
+Show character + wish
       ↓
-Pick / drag items
+Tap or drag items
       ↓
-Drop into 3 package slots
+Fill 3 package slots
       ↓
 Submit → recipe check
       ↓
-Success or friendly-fail feedback
+Success / friendly-fail feedback
       ↓
-Grant score + reward
+Grant score, combo, stamps, coins
+      ↓
+(maybe special event / collection unlock)
       ↓
 Next visitor
       ↓
-Game ends → settlement
+Time up → result page → play again
 ```
 
 ---
 
-## MVP Scope
+## Numbers & Balance
 
-**Must-have (P0):**
+### Score
 
-- Home page with start entry
-- 60-second timed game
-- Random visitor generation (6 visitors)
-- Visitor wish display
-- Item grid, drag + click operations (12 items)
-- Three-slot package bench
-- Recipe matching (12 recipes, order-independent by default)
-- Commission completion feedback animation
-- Score + combo system
-- Game-over result page
-- Local progress save (LocalStorage)
-- Sound toggle
-- Mobile touch + desktop mouse input
+| Item | Value |
+|---|---|
+| Recipe base score | 100 (Starry Chest / Ocean Wish: 200) |
+| Rare visitor bonus | +100 |
+| Special visitor bonus | +200 |
+| Combo bonus | +20 per level (1st +0, 2nd +20, 3rd +40 …) |
 
-**Nice-to-have (P1):** collection book, 3 special events, rare / special visitor bonuses.
+Final score = (recipe + rarity + combo) × event multiplier
 
-**Out of scope:** backend, user accounts, cloud sync, real-time multiplayer, paid gacha.
+### Rewards
+
+| Item | Value |
+|---|---|
+| Stamps | 1 (rare +1, special +2) |
+| Coins | 10 + 5 × (combo − 1) (rare +20, special +30) |
+
+### Special events (P1)
+
+Rolled after each successful commission (only one active at a time):
+
+| Event | Chance | Effect | Duration |
+|---|---|---|---|
+| Double Score | 8% | Score ×2 | 5 s |
+| Cloud Clock | 5% | +5 s remaining time | Instant |
+| Combo Fire | 10% | Combo bonus ×1.5 | 8 s |
+
+### Collection unlocks
+
+After 3 completed commissions, each success has a **40%** chance to unlock a not-yet-owned visitor.
+
+### Titles (by final score)
+
+| Score | Title |
+|---|---|
+| 0+ | Rookie Postman |
+| 100+ | Cloud Postman |
+| 500+ | Warm Little Angel |
+| 1000+ | Star Collector |
+| 2000+ | Post Office Master |
+
+---
+
+## Feature Checklist
+
+**P0 (all done)**
+
+- ✅ Home page, start entry, best score display
+- ✅ 60-second timed round
+- ✅ Random visitors (6, rarity-weighted, repeat-limited)
+- ✅ Wish / dialogue / ingredient hint
+- ✅ 12 items, 8-slot tray that guarantees required ingredients
+- ✅ Three-slot package bench
+- ✅ Recipe matching (12 recipes, order-independent by default)
+- ✅ Tap-to-place / drag-to-slot / tap-slot-to-remove
+- ✅ Success & fail feedback with sound
+- ✅ Score and combo
+- ✅ Result page (title, stats, play again, back home)
+- ✅ Local progress save
+- ✅ Sound toggle
+- ✅ Mobile touch + desktop mouse
+
+**P1 (all done)**
+
+- ✅ Collection book (locked placeholders)
+- ✅ 3 special events
+- ✅ Rare / special visitor bonuses
+- ✅ Douyin share / vibrate / fullscreen / lifecycle
 
 ---
 
 ## Tech Architecture
 
-**Pure Web stack — HTML5 + CSS3 + vanilla JavaScript (ES6+).**
-No Vue / React, no bundler, no Node backend. Keep it small and auditable.
+**Pure web stack — HTML5 + CSS3 + vanilla JavaScript (ES6+).**
+No Vue / React, no bundler, no build step.
 
-### Layered Design
+### Layered design
 
 ```text
-┌─────────────────────────────────────┐
-│               UI Layer               │
-│ HomeUI / GameUI / ResultUI / BookUI │
-├─────────────────────────────────────┤
-│            Game Modules Layer        │
-│ Visitor / Item / Recipe / Score      │
-│ Package / Reward / Collection        │
-├─────────────────────────────────────┤
-│               Core Layer             │
-│ GameEngine / GameState / Timer       │
-│ EventManager / StorageManager        │
-├─────────────────────────────────────┤
-│               Data Layer             │
-│ visitors / items / recipes / events  │
-├─────────────────────────────────────┤
-│           Platform Adapter Layer     │
-│ PlatformAdapter                      │
-└─────────────────────────────────────┘
+┌──────────────────────────────────────────┐
+│                 UI Layer                 │
+│ HomeUI / GameUI / VisitorUI / PackageUI  │
+│ ResultUI / CollectionUI / Toast / Icons  │
+│ FeedbackBridge (events → FX/audio/toast) │
+├──────────────────────────────────────────┤
+│              Game Modules Layer          │
+│ Visitor / Item / Recipe / Package / Score│
+│ Reward / Collection / GameEvent / Sound  │
+├──────────────────────────────────────────┤
+│                Core Layer                │
+│ GameEngine / GameState / TimerManager    │
+│ EventManager / StorageManager            │
+├──────────────────────────────────────────┤
+│                Data Layer                │
+│ visitors / items / recipes / events      │
+├──────────────────────────────────────────┤
+│             Platform Adapter             │
+│ PlatformAdapter (Douyin tt.* + web)      │
+└──────────────────────────────────────────┘
 ```
 
-Dependency direction: **UI → Modules → Core → Data**. PlatformAdapter injects environment capabilities sideways.
+Dependency direction: **UI → Modules → Core → Data**; PlatformAdapter injects capabilities sideways.
 
-### Non-negotiables
+### Key design decisions
 
-- Core game logic **must not** depend on any platform-specific API
-- All platform capabilities go through `PlatformAdapter`
-- New content must be added via **data files**, never by editing the engine
-- Timer uses **timestamp-delta**, never a naive decrement interval
-- Event listeners are **cancellable** — no duplicate callbacks
+- Core logic never touches platform APIs directly
+- New content is added through **data files**, not engine edits
+- Countdown uses **absolute timestamps**, immune to tab throttling
+- Timer broadcasts **only when the second changes** (no duplicate cues)
+- Event bus supports unsubscription; UIs dispose cleanly
+- No `<img>` is ever given an empty `src`; failures fall back to emoji/SVG
 - Respects `prefers-reduced-motion`
+- Sound is **synthesized with Web Audio** (no audio assets required)
 
-### Theme Colors
+### Theme colors
 
 | Name | Value | Usage |
 |---|---|---|
@@ -146,86 +229,121 @@ Dependency direction: **UI → Modules → Core → Data**. PlatformAdapter inje
 
 ```text
 yunduo-game/
-├── index.html
-├── README.md                   # Chinese
+├── index.html                  # Entry (no-cache meta + asset version query)
+├── server.mjs                  # Node static server (no-cache headers, recommended)
+├── start.bat                   # One-click launcher for Windows (port 9080)
+├── package.json                # type:module + playwright (tests only)
+├── README.md                   # Chinese docs
 ├── README.en.md                # This file
 ├── docs/
 │   └── ARCHITECTURE_CN.md      # Full architecture doc (Chinese)
 ├── assets/
 │   ├── images/
 │   │   ├── backgrounds/
-│   │   ├── characters/
-│   │   ├── items/
+│   │   │   └── bg_cloud_post.svg      # Home scene
+│   │   ├── characters/                # 6 character avatars (SVG, 128×128)
+│   │   │   ├── character_rabbit.svg
+│   │   │   ├── character_bear.svg
+│   │   │   ├── character_star.svg
+│   │   │   ├── character_cloud.svg
+│   │   │   ├── character_whale.svg
+│   │   │   └── character_firefly.svg
+│   │   ├── items/                     # 12 item icons (SVG, 64×64)
 │   │   ├── decorations/
 │   │   └── effects/
-│   ├── audio/
-│   │   ├── bgm.mp3
-│   │   ├── click.mp3
-│   │   ├── success.mp3
-│   │   └── reward.mp3
+│   ├── audio/                         # Reserved (sound is synthesized)
 │   └── fonts/
 ├── css/
 │   ├── reset.css
 │   ├── common.css              # CSS variables + shared components
 │   ├── layout.css
 │   ├── animation.css
-│   └── game.css                # Home / Game / Result / Book styles
+│   └── game.css                # Home / Game / Result / Collection styles
 └── js/
-    ├── main.js
-    ├── config.js                # Central game params + colors
+    ├── main.js                 # Boot: validation + routing + lifecycle
+    ├── config.js               # Central game params + colors
     ├── core/
-    │   ├── GameEngine.js       # State machine, module coordinator
+    │   ├── GameEngine.js       # State machine, flow coordination, abort()
     │   ├── GameState.js        # State container + mutators
     │   ├── EventManager.js     # Cancellable event bus
-    │   ├── TimerManager.js     # Timestamp-driven countdown
-    │   └── StorageManager.js   # LocalStorage wrapper
+    │   ├── TimerManager.js     # Timestamp countdown, per-second broadcast
+    │   └── StorageManager.js   # LocalStorage + in-memory fallback
     ├── modules/
     │   ├── VisitorManager.js
-    │   ├── ItemManager.js
-    │   ├── RecipeManager.js    # Order-independent matching via sorted-ingredient key
+    │   ├── ItemManager.js      # Includes guaranteed-ingredient sampling
+    │   ├── RecipeManager.js    # Sorted-key, order-independent matching
     │   ├── PackageManager.js   # 3-slot bench
-    │   ├── ScoreManager.js
+    │   ├── ScoreManager.js     # Score + combo + event multipliers
     │   ├── RewardManager.js
-    │   └── CollectionManager.js
+    │   ├── CollectionManager.js
+    │   ├── GameEventManager.js # P1 events (trigger / expire / cleanup)
+    │   └── SoundManager.js     # Web Audio synth + toggle
     ├── ui/
+    │   ├── BaseUI.js
     │   ├── HomeUI.js
-    │   ├── GameUI.js
+    │   ├── GameUI.js           # Top bar: timer / score / combo
     │   ├── VisitorUI.js
-    │   ├── PackageUI.js
+    │   ├── PackageUI.js        # Slots + tray + tap/drag
     │   ├── ResultUI.js
-    │   └── CollectionUI.js
+    │   ├── CollectionUI.js
+    │   ├── Toast.js
+    │   ├── FeedbackBridge.js   # Events → sound / toasts
+    │   └── Icons.js            # Inline line-icon set (replaces emoji)
     ├── data/
     │   ├── visitors.js
     │   ├── items.js
     │   ├── recipes.js
-    │   ├── events.js           # P1
+    │   ├── events.js
     │   └── rewards.js
     └── platform/
         └── PlatformAdapter.js
 ```
 
-> Note: `assets/images/*` and `assets/audio/*` currently hold `.gitkeep` placeholders. Art assets land during Phase 4.
-
 ---
 
 ## Quick Start
 
-**No bundler, no npm install required.** Any static server works:
+**No bundler.** Pick any static server:
 
 ```bash
-# Python
+# Option 1 (recommended): Node server with no-cache headers
+node server.mjs 9080
+
+# Option 2: Python
 python -m http.server 8080
-
-# Node
-npx live-server --port=8080
-
-# VS Code
-# Right-click index.html → "Open with Live Server"
 ```
 
-Then open `http://localhost:8080/index.html`.
+On Windows you can simply double-click **`start.bat`** (kills previous instance, starts on 9080; pure ASCII, no encoding issues).
 
-> ⚠️ Opening directly via `file://` may block ES `import` on some browsers. Use a static server.
+Open:
+
+- Local: `http://127.0.0.1:9080/index.html`
+- LAN devices: `http://<your-lan-ip>:9080/index.html`
+
+> ⚠️ Opening via `file://` blocks ES module imports in most browsers — always use a static server.
+> If the page looks stale, hard-refresh with `Ctrl + F5`.
+
+---
+
+## Testing
+
+Requires Node 18+ and `npm install` (for playwright). Test scripts are local-only (git-ignored):
+
+```bash
+node test_smoke.mjs     # Data integrity + event bus + recipe matching + slots (15 checks)
+node test_e2e.mjs       # End-to-end: home → game → submit → timer → result (16 checks)
+node test_debug.mjs     # Asset loading + 3 interaction paths + broken-image scan
+```
+
+Current baseline:
+
+| Check | Result |
+|---|---|
+| JS syntax (`node --check`) | 0 failures |
+| Smoke tests | 15 / 15 |
+| E2E (headless Chromium 390×844) | 16 / 16 |
+| Tap / drag / remove interactions | All pass |
+| Broken images / 404s / console errors | 0 |
 
 ---
 
@@ -238,16 +356,18 @@ Edit `js/data/visitors.js`:
 ```javascript
 {
   id: 'visitor_007',
-  name: 'Baby Whale',
-  avatar: 'character_whale.png',
-  personality: 'curious',
-  requestId: 'recipe_013',          // must point to a valid recipe
-  dialogue: 'I want to mail a marshmallow gift!',
-  rarity: 'common'                  // common | rare | special
+  name: 'Deer Courier',
+  emoji: '🦌',                       // fallback when the image fails
+  avatar: 'character_deer.svg',      // place in assets/images/characters/
+  personality: 'shy',
+  rarity: 'common',                  // common | rare | special
+  requestId: 'recipe_013',           // must reference a valid recipe
+  dialogue: 'Could you mail a confession letter for me…?',
+  hint: 'Rose + Letter + Stamp — the feeling of a heartbeat.'
 }
 ```
 
-No core code changes needed. Refresh to pick it up.
+No engine changes needed. Refresh to apply.
 
 ### Add a new item
 
@@ -257,8 +377,9 @@ Edit `js/data/items.js`:
 {
   id: 'item_marshmallow',
   name: 'Marshmallow',
-  icon: 'item_marshmallow.png',
-  category: 'food',                 // flower | food | stationery | nature | decor
+  emoji: '🍡',
+  icon: 'item_marshmallow.svg',      // place in assets/images/items/
+  category: 'food',                  // flower | food | stationery | nature
   rarity: 'common'
 }
 ```
@@ -270,54 +391,53 @@ Edit `js/data/recipes.js`:
 ```javascript
 {
   id: 'recipe_013',
-  name: 'Marshmallow Gift',
+  name: 'Sweet Marshmallow',
   ingredients: ['item_marshmallow', 'item_honey', 'item_star'],
   reward: 100,
-  successText: 'The baby whale beams with marshmallows!',
+  successText: 'The deer beams with marshmallows!',
   orderMatters: false,
   allowRepeat: false
 }
 ```
 
-`RecipeManager` validates at startup that every ingredient ID exists.
+`RecipeManager` validates ingredient counts and IDs at startup.
 
-### Tune game parameters
+### Tune parameters
 
 Edit `GAME_CONFIG` in `js/config.js`:
 
-| Key | Default | Meaning |
-|---|---|---|
-| `duration` | `60` | Seconds per round |
-| `slotCount` | `3` | Slots on the package bench |
-| `score.normal` | `100` | Base commission score |
-| `reward.baseStamps` | `1` | Stamps per commission |
-| `visitor.specialRate` | `0.1` | Probability of a special visitor |
+| Key | Meaning |
+|---|---|
+| `duration` | Seconds per round |
+| `slotCount` | Slots on the bench (3) |
+| `score.normal` | Base commission score |
+| `score.comboBonusPerStep` | Combo step bonus |
+| `reward.baseStamps` / `baseCoins` | Base rewards |
+| `visitor.specialRate` / `rareRate` | Rarity probabilities |
 
 ### Startup validation
 
-`main.js` validates at boot:
+`main.js` checks:
 
-1. No duplicate IDs across data files
-2. Every visitor's `requestId` points to a real recipe
-3. Every recipe ingredient ID references a real item
-4. No empty image paths
+1. Duplicate IDs across data files
+2. Every visitor `requestId` exists
+3. Every recipe ingredient exists
+4. Every visitor/item has an emoji or image
 
-On failure it throws explicit console errors. Dev environment halts startup.
+Failures print explicit console errors and halt startup.
 
 ---
 
 ## Development Phases
 
-| Phase | Focus | Acceptance |
+| Phase | Focus | Status |
 |---|---|---|
-| **1. Init** | Directory, HTML/CSS skeleton, responsive | Opens cleanly in browser |
-| **2. Core Gameplay** | State machine, visitors, items, recipes, slots, drag, timer | Play a full round end-to-end |
-| **3. Rewards** | Score, combo, stamps/coins, result page, local save | Score accurate, clean restart |
-| **4. Art & Animation** | Characters, backgrounds, icons, motion, sound | Animations don't block input |
-| **5. Test & Platform** | Touch, mouse, background pause, edge cases | All 18 P0 tests pass |
-| **6. Publish** | Douyin environment validation, demo video, submission | Passes Interactive Space review |
-
-See [docs/ARCHITECTURE_CN.md](docs/ARCHITECTURE_CN.md) for the full Chinese design spec.
+| **1. Init** | Directory, HTML/CSS skeleton, responsive | ✅ Done |
+| **2. Core Gameplay** | State machine, visitors, items, recipes, slots, drag, timer | ✅ Done |
+| **3. Rewards** | Score, combo, stamps/coins, result page, local save | ✅ Done |
+| **4. Art & Animation** | Characters, backgrounds, icons, motion, sound | ✅ Done |
+| **5. Test & Platform** | Touch, mouse, background pause, Douyin tt.* adaptation | ✅ Done |
+| **6. Publish** | Environment validation, demo video, submission | ⏳ Pending |
 
 ---
 
@@ -325,16 +445,25 @@ See [docs/ARCHITECTURE_CN.md](docs/ARCHITECTURE_CN.md) for the full Chinese desi
 
 | Capability | Fallback |
 |---|---|
-| LocalStorage unavailable | In-memory store, in-app warning "progress valid for this session only" |
-| Canvas unsupported | Particle effects skipped, core game unaffected |
-| Touch devices | Pointer Events first; tap-select as fallback |
-| Platform share API missing | `PlatformAdapter.share()` returns `not_supported`, UI hides the button |
-| Image / audio fails to load | Placeholder SVG / muted playback, error logged to console |
-| `prefers-reduced-motion` | All animation durations auto-set to ~0 |
+| LocalStorage unavailable | In-memory save for the session |
+| Image fails to load | Emoji / inline SVG placeholder, never a broken-image icon |
+| Web Audio unavailable | Silently skip sound, gameplay unaffected |
+| Douyin APIs missing | Web Share / Vibration fallback; capability hidden if neither exists |
+| Touch devices | Pointer Events; tap vs drag distinguished by threshold |
+| App backgrounded | Timer pauses automatically, resumes on return (timestamp-calibrated) |
+| `prefers-reduced-motion` | All animations reduced to ~0 |
+| Stale browser cache | No-cache headers from `server.mjs` + `?v=` asset versions |
 
 ---
 
+## TRAE Campaign
 
+This project is an entry for the **TRAE × Douyin Interactive Spaces** campaign.
+
+- Campaign thread: [forum.trae.cn/t/topic/611218](https://forum.trae.cn/t/topic/611218)
+- Douyin Interactive Spaces docs: [bytedance.larkoffice.com](https://bytedance.larkoffice.com/wiki/IoDqwLUjeiLyEYkX5z3cKBAyncc)
+
+---
 
 ## License
 
