@@ -15,10 +15,13 @@ const TITLES = [
   { min: 2000, title: '邮局经营大师' },
 ];
 
-function computeTitle(score) {
+function computeTitle(score, tier) {
+  // 按"每分钟得分"折算，让 1/2/3/5 分钟档位的称号标准保持一致
+  const minutes = Math.max(1, (tier || 60) / 60);
+  const rate = Math.round(score / minutes);
   let pick = TITLES[0];
-  for (const t of TITLES) if (score >= t.min) pick = t;
-  return pick;
+  for (const t of TITLES) if (rate >= t.min) pick = t;
+  return { ...pick, rate };
 }
 
 export class ResultUI extends BaseUI {
@@ -42,7 +45,7 @@ export class ResultUI extends BaseUI {
 
   _render(data) {
     this.card.innerHTML = '';
-    const title = computeTitle(data.score);
+    const title = computeTitle(data.score, data.tier);
 
     const avatar = this.$tag('div', 'result-avatar');
     avatar.innerHTML = icon(title.min >= 1000 ? 'trophy' : title.min >= 100 ? 'medal' : 'star', 38);
@@ -60,6 +63,8 @@ export class ResultUI extends BaseUI {
       ['获得金币',   `${data.coins}`],
       ['本档最佳',   data.bestScore],
     ];
+    // 长局额外展示折算后的每分钟得分，便于和 1 分钟档比较
+    if ((data.tier || 60) > 60) stats.splice(2, 0, ['每分钟得分', title.rate]);
     for (const [label, value] of stats) {
       const row = this.$tag('div', 'result-stat');
       row.appendChild(this.$tag('span', 'label', label));

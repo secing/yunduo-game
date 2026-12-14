@@ -138,13 +138,15 @@ After 3 completed commissions, each success has a **40%** chance to unlock a not
 | Daily check-in | 7-day loop: 30 / 40 / 50 / 60 / 80 / 100 / 150 coins; a missed day resets the streak |
 | Daily tasks | 5 commissions (60 coins) · 3-combo (50) · 1 rush order (40); auto-granted on completion |
 | Rush order | Each visitor has an 8% chance to carry ⚡; +50 score and +10 coins on success |
-| Combo milestones | 3 / 5 / 8 / 12 combo grant coins or extra time with a banner |
+| Combo milestones | 3 / 5 / 8 / 12 / 16 / 20 / 25 combo grant coins or extra time with a banner (long rounds stay rewarding) |
 | Share reward | First share each day grants +20 coins (button hidden if unsupported) |
 | Full collection | Unlocking all 6 visitors grants a one-time +300 coins |
 
-### Titles (by final score)
+### Titles (by score per minute)
 
-| Score | Title              |
+> Final score is normalized to "score per minute", so 1/2/3/5-minute tiers share one title scale and long rounds no longer earn the top title trivially.
+
+| Score / min | Title              |
 | ----- | ------------------ |
 | 0+    | Rookie Postman     |
 | 100+  | Cloud Postman      |

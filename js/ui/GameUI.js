@@ -38,13 +38,26 @@ export class GameUI extends BaseUI {
 
     // 订阅
     this.on(EVENTS.TIME_UPDATED, ({ remaining }) => this._updateTimer(remaining));
-    this.on(EVENTS.SCORE_CHANGED, ({ score }) => this.scoreBadge.textContent = `${score}`);
-    this.on(EVENTS.COMBO_CHANGED, ({ combo }) => this.comboBadge.textContent = `×${combo}`);
+    this.on(EVENTS.SCORE_CHANGED, ({ score }) => {
+      this.scoreBadge.textContent = `${score}`;
+      this._bump(this.scoreBadge);
+    });
+    this.on(EVENTS.COMBO_CHANGED, ({ combo }) => {
+      this.comboBadge.textContent = `×${combo}`;
+      if (combo > 0) this._bump(this.comboBadge);
+    });
     // 委托完成时 combo 也会在 Engine 里更新；这里做一个兜底订阅
     this.on(EVENTS.VISITOR_COMPLETED, () => {
       const s = this.engine.getState();
       this.comboBadge.textContent = `×${s.combo}`;
     });
+  }
+
+  /** 数值变化时轻微弹一下，强化得分/连击的即时反馈 */
+  _bump(el) {
+    el.classList.remove('anim-pulse');
+    void el.offsetWidth;
+    el.classList.add('anim-pulse');
   }
 
   _formatTimer(sec) {

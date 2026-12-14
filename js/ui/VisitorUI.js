@@ -52,7 +52,7 @@ export class VisitorUI extends BaseUI {
     this.dialogue.style.padding = '0 8px';
 
     this.hint = this.$tag('div', 'cloud-tag visitor-hint');
-    this.hint.style.maxWidth = '86%';
+    this.hint.style.maxWidth = '94%';
 
     el.appendChild(this.avatarWrap);
     el.appendChild(this.name);

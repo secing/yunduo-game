@@ -242,7 +242,7 @@
 
 .timer-badge.is-urgent {
   color: var(--color-danger);
-  animation: gentle-shake .4s infinite;
+  animation: urgent-pulse .9s ease-in-out infinite;
 }
 
 .score-badge {
@@ -251,7 +251,7 @@
   border-radius: 999px;
   font-weight: 700;
   font-size: 14px;
-  color: #fff;
+  color: #8A5A12;
   box-shadow: var(--shadow-soft);
 }
 
@@ -261,7 +261,7 @@
   border-radius: 999px;
   font-weight: 700;
   font-size: 14px;
-  color: #fff;
+  color: #9A4E7A;
   box-shadow: var(--shadow-soft);
 }
 

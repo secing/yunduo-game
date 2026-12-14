@@ -38,11 +38,15 @@ export const GAME_CONFIG = {
   rushBonus: { score: 50, coins: 10 },
 
   // ---- 连击里程碑（触发大反馈 + 加时/金币）----
+  // 3/5/8/12 覆盖 1 分钟档，16/20/25 服务于 2/3/5 分钟长局
   comboMilestones: [
     { combo: 3,  seconds: 0, coins: 15 },
     { combo: 5,  seconds: 2, coins: 20 },
     { combo: 8,  seconds: 0, coins: 30 },
     { combo: 12, seconds: 3, coins: 50 },
+    { combo: 16, seconds: 0, coins: 60 },
+    { combo: 20, seconds: 2, coins: 80 },
+    { combo: 25, seconds: 3, coins: 100 },
   ],
 
   // ---- 本地存储 ----

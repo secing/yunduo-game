@@ -103,14 +103,14 @@
 }
 
 .package-slot img {
-  width: 56px;
-  height: 56px;
+  width: 62px;
+  height: 62px;
   object-fit: contain;
   filter: drop-shadow(0 3px 4px rgba(85, 76, 100, 0.12));
   pointer-events: none;
 }
 
-.slot-emoji { font-size: 36px; line-height: 1; }
+.slot-emoji { font-size: 40px; line-height: 1; }
 
 /* ---- 道具区 ---- */
 .item-area {
@@ -120,6 +120,7 @@
   gap: 10px;
   padding: 12px 4px 16px;
   align-content: start;
+  align-content: safe center;   /* 高屏时道具整体居中，避免按钮上方出现大片空白 */
 }
 
 .item-card {

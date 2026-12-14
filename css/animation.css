@@ -63,3 +63,9 @@
   0%, 100% { box-shadow: 0 4px 14px rgba(240, 140, 180, 0.30); }
   50%      { box-shadow: 0 8px 24px rgba(240, 140, 180, 0.55); }
 }
+
+/* ---- 倒计时紧迫：呼吸式红光（比抖动更柔和，不干扰点击） ---- */
+@keyframes urgent-pulse {
+  0%, 100% { color: var(--color-danger); box-shadow: 0 0 0 0 rgba(244, 158, 158, 0.0); }
+  50%      { color: #D9534F;             box-shadow: 0 0 0 5px rgba(244, 158, 158, 0.28); }
+}
