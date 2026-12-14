@@ -1,15 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- 星星采集者 -->
-  <polygon points="64,8 76,44 114,44 82,66 94,102 64,80 34,102 46,66 14,44 52,44"
-           fill="#FFD98A" stroke="#E0BE6A" stroke-width="3"/>
-  <!-- 星星中心脸 -->
-  <circle cx="64" cy="62" r="18" fill="#FFF7EF" opacity="0.8"/>
-  <circle cx="56" cy="58" r="3" fill="#554C64"/>
-  <circle cx="72" cy="58" r="3" fill="#554C64"/>
-  <path d="M58 68 Q64 73 70 68" stroke="#554C64" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <!-- 眨眼装饰 -->
-  <circle cx="64" cy="30" r="3" fill="#FFD98A"/>
-  <circle cx="100" cy="54" r="2" fill="#FFD98A"/>
-  <circle cx="28" cy="54" r="2" fill="#FFD98A"/>
-  <circle cx="64" cy="110" r="3" fill="#FFD98A"/>
+  <defs>
+    <radialGradient id="starBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </radialGradient>
+    <linearGradient id="starBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB74D"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#starBg)"/>
+  <!-- 星星 -->
+  <polygon points="64,14 78,48 114,50 86,72 96,108 64,88 32,108 42,72 14,50 50,48"
+           fill="url(#starBody)" stroke="#E09F3E" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- 中心脸 -->
+  <circle cx="64" cy="66" r="16" fill="#FFF9C4" opacity="0.85"/>
+  <ellipse cx="57" cy="62" rx="2.8" ry="3.2" fill="#3B3340"/>
+  <ellipse cx="71" cy="62" rx="2.8" ry="3.2" fill="#3B3340"/>
+  <circle cx="58" cy="61" r="0.9" fill="#FFF"/>
+  <circle cx="72" cy="61" r="0.9" fill="#FFF"/>
+  <path d="M59 70 Q64 74 69 70" stroke="#3B3340" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <!-- 小星星装饰 -->
+  <circle cx="30" cy="34" r="2.5" fill="#FFB74D"/>
+  <circle cx="96" cy="38" r="2" fill="#F5BED0"/>
+  <circle cx="24" cy="84" r="1.8" fill="#A8D8F7"/>
+  <circle cx="104" cy="82" r="2.2" fill="#FFB74D"/>
 </svg>

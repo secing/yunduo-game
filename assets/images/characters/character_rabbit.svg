@@ -1,24 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- 兔兔邮递员 -->
-  <ellipse cx="64" cy="96" rx="38" ry="26" fill="#FFF" stroke="#E8E0EC" stroke-width="2"/>
-  <!-- 耳朵 -->
-  <ellipse cx="48" cy="36" rx="10" ry="26" fill="#FFF" stroke="#E8E0EC" stroke-width="2"/>
-  <ellipse cx="80" cy="36" rx="10" ry="26" fill="#FFF" stroke="#E8E0EC" stroke-width="2"/>
-  <ellipse cx="48" cy="40" rx="5" ry="16" fill="#F7CDE5"/>
-  <ellipse cx="80" cy="40" rx="5" ry="16" fill="#F7CDE5"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7EF"/>
+      <stop offset="100%" stop-color="#FFE8D6"/>
+    </linearGradient>
+    <linearGradient id="hat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A8D8F7"/>
+      <stop offset="100%" stop-color="#7EC4F0"/>
+    </linearGradient>
+    <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF"/>
+      <stop offset="100%" stop-color="#F0E8E0"/>
+    </linearGradient>
+    <linearGradient id="earInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5BED0"/>
+      <stop offset="100%" stop-color="#E8A0BA"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF"/>
+      <stop offset="100%" stop-color="#F5EDE5"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+  </defs>
+  <!-- 背景圆 -->
+  <circle cx="64" cy="64" r="60" fill="url(#bg)"/>
+  <!-- 耳朵阴影 -->
+  <ellipse cx="48" cy="42" rx="11" ry="28" fill="#E8A0BA" opacity="0.18" transform="translate(2,2)"/>
+  <!-- 左耳 -->
+  <ellipse cx="48" cy="42" rx="10" ry="27" fill="url(#ear)" stroke="#DCD0C4" stroke-width="1.2"/>
+  <ellipse cx="48" cy="46" rx="5" ry="18" fill="url(#earInner)"/>
+  <!-- 右耳 -->
+  <ellipse cx="80" cy="42" rx="10" ry="27" fill="url(#ear)" stroke="#DCD0C4" stroke-width="1.2"/>
+  <ellipse cx="80" cy="46" rx="5" ry="18" fill="url(#earInner)"/>
+  <!-- 身体阴影 -->
+  <ellipse cx="64" cy="102" rx="32" ry="10" fill="#E0D5C8" opacity="0.35" filter="url(#soft)"/>
   <!-- 身体 -->
-  <ellipse cx="64" cy="98" rx="32" ry="22" fill="#FFF" stroke="#E8E0EC" stroke-width="2"/>
+  <ellipse cx="64" cy="92" rx="30" ry="22" fill="url(#body)" stroke="#DCD0C4" stroke-width="1.2"/>
+  <!-- 肚子 -->
+  <ellipse cx="64" cy="98" rx="20" ry="14" fill="#FFF7EF"/>
   <!-- 邮差帽 -->
-  <rect x="36" y="62" width="56" height="14" rx="4" fill="#91C9F7"/>
-  <rect x="56" y="52" width="16" height="14" rx="3" fill="#91C9F7"/>
+  <rect x="38" y="64" width="52" height="10" rx="5" fill="url(#hat)" stroke="#6DB6E0" stroke-width="1"/>
+  <rect x="56" y="54" width="16" height="14" rx="4" fill="url(#hat)" stroke="#6DB6E0" stroke-width="1"/>
+  <rect x="56" y="62" width="16" height="3" fill="#FFF" opacity="0.8"/>
   <!-- 眼睛 -->
-  <circle cx="52" cy="82" r="4" fill="#554C64"/>
-  <circle cx="76" cy="82" r="4" fill="#554C64"/>
-  <!-- 腮红 + 嘴 -->
-  <circle cx="46" cy="92" r="4" fill="#F7CDE5" opacity="0.7"/>
-  <circle cx="82" cy="92" r="4" fill="#F7CDE5" opacity="0.7"/>
-  <path d="M60 92 Q64 96 68 92" stroke="#554C64" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <!-- 信封道具 -->
-  <rect x="88" y="86" width="24" height="16" rx="2" fill="#FFD98A" stroke="#E0BE6A" stroke-width="1.5"/>
-  <path d="M88 86 L100 96 L112 86" stroke="#E0BE6A" stroke-width="1.5" fill="none"/>
+  <ellipse cx="52" cy="78" rx="3.2" ry="3.6" fill="#3B3340"/>
+  <ellipse cx="76" cy="78" rx="3.2" ry="3.6" fill="#3B3340"/>
+  <circle cx="53" cy="77" r="1.1" fill="#FFF"/>
+  <circle cx="77" cy="77" r="1.1" fill="#FFF"/>
+  <!-- 腮红 -->
+  <circle cx="46" cy="88" r="3.5" fill="#F5BED0" opacity="0.6"/>
+  <circle cx="82" cy="88" r="3.5" fill="#F5BED0" opacity="0.6"/>
+  <!-- 嘴 -->
+  <path d="M59 88 Q64 92 69 88" stroke="#3B3340" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- 手拿信封 -->
+  <g transform="translate(94, 88)">
+    <rect x="0" y="0" width="22" height="15" rx="2" fill="#FFE8A8" stroke="#D4B85A" stroke-width="1"/>
+    <path d="M0 0 L11 8 L22 0" stroke="#D4B85A" stroke-width="1" fill="none"/>
+    <rect x="14" y="0" width="8" height="6" fill="#F5BED0"/>
+  </g>
 </svg>

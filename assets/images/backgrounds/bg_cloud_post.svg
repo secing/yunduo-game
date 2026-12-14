@@ -1,34 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200">
-  <!-- 云朵邮局背景 -->
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#CFE8FE"/>
-      <stop offset="100%" stop-color="#FFF7EF"/>
+      <stop offset="60%" stop-color="#FFF7EF"/>
+      <stop offset="100%" stop-color="#FFE8D6"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F49E9E"/>
+      <stop offset="100%" stop-color="#D67E7E"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE8A8"/>
+      <stop offset="100%" stop-color="#F5C060"/>
     </linearGradient>
   </defs>
-  <rect width="400" height="200" fill="url(#sky)"/>
-  <!-- 远处的云 -->
-  <ellipse cx="60" cy="60" rx="36" ry="18" fill="#FFF" opacity="0.7"/>
-  <ellipse cx="100" cy="50" rx="28" ry="14" fill="#FFF" opacity="0.6"/>
-  <ellipse cx="340" cy="70" rx="40" ry="20" fill="#FFF" opacity="0.6"/>
-  <ellipse cx="300" cy="55" rx="30" ry="15" fill="#FFF" opacity="0.5"/>
+  <rect width="400" height="200" fill="url(#skyG)"/>
+  <!-- 远景云 -->
+  <ellipse cx="60" cy="50" rx="34" ry="14" fill="#FFF" opacity="0.6"/>
+  <ellipse cx="100" cy="44" rx="24" ry="10" fill="#FFF" opacity="0.5"/>
+  <ellipse cx="340" cy="56" rx="38" ry="16" fill="#FFF" opacity="0.55"/>
+  <ellipse cx="300" cy="46" rx="26" ry="10" fill="#FFF" opacity="0.45"/>
+  <ellipse cx="200" cy="38" rx="20" ry="8" fill="#FFF" opacity="0.5"/>
   <!-- 主云（邮局底座） -->
-  <ellipse cx="200" cy="140" rx="140" ry="40" fill="#FFF" stroke="#CFE8FE" stroke-width="2"/>
+  <ellipse cx="200" cy="142" rx="130" ry="34" fill="#FFF" stroke="#CFE8FE" stroke-width="1.2"/>
   <!-- 邮局 -->
-  <rect x="160" y="70" width="80" height="70" fill="#FFD98A" stroke="#E0BE6A" stroke-width="2"/>
+  <rect x="160" y="78" width="80" height="64" fill="url(#wall)" stroke="#D4A040" stroke-width="1.5"/>
   <!-- 屋顶 -->
-  <polygon points="155,70 200,36 245,70" fill="#F49E9E" stroke="#D47C7C" stroke-width="2"/>
+  <polygon points="155,78 200,42 245,78" fill="url(#roof)" stroke="#B85E5E" stroke-width="1.5" stroke-linejoin="round"/>
   <!-- 门 -->
-  <rect x="184" y="100" width="32" height="40" rx="2" fill="#FFF" stroke="#E8E0EC" stroke-width="2"/>
-  <circle cx="210" cy="122" r="2" fill="#554C64"/>
+  <rect x="184" y="104" width="32" height="38" rx="3" fill="#FFF" stroke="#D4C8D4" stroke-width="1.5"/>
+  <circle cx="210" cy="124" r="2" fill="#3B3340"/>
   <!-- 窗 -->
-  <rect x="166" y="82" width="20" height="16" fill="#91C9F7" stroke="#6DB6E0" stroke-width="1.5"/>
-  <rect x="214" y="82" width="20" height="16" fill="#91C9F7" stroke="#6DB6E0" stroke-width="1.5"/>
+  <rect x="168" y="90" width="20" height="16" fill="#A8D8F7" stroke="#5FA8DC" stroke-width="1"/>
+  <line x1="178" y1="90" x2="178" y2="106" stroke="#5FA8DC" stroke-width="0.8"/>
+  <line x1="168" y1="98" x2="188" y2="98" stroke="#5FA8DC" stroke-width="0.8"/>
+  <rect x="212" y="90" width="20" height="16" fill="#A8D8F7" stroke="#5FA8DC" stroke-width="1"/>
+  <line x1="222" y1="90" x2="222" y2="106" stroke="#5FA8DC" stroke-width="0.8"/>
+  <line x1="212" y1="98" x2="232" y2="98" stroke="#5FA8DC" stroke-width="0.8"/>
   <!-- 小旗 -->
-  <line x1="200" y1="36" x2="200" y2="18" stroke="#554C64" stroke-width="1.5"/>
-  <polygon points="200,18 218,22 200,26" fill="#F7CDE5"/>
-  <!-- 装饰 -->
-  <circle cx="120" cy="140" r="5" fill="#F7CDE5"/>
-  <circle cx="280" cy="145" r="4" fill="#91C9F7"/>
-  <circle cx="140" cy="150" r="3" fill="#FFD98A"/>
+  <line x1="200" y1="42" x2="200" y2="24" stroke="#3B3340" stroke-width="1.5"/>
+  <polygon points="200,24 220,28 200,32" fill="#F7CDE5"/>
+  <!-- 装饰点点 -->
+  <circle cx="120" cy="148" r="3" fill="#F7CDE5"/>
+  <circle cx="140" cy="152" r="2.5" fill="#A8D8F7"/>
+  <circle cx="280" cy="150" r="3.5" fill="#FFE082"/>
+  <circle cx="300" cy="148" r="2.5" fill="#F7CDE5"/>
+  <circle cx="160" cy="156" r="2" fill="#FFE082"/>
 </svg>

@@ -1,21 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- 小熊面包师 -->
-  <ellipse cx="64" cy="72" rx="44" ry="40" fill="#C79B6B" stroke="#9B7247" stroke-width="2"/>
+  <defs>
+    <linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8F5E9"/>
+      <stop offset="100%" stop-color="#C8E6C9"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C79B6B"/>
+      <stop offset="100%" stop-color="#A67B4F"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE4C8"/>
+      <stop offset="100%" stop-color="#E8C49A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#bgB)"/>
   <!-- 耳朵 -->
-  <circle cx="28" cy="38" r="14" fill="#C79B6B" stroke="#9B7247" stroke-width="2"/>
-  <circle cx="28" cy="38" r="7" fill="#F2D0A9"/>
-  <circle cx="100" cy="38" r="14" fill="#C79B6B" stroke="#9B7247" stroke-width="2"/>
-  <circle cx="100" cy="38" r="7" fill="#F2D0A9"/>
+  <circle cx="28" cy="38" r="14" fill="url(#fur)" stroke="#8B5E3C" stroke-width="1.2"/>
+  <circle cx="28" cy="38" r="7" fill="url(#belly)"/>
+  <circle cx="100" cy="38" r="14" fill="url(#fur)" stroke="#8B5E3C" stroke-width="1.2"/>
+  <circle cx="100" cy="38" r="7" fill="url(#belly)"/>
+  <!-- 头 -->
+  <circle cx="64" cy="68" r="34" fill="url(#fur)" stroke="#8B5E3C" stroke-width="1.2"/>
   <!-- 脸中心 -->
-  <ellipse cx="64" cy="80" rx="26" ry="22" fill="#F2D0A9"/>
-  <!-- 眼睛 -->
-  <circle cx="52" cy="70" r="4" fill="#554C64"/>
-  <circle cx="76" cy="70" r="4" fill="#554C64"/>
-  <!-- 鼻子 -->
-  <ellipse cx="64" cy="82" rx="5" ry="4" fill="#554C64"/>
-  <!-- 嘴 -->
-  <path d="M56 90 Q64 96 72 90" stroke="#554C64" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="64" cy="76" rx="22" ry="18" fill="url(#belly)"/>
   <!-- 面包师帽 -->
-  <ellipse cx="64" cy="32" rx="20" ry="12" fill="#FFF" stroke="#E8E0EC" stroke-width="2"/>
-  <path d="M44 32 Q54 18 64 22 Q74 14 84 32" stroke="#FFF" stroke-width="2" fill="none"/>
+  <ellipse cx="64" cy="38" rx="22" ry="13" fill="#FFF" stroke="#E0E0E0" stroke-width="1.2"/>
+  <circle cx="48" cy="32" r="7" fill="#FFF" stroke="#E0E0E0" stroke-width="1"/>
+  <circle cx="64" cy="26" r="8" fill="#FFF" stroke="#E0E0E0" stroke-width="1"/>
+  <circle cx="80" cy="32" r="7" fill="#FFF" stroke="#E0E0E0" stroke-width="1"/>
+  <!-- 眼睛 -->
+  <ellipse cx="52" cy="66" rx="3" ry="3.4" fill="#3B3340"/>
+  <ellipse cx="76" cy="66" rx="3" ry="3.4" fill="#3B3340"/>
+  <circle cx="53" cy="65" r="1" fill="#FFF"/>
+  <circle cx="77" cy="65" r="1" fill="#FFF"/>
+  <!-- 鼻子 -->
+  <ellipse cx="64" cy="78" rx="4" ry="3" fill="#8B5E3C"/>
+  <!-- 嘴 -->
+  <path d="M57 85 Q64 91 71 85" stroke="#3B3340" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- 腮红 -->
+  <circle cx="48" cy="80" r="3" fill="#F5BED0" opacity="0.5"/>
+  <circle cx="80" cy="80" r="3" fill="#F5BED0" opacity="0.5"/>
+  <!-- 手拿面包 -->
+  <g transform="translate(92, 92)">
+    <ellipse cx="0" cy="0" rx="14" ry="10" fill="#D4A056" stroke="#A67B4F" stroke-width="1"/>
+    <line x1="-10" y1="-2" x2="10" y2="-2" stroke="#E8BE70" stroke-width="1" opacity="0.6"/>
+  </g>
 </svg>

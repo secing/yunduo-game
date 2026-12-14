@@ -1,7 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- 彩虹 -->
-  <path d="M6 54 Q32 -4 58 54" fill="none" stroke="#F49E9E" stroke-width="6"/>
-  <path d="M12 54 Q32 4 52 54" fill="none" stroke="#FFD98A" stroke-width="6"/>
-  <path d="M18 54 Q32 12 46 54" fill="none" stroke="#A7DDBB" stroke-width="6"/>
-  <path d="M24 54 Q32 20 40 54" fill="none" stroke="#91C9F7" stroke-width="6"/>
+  <defs>
+    <linearGradient id="rain1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF9E9E"/>
+      <stop offset="100%" stop-color="#E85C5C"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 58 Q32 -6 60 58" fill="none" stroke="url(#rain1)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M10 58 Q32 4 54 58" fill="none" stroke="#FFD98A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M16 58 Q32 12 48 58" fill="none" stroke="#A7DDBB" stroke-width="6" stroke-linecap="round"/>
+  <path d="M22 58 Q32 20 42 58" fill="none" stroke="#91C9F7" stroke-width="6" stroke-linecap="round"/>
+  <!-- 云朵 -->
+  <ellipse cx="12" cy="56" rx="8" ry="4" fill="#FFF"/>
+  <ellipse cx="52" cy="56" rx="8" ry="4" fill="#FFF"/>
 </svg>

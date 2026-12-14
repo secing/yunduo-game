@@ -1,8 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- 蜂蜜罐 -->
-  <rect x="14" y="22" width="36" height="34" rx="4" fill="#FFD98A" stroke="#E0BE6A" stroke-width="2"/>
-  <rect x="10" y="16" width="44" height="10" rx="2" fill="#E0BE6A"/>
-  <path d="M18 28 Q22 24 26 28 Q30 32 34 28 Q38 24 42 28 Q46 32 50 28" stroke="#B89A4F" stroke-width="1.5" fill="none" opacity="0.6"/>
-  <circle cx="24" cy="44" r="3" fill="#FFEFA0" opacity="0.8"/>
-  <circle cx="40" cy="48" r="2" fill="#FFEFA0" opacity="0.8"/>
+  <defs>
+    <linearGradient id="honeyJar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB74D"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="22" width="36" height="34" rx="4" fill="url(#honeyJar)" stroke="#D69E3F" stroke-width="1.5"/>
+  <rect x="10" y="14" width="44" height="10" rx="3" fill="#D69E3F"/>
+  <rect x="12" y="12" width="40" height="3" rx="1" fill="#B8862E"/>
+  <path d="M18 30 Q22 26 26 30 Q30 34 34 30 Q38 26 42 30 Q46 34 50 30" stroke="#B8862E" stroke-width="1.2" fill="none" opacity="0.5"/>
+  <circle cx="24" cy="46" r="2.2" fill="#FFF9C4" opacity="0.7"/>
+  <circle cx="40" cy="50" r="1.8" fill="#FFF9C4" opacity="0.7"/>
+  <!-- 滴 -->
+  <path d="M32 48 Q32 52 32 54 Q30 52 32 48" fill="#FFE082" opacity="0.6"/>
 </svg>

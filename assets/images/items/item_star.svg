@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- 星星 -->
-  <polygon points="32,6 38,26 60,26 42,40 48,60 32,48 16,60 22,40 4,26 26,26"
-           fill="#FFD98A" stroke="#E0BE6A" stroke-width="2"/>
+  <defs>
+    <linearGradient id="starBody2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB74D"/>
+    </linearGradient>
+  </defs>
+  <polygon points="32,6 38,24 58,26 42,38 48,56 32,46 16,56 22,38 6,26 26,24"
+           fill="url(#starBody2)" stroke="#E09F3E" stroke-width="1.2" stroke-linejoin="round"/>
 </svg>

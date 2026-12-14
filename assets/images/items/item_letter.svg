@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- 信纸 -->
-  <rect x="12" y="8" width="40" height="48" rx="2" fill="#FFF7EF" stroke="#E8E0EC" stroke-width="2"/>
-  <line x1="18" y1="20" x2="46" y2="20" stroke="#E8E0EC" stroke-width="1"/>
-  <line x1="18" y1="28" x2="46" y2="28" stroke="#E8E0EC" stroke-width="1"/>
-  <line x1="18" y1="36" x2="42" y2="36" stroke="#E8E0EC" stroke-width="1"/>
-  <circle cx="46" cy="52" r="5" fill="#F7CDE5" stroke="#E8A5C7" stroke-width="1.5"/>
+  <rect x="12" y="8" width="40" height="48" rx="3" fill="#FFF7EF" stroke="#E8E0EC" stroke-width="1.5"/>
+  <rect x="16" y="12" width="32" height="4" rx="1" fill="#CFE8FE"/>
+  <line x1="16" y1="22" x2="48" y2="22" stroke="#D4C8D4" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="16" y1="30" x2="48" y2="30" stroke="#D4C8D4" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="16" y1="38" x2="42" y2="38" stroke="#D4C8D4" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="16" y1="46" x2="48" y2="46" stroke="#D4C8D4" stroke-width="1" stroke-dasharray="2,2"/>
+  <!-- 蜡封 -->
+  <circle cx="46" cy="52" r="6" fill="#E85C5C" stroke="#B84040" stroke-width="1"/>
   <path d="M43 52 L46 55 L50 51" stroke="#FFF" stroke-width="1.5" fill="none"/>
 </svg>

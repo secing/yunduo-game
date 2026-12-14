@@ -1,26 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- 萤火虫信使 -->
-  <!-- 翅膀 -->
-  <ellipse cx="32" cy="62" rx="20" ry="36" fill="#EAF7E0" opacity="0.7" stroke="#A7DDBB" stroke-width="1.5"/>
-  <ellipse cx="96" cy="62" rx="20" ry="36" fill="#EAF7E0" opacity="0.7" stroke="#A7DDBB" stroke-width="1.5"/>
-  <!-- 身体 -->
-  <ellipse cx="64" cy="64" rx="16" ry="32" fill="#FFD98A" stroke="#E0BE6A" stroke-width="2"/>
-  <!-- 亮尾 -->
-  <ellipse cx="64" cy="102" rx="10" ry="12" fill="#FFEFA0" stroke="#FFC85A" stroke-width="2" filter="url(#glow)"/>
-  <!-- 头 -->
-  <circle cx="64" cy="34" r="14" fill="#FFD98A" stroke="#E0BE6A" stroke-width="2"/>
-  <!-- 眼睛 -->
-  <circle cx="58" cy="32" r="3" fill="#554C64"/>
-  <circle cx="70" cy="32" r="3" fill="#554C64"/>
-  <!-- 触须 -->
-  <path d="M56 22 Q52 10 58 12" stroke="#E0BE6A" stroke-width="2" fill="none"/>
-  <path d="M72 22 Q76 10 70 12" stroke="#E0BE6A" stroke-width="2" fill="none"/>
-  <circle cx="58" cy="12" r="3" fill="#E0BE6A"/>
-  <circle cx="70" cy="12" r="3" fill="#E0BE6A"/>
   <defs>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <linearGradient id="ffBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF8E1"/>
+      <stop offset="100%" stop-color="#FFECB3"/>
+    </linearGradient>
+    <linearGradient id="ffBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB74D"/>
+    </linearGradient>
+    <radialGradient id="ffTail" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </radialGradient>
+    <filter id="glow2"><feGaussianBlur stdDeviation="2"/></filter>
   </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#ffBg)"/>
+  <!-- 翅膀 -->
+  <ellipse cx="30" cy="62" rx="18" ry="30" fill="#E8F5E9" opacity="0.7" stroke="#A7DDBB" stroke-width="1"/>
+  <ellipse cx="98" cy="62" rx="18" ry="30" fill="#E8F5E9" opacity="0.7" stroke="#A7DDBB" stroke-width="1"/>
+  <!-- 身体 -->
+  <ellipse cx="64" cy="64" rx="14" ry="28" fill="url(#ffBody)" stroke="#E09F3E" stroke-width="1.2"/>
+  <!-- 头 -->
+  <circle cx="64" cy="34" r="12" fill="url(#ffBody)" stroke="#E09F3E" stroke-width="1.2"/>
+  <!-- 眼睛 -->
+  <ellipse cx="58" cy="33" rx="2.5" ry="2.8" fill="#3B3340"/>
+  <ellipse cx="70" cy="33" rx="2.5" ry="2.8" fill="#3B3340"/>
+  <circle cx="58.5" cy="32.5" r="0.8" fill="#FFF"/>
+  <circle cx="70.5" cy="32.5" r="0.8" fill="#FFF"/>
+  <!-- 微笑 -->
+  <path d="M60 40 Q64 43 68 40" stroke="#3B3340" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <!-- 触须 -->
+  <path d="M57 24 Q54 14 58 14" stroke="#E09F3E" stroke-width="1.2" fill="none"/>
+  <path d="M71 24 Q74 14 70 14" stroke="#E09F3E" stroke-width="1.2" fill="none"/>
+  <circle cx="58" cy="14" r="2.2" fill="#E09F3E"/>
+  <circle cx="70" cy="14" r="2.2" fill="#E09F3E"/>
+  <!-- 亮尾 -->
+  <ellipse cx="64" cy="100" rx="9" ry="11" fill="url(#ffTail)" stroke="#FFE082" stroke-width="1.2"/>
+  <circle cx="64" cy="100" r="9" fill="#FFF9C4" opacity="0.4" filter="url(#glow2)"/>
 </svg>

@@ -1,8 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- 信封 -->
-  <rect x="8" y="16" width="48" height="32" rx="3" fill="#91C9F7" stroke="#6DB6E0" stroke-width="2"/>
-  <path d="M8 16 L32 36 L56 16" stroke="#6DB6E0" stroke-width="2" fill="none"/>
-  <rect x="8" y="40" width="48" height="8" fill="#7DBFDD"/>
-  <circle cx="50" cy="44" r="5" fill="#FFD98A" stroke="#E0BE6A" stroke-width="1"/>
-  <path d="M48 44 L50 46 L53 42" stroke="#FFF" stroke-width="1.5" fill="none"/>
+  <defs>
+    <linearGradient id="envBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A8D8F7"/>
+      <stop offset="100%" stop-color="#7EC4F0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="18" width="48" height="30" rx="3" fill="url(#envBody)" stroke="#5FA8DC" stroke-width="1.5"/>
+  <path d="M8 18 L32 36 L56 18" stroke="#5FA8DC" stroke-width="1.5" fill="none"/>
+  <rect x="8" y="40" width="48" height="8" fill="#6DB6E0"/>
+  <circle cx="50" cy="45" r="6" fill="#FFE082" stroke="#E09F3E" stroke-width="1"/>
+  <path d="M47 45 L50 48 L54 44" stroke="#FFF" stroke-width="1.5" fill="none"/>
 </svg>
