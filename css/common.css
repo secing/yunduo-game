@@ -1,0 +1,94 @@
+/* ==========================================================================
+   common.css —— 通用样式与 CSS 变量
+   ========================================================================== */
+
+:root {
+  /* 主题色（同时在 js/config.js 中维护一份，保证 JS 可读） */
+  --color-primary:    #91C9F7;
+  --color-secondary:  #F7CDE5;
+  --color-background: #FFF7EF;
+  --color-accent:     #FFD98A;
+  --color-text:       #554C64;
+  --color-success:    #A7DDBB;
+  --color-danger:     #F49E9E;
+  --color-cloud:      #FFFFFF;
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* 阴影 */
+  --shadow-soft: 0 4px 16px rgba(85, 76, 100, 0.08);
+  --shadow-pop:  0 8px 24px rgba(85, 76, 100, 0.15);
+
+  /* 安全区适配 */
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 540px;          /* 竖屏上限，桌面端居中 */
+  margin: 0 auto;
+  background: var(--color-background);
+  overflow: hidden;
+}
+
+/* 通用按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;          /* 触摸热区 44px+ */
+  padding: 0 20px;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 16px;
+  color: #fff;
+  background: var(--color-primary);
+  box-shadow: var(--shadow-soft);
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+}
+
+.btn:active {
+  transform: scale(0.96);
+  box-shadow: var(--shadow-pop);
+}
+
+.btn--secondary {
+  background: var(--color-secondary);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: none;
+  border: 1px solid rgba(85, 76, 100, 0.2);
+}
+
+/* 云朵标签样式 */
+.cloud-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+  font-size: 12px;
+  color: var(--color-text);
+}
+
+/* 隐藏但可被 JS 控制 */
+[hidden] { display: none !important; }
+
+/* 辅助可见性 */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}

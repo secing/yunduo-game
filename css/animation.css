@@ -1,0 +1,59 @@
+/* ==========================================================================
+   animation.css —— 通用关键帧与过渡
+   说明：尊重用户"减少动态效果"的系统设置 (prefers-reduced-motion)
+   ========================================================================== */
+
+/* ---- 尊重系统减少动态效果 ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---- 角色呼吸 ---- */
+@keyframes breath {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-4px) scale(1.02); }
+}
+.anim-breath { animation: breath 3.5s ease-in-out infinite; }
+
+/* ---- 访客进入 ---- */
+@keyframes slide-up-in {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.anim-slide-up { animation: slide-up-in .35s ease-out both; }
+
+/* ---- 成功反馈脉冲 ---- */
+@keyframes success-pulse {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+.anim-pulse { animation: success-pulse .5s ease-out both; }
+
+/* ---- 分数跳动 ---- */
+@keyframes score-bump {
+  0%   { transform: translateY(0);   opacity: 1; }
+  100% { transform: translateY(-30px); opacity: 0; }
+}
+.anim-float-up { animation: score-bump .8s ease-out forwards; }
+
+/* ---- 云朵漂浮 ---- */
+@keyframes float-cloud {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(12px); }
+}
+.anim-cloud { animation: float-cloud 6s ease-in-out infinite; }
+
+/* ---- 轻微抖动（配方失败时温和提醒） ---- */
+@keyframes gentle-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.anim-shake { animation: gentle-shake .35s ease-in-out; }
