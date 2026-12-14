@@ -39,7 +39,7 @@ A cozy, light-strategy interactive game built for [Douyin Interactive Spaces](ht
 | Score / combo / stamps / coins / result page               | ✅ Done | Values below                                                   |
 | Collection book & unlocks                                  | ✅ Done | Persisted locally                                              |
 | Local save                                                 | ✅ Done | LocalStorage with in-memory fallback                           |
-| Art assets                                                 | ✅ Done | 19 hand-authored SVGs (6 characters / 12 items / 1 scene)      |
+| Art assets                                                 | ✅ Done | 39 hand-authored SVGs (6 characters / 32 items / 1 scene)      |
 | Feedback motion                                            | ✅ Done | Slot pulse, fail shake, visitor slide-in, score float, toasts  |
 | Sound                                                      | ✅ Done | Real-time Web Audio synthesis (no audio files, instant toggle) |
 | Special events (P1)                                        | ✅ Done | Double Score / Cloud Clock / Combo Fire                        |
@@ -55,7 +55,7 @@ A cozy, light-strategy interactive game built for [Douyin Interactive Spaces](ht
 Players complete as many commissions as possible within **60 seconds**:
 
 1. **Visitor arrives** — one of 6 animal villagers shows up with a wish and a hint.
-2. **Pick items** — the item tray shows 8 of 12 items; **tap to auto-place** or **drag into a specific slot**.
+2. **Pick items** — the item tray shows 8 of 32 items; **tap to auto-place** or **drag into a specific slot**.
 3. **Build the package** — place 3 items on the bench.
 4. **Submit** — correct recipe → success feedback, score, combo +1; wrong recipe → gentle hint and slot shake, combo resets but no score is lost.
 5. **Rewards** — stamps, coins, and a chance to unlock a new character.
@@ -146,9 +146,9 @@ After 3 completed commissions, each success has a **40%** chance to unlock a not
 - ✅ 60-second timed round
 - ✅ Random visitors (6, rarity-weighted, repeat-limited)
 - ✅ Wish / dialogue / ingredient hint
-- ✅ 12 items, 8-slot tray that guarantees required ingredients
+- ✅ 32 items, 8-slot tray that guarantees required ingredients
 - ✅ Three-slot package bench
-- ✅ Recipe matching (12 recipes, order-independent by default)
+- ✅ Recipe matching (24 recipes, order-independent by default)
 - ✅ Tap-to-place / drag-to-slot / tap-slot-to-remove
 - ✅ Success & fail feedback with sound
 - ✅ Score and combo
@@ -246,7 +246,7 @@ yunduo-game/
 │   │   │   ├── character_cloud.svg
 │   │   │   ├── character_whale.svg
 │   │   │   └── character_firefly.svg
-│   │   ├── items/                     # 12 item icons (SVG, 64×64)
+│   │   ├── items/                     # 32 item icons (SVG, 64×64)
 │   │   ├── decorations/
 │   │   └── effects/
 │   ├── audio/                         # Reserved (sound is synthesized)
@@ -359,7 +359,7 @@ Edit `js/data/visitors.js`:
   avatar: 'character_deer.svg',      // place in assets/images/characters/
   personality: 'shy',
   rarity: 'common',                  // common | rare | special
-  requestId: 'recipe_013',           // must reference a valid recipe
+  requestId: 'recipe_025',           // must reference a valid recipe
   dialogue: 'Could you mail a confession letter for me…?',
   hint: 'Rose + Letter + Stamp — the feeling of a heartbeat.'
 }
@@ -377,7 +377,7 @@ Edit `js/data/items.js`:
   name: 'Marshmallow',
   emoji: '🍡',
   icon: 'item_marshmallow.svg',      // place in assets/images/items/
-  category: 'food',                  // flower | food | stationery | nature
+  category: 'food',                  // flower | food | stationery | nature | decor
   rarity: 'common'
 }
 ```
@@ -388,7 +388,7 @@ Edit `js/data/recipes.js`:
 
 ```javascript
 {
-  id: 'recipe_013',
+  id: 'recipe_025',
   name: 'Sweet Marshmallow',
   ingredients: ['item_marshmallow', 'item_honey', 'item_star'],
   reward: 100,

@@ -1,9 +1,9 @@
 // ============================================================================
 // 配方数据
-// MVP：12 个配方
+// 共 24 个配方（6 个访客专属 + 18 个通用）
 // - ingredients 长度必须等于 slotCount（3）
 // - orderMatters=false 时，RecipeManager 按道具 ID 排序后匹配（无序）
-// - allowRepeat=false 时，同一配方不接受重复道具（但槽位本身可以放入相同道具）
+// - 每个配方的材料组合必须唯一，否则排序键会互相覆盖
 // ============================================================================
 
 export const RECIPES = [
@@ -114,6 +114,116 @@ export const RECIPES = [
     ingredients: ['item_honey', 'item_cake', 'item_flower'],
     reward: 100,
     successText: '甜甜的蜂蜜小屋被送到了！',
+    orderMatters: false,
+    allowRepeat: false,
+  },
+
+  // ---- 扩展配方（使用新增道具） ----
+  {
+    id: 'recipe_013',
+    name: '清晨花束',
+    ingredients: ['item_tulip', 'item_dew', 'item_letter'],
+    reward: 100,
+    successText: '带着露水的郁金香被轻轻寄出。',
+    orderMatters: false,
+    allowRepeat: false,
+  },
+  {
+    id: 'recipe_014',
+    name: '暖阳茶点',
+    ingredients: ['item_sunflower', 'item_cocoa', 'item_cookie'],
+    reward: 100,
+    successText: '向日葵下的一杯热可可，暖到心里。',
+    orderMatters: false,
+    allowRepeat: false,
+  },
+  {
+    id: 'recipe_015',
+    name: '果酱面包',
+    ingredients: ['item_bread', 'item_jam', 'item_honey'],
+    reward: 100,
+    successText: '刚烤好的面包抹上厚厚的果酱！',
+    orderMatters: false,
+    allowRepeat: false,
+  },
+  {
+    id: 'recipe_016',
+    name: '雪花冰淇淋',
+    ingredients: ['item_icecream', 'item_candy', 'item_snow'],
+    reward: 150,
+    successText: '冰冰凉凉的雪花甜筒送到了！',
+    orderMatters: false,
+    allowRepeat: false,
+  },
+  {
+    id: 'recipe_017',
+    name: '手写信笺',
+    ingredients: ['item_quill', 'item_ink', 'item_postcard'],
+    reward: 100,
+    successText: '羽毛笔蘸着墨水，写下一张明信片。',
+    orderMatters: false,
+    allowRepeat: false,
+  },
+  {
+    id: 'recipe_018',
+    name: '节日礼盒',
+    ingredients: ['item_ribbon', 'item_bell', 'item_candy'],
+    reward: 150,
+    successText: '叮铃一声，节日礼盒被打包好啦！',
+    orderMatters: false,
+    allowRepeat: false,
+  },
+  {
+    id: 'recipe_019',
+    name: '晚霞云海',
+    ingredients: ['item_cloud', 'item_sunset', 'item_star'],
+    reward: 200,
+    successText: '一整片晚霞被装进了包裹里。',
+    orderMatters: false,
+    allowRepeat: false,
+  },
+  {
+    id: 'recipe_020',
+    name: '幸运花环',
+    ingredients: ['item_clover', 'item_dew', 'item_flower'],
+    reward: 150,
+    successText: '四叶草花环，把好运一起寄走。',
+    orderMatters: false,
+    allowRepeat: false,
+  },
+  {
+    id: 'recipe_021',
+    name: '夜灯邮包',
+    ingredients: ['item_lantern', 'item_moon', 'item_stamp'],
+    reward: 150,
+    successText: '小灯笼照亮了夜里的邮路。',
+    orderMatters: false,
+    allowRepeat: false,
+  },
+  {
+    id: 'recipe_022',
+    name: '甜点拼盘',
+    ingredients: ['item_pudding', 'item_jam', 'item_cake'],
+    reward: 100,
+    successText: '布丁、果酱和蛋糕，甜度满分！',
+    orderMatters: false,
+    allowRepeat: false,
+  },
+  {
+    id: 'recipe_023',
+    name: '秋日来信',
+    ingredients: ['item_leaf', 'item_quill', 'item_envelope'],
+    reward: 100,
+    successText: '一片枫叶夹在信里，寄给秋天。',
+    orderMatters: false,
+    allowRepeat: false,
+  },
+  {
+    id: 'recipe_024',
+    name: '田园早餐',
+    ingredients: ['item_sunflower', 'item_honey', 'item_bread'],
+    reward: 100,
+    successText: '阳光、蜂蜜和面包，元气满满的一天。',
     orderMatters: false,
     allowRepeat: false,
   },

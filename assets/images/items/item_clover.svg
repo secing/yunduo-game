@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="cvG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B9E6C4"/>
+      <stop offset="100%" stop-color="#5FAE78"/>
+    </linearGradient>
+    <linearGradient id="cvS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FCB9C"/>
+      <stop offset="100%" stop-color="#5A9E6E"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="32" cy="58" rx="11" ry="2.6" fill="#4B4256" opacity="0.07"/>
+  <path d="M32 34c-2 8-4 14-6 20" stroke="url(#cvS)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <g fill="url(#cvG)">
+    <path d="M32 32c-7.4 0-11.6-4.2-10.6-9.4 1-4.2 7.4-5.4 10.6-1.2 3.2-4.2 9.6-3 10.6 1.2 1 5.2-3.2 9.4-10.6 9.4z"/>
+    <path d="M32 32c-7.4 0-11.6-4.2-10.6-9.4 1-4.2 7.4-5.4 10.6-1.2 3.2-4.2 9.6-3 10.6 1.2 1 5.2-3.2 9.4-10.6 9.4z" transform="rotate(90 32 32)"/>
+    <path d="M32 32c-7.4 0-11.6-4.2-10.6-9.4 1-4.2 7.4-5.4 10.6-1.2 3.2-4.2 9.6-3 10.6 1.2 1 5.2-3.2 9.4-10.6 9.4z" transform="rotate(180 32 32)"/>
+    <path d="M32 32c-7.4 0-11.6-4.2-10.6-9.4 1-4.2 7.4-5.4 10.6-1.2 3.2-4.2 9.6-3 10.6 1.2 1 5.2-3.2 9.4-10.6 9.4z" transform="rotate(270 32 32)"/>
+  </g>
+  <circle cx="32" cy="32" r="2.4" fill="#4E8A5E"/>
+  <ellipse cx="26" cy="22" rx="3" ry="1.6" fill="#FFF" opacity="0.35" transform="rotate(-30 26 22)"/>
+</svg>

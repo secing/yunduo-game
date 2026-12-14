@@ -40,7 +40,7 @@
 | 得分 / 连击 / 邮票 / 金币 / 结算       | ✅ 已完成 | 数值见下文                           |
 | 角色图鉴与解锁                      | ✅ 已完成 | 本地持久化                           |
 | 本地存档                         | ✅ 已完成 | LocalStorage，不可用时自动降级内存         |
-| 美术素材                         | ✅ 已完成 | 19 个手绘 SVG（6 角色 / 12 道具 / 1 场景） |
+| 美术素材                         | ✅ 已完成 | 39 个手绘 SVG（6 角色 / 32 道具 / 1 场景） |
 | 反馈动效                         | ✅ 已完成 | 放入脉冲、失败抖动、访客滑入、分数飘字、Toast       |
 | 音效                           | ✅ 已完成 | Web Audio 实时合成（零素材依赖，开关即时生效）    |
 | 特殊事件（P1）                     | ✅ 已完成 | 双倍时刻 / 云朵时钟 / 火力全开              |
@@ -56,7 +56,7 @@
 玩家在 **60 秒限时内** 尽可能多地完成委托：
 
 1. **访客到访** — 6 位小动物居民随机来到云朵邮局，带着各自的愿望与提示。
-2. **选择材料** — 下方道具栏展示 8 种道具（共 12 种），支持 **轻触自动放入** 与 **拖拽到指定槽位** 两种操作。
+2. **选择材料** — 下方道具栏展示 8 种道具（共 32 种），支持 **轻触自动放入** 与 **拖拽到指定槽位** 两种操作。
 3. **组合包裹** — 把 3 件道具放进包裹制作台。
 4. **提交匹配** — 配方正确 → 成功反馈、得分、连击 +1；配方错误 → 温和提示 + 槽位抖动，连击归零但不扣分。
 5. **结算奖励** — 获得邮票、金币，并有机会解锁新角色（图鉴）。
@@ -147,9 +147,9 @@
 - ✅ 60 秒限时游戏
 - ✅ 访客随机生成（6 位，稀有度加权，避免连续重复）
 - ✅ 访客愿望 / 对白 / 材料提示展示
-- ✅ 12 种道具，8 格道具栏（保证含所需材料）
+- ✅ 32 种道具，8 格道具栏（保证含所需材料）
 - ✅ 三槽位包裹制作台
-- ✅ 配方匹配（12 个配方，默认无序匹配）
+- ✅ 配方匹配（24 个配方，默认无序匹配）
 - ✅ 轻触放置 / 拖拽入槽 / 点击槽位取回
 - ✅ 完成 / 失败反馈动效与音效
 - ✅ 得分与连击
@@ -247,7 +247,7 @@ yunduo-game/
 │   │   │   ├── character_cloud.svg
 │   │   │   ├── character_whale.svg
 │   │   │   └── character_firefly.svg
-│   │   ├── items/                     # 12 个道具图标（SVG，64×64）
+│   │   ├── items/                     # 32 个道具图标（SVG，64×64）
 │   │   ├── decorations/
 │   │   └── effects/
 │   ├── audio/                         # 预留（当前音效由 Web Audio 合成）
@@ -290,8 +290,8 @@ yunduo-game/
     │   └── Icons.js            # 内联线性图标集（替代 emoji）
     ├── data/
     │   ├── visitors.js         # 6 个访客角色数据
-    │   ├── items.js            # 12 种道具数据
-    │   ├── recipes.js          # 12 个配方数据
+    │   ├── items.js            # 32 种道具数据
+    │   ├── recipes.js          # 24 个配方数据
     │   ├── events.js           # 特殊事件配置
     │   └── rewards.js          # 奖励配置
     └── platform/
@@ -360,7 +360,7 @@ node test_debug.mjs     # 资源加载 + 三条交互路径 + 破图检查
   avatar: 'character_deer.svg',      // 放到 assets/images/characters/
   personality: 'shy',
   rarity: 'common',                  // common | rare | special
-  requestId: 'recipe_013',           // 必须关联有效配方
+  requestId: 'recipe_025',           // 必须关联有效配方
   dialogue: '可以帮我寄一封告白信吗……',
   hint: '玫瑰 + 信纸 + 邮票，就是心动的感觉。'
 }
@@ -378,7 +378,7 @@ node test_debug.mjs     # 资源加载 + 三条交互路径 + 破图检查
   name: '棉花糖',
   emoji: '🍡',
   icon: 'item_marshmallow.svg',      // 放到 assets/images/items/
-  category: 'food',                  // flower | food | stationery | nature
+  category: 'food',                  // flower | food | stationery | nature | decor
   rarity: 'common'
 }
 ```
@@ -389,7 +389,7 @@ node test_debug.mjs     # 资源加载 + 三条交互路径 + 破图检查
 
 ```javascript
 {
-  id: 'recipe_013',
+  id: 'recipe_025',
   name: '甜甜的棉花糖',
   ingredients: ['item_marshmallow', 'item_honey', 'item_star'],
   reward: 100,                       // 基础分
